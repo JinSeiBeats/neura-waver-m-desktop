@@ -1,0 +1,29 @@
+{
+  "ecosystem": "finder",
+  "variables": {
+    "PROJECT_NAME": "Finder monorepo",
+    "PROTECTED_DIRS": "packages/, apps/, .claude/, .github/",
+    "APP_LIST": "- filament-finder (port 3001)\\n- resin-finder (port 3002)\\n- machine-finder (port 3003)\\n- finder-finder (port 3004)",
+    "PORTS": "3001, 3002, 3003, 3004",
+    "DB_NAMES": "filament_finder_db, resin_finder_db, machine_finder_db, finder_finder_db",
+    "DEPLOY_URLS": "filament.example.com, resin.example.com, machine.example.com, finder.example.com",
+    "SCOPE_EXAMPLES": "filament, resin, machine, finder, shared, openmailer, config, db, ui, auth, deploy, docs",
+    "MEMORY_PATH": ".claude/memory",
+    "WELCOME_MESSAGE": "Welcome to the Finder monorepo! This workspace contains 4 product comparison apps sharing a common codebase.",
+    "APP_NAMES": "filament-finder, resin-finder, machine-finder, finder-finder",
+    "PREREQUISITE_CHECKS": "pnpm install && pnpm build:packages",
+    "EXTRA_INSTALL_STEPS": "Copy .env.example to .env.local in each app directory",
+    "APP_DIRECTORIES": "apps/filament-finder, apps/resin-finder, apps/machine-finder, apps/finder-finder",
+    "VALIDATION_COMMANDS": "pnpm lint && pnpm typecheck && pnpm test",
+    "ABSTRACTION_CHECK": "Verify no hardcoded product names in shared code. Use product-key system for all product-specific logic.",
+    "ABSTRACTION_COMPLIANCE_CHECK": "grep -r 'filament\\|resin\\|machine' packages/ --include='*.ts' --include='*.tsx' | grep -v 'product-key' | grep -v node_modules",
+    "EXTRA_AGENTS": "deploy-scout, drift-detector, product-key-reviewer, test-runner",
+    "FILTER_NAMES": "material, diameter, price, brand, color, weight, temperature",
+    "PROJECT_CONTEXT": "Product comparison platform with 4 finder apps sharing packages via turborepo"
+  },
+  "overrides": {
+    "claude-hooks/base/damage-control/protection-levels.ts": true
+  },
+  "extraFiles": {},
+  "skipFiles": []
+}

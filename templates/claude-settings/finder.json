@@ -1,0 +1,68 @@
+{
+  "permissions": {
+    "deny": [
+      "Read(apps/*/src/lib/product-keys.ts)",
+      "Write(apps/*/src/lib/product-keys.ts)",
+      "Edit(apps/*/src/lib/product-keys.ts)",
+      "Bash(*railway variables set*SECRET*)",
+      "Bash(*railway variables set*KEY*)",
+      "Read(apps/*/drizzle/*.sql)"
+    ]
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "npx tsx .claude/hooks/deploy-safety.ts",
+            "timeout": 10000
+          }
+        ]
+      },
+      {
+        "matcher": "Write|Edit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "npx tsx .claude/hooks/deploy-write-safety.ts",
+            "timeout": 10000
+          },
+          {
+            "type": "command",
+            "command": "npx tsx .claude/hooks/product-key-validator.ts",
+            "timeout": 10000
+          },
+          {
+            "type": "command",
+            "command": "npx tsx .claude/hooks/shared-package-guard.ts",
+            "timeout": 10000
+          },
+          {
+            "type": "command",
+            "command": "npx tsx .claude/hooks/translation-completeness.ts",
+            "timeout": 10000
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Write|Edit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "npx tsx .claude/hooks/schema-drift-detector.ts",
+            "timeout": 15000
+          },
+          {
+            "type": "command",
+            "command": "npx tsx .claude/hooks/product-key-consolidated.ts",
+            "timeout": 10000
+          }
+        ]
+      }
+    ]
+  }
+}

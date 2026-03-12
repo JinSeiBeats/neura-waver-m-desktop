@@ -1,0 +1,27 @@
+{
+  "ecosystem": null,
+  "variables": {
+    "PROJECT_NAME": "my-project",
+    "PROTECTED_DIRS": "src/, .claude/, .github/",
+    "APP_LIST": "- app (port 3000)",
+    "PORTS": "3000",
+    "DB_NAMES": "",
+    "DEPLOY_URLS": "",
+    "SCOPE_EXAMPLES": "app, config, docs",
+    "MEMORY_PATH": ".claude/memory",
+    "WELCOME_MESSAGE": "Welcome to the project!",
+    "APP_NAMES": "app",
+    "PREREQUISITE_CHECKS": "pnpm install",
+    "EXTRA_INSTALL_STEPS": "",
+    "APP_DIRECTORIES": "src/",
+    "VALIDATION_COMMANDS": "pnpm lint && pnpm typecheck",
+    "ABSTRACTION_CHECK": "",
+    "ABSTRACTION_COMPLIANCE_CHECK": "",
+    "EXTRA_AGENTS": "",
+    "FILTER_NAMES": "",
+    "PROJECT_CONTEXT": ""
+  },
+  "overrides": {},
+  "extraFiles": {},
+  "skipFiles": []
+}

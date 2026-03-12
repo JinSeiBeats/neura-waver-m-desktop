@@ -1,0 +1,23 @@
+{
+  "name": "@mw/ui-base",
+  "version": "0.1.0",
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com"
+  },
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./card": "./src/Card.tsx",
+    "./skeleton": "./src/Skeleton.tsx"
+  },
+  "dependencies": {
+    "@mw/shared-lib": "workspace:*"
+  },
+  "peerDependencies": {
+    "react": ">=19.0.0"
+  },
+  "devDependencies": {
+    "@mw/tsconfig": "workspace:*",
+    "typescript": "^5.8.2"
+  }
+}

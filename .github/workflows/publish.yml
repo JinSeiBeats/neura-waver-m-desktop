@@ -1,0 +1,115 @@
+name: Publish Changed Packages
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "packages/**"
+
+permissions:
+  contents: read
+  packages: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout with full history
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 10.6.2
+
+      - name: Setup Node 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+          registry-url: https://npm.pkg.github.com
+          scope: "@mw"
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Build all packages
+        run: pnpm turbo build
+
+      - name: Configure npm for GitHub Packages
+        run: |
+          cat > .npmrc << 'NPMRC'
+          @mw:registry=https://npm.pkg.github.com
+          //npm.pkg.github.com/:_authToken=${NODE_AUTH_TOKEN}
+          NPMRC
+
+      - name: Determine changed packages and publish
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          echo "--- Detecting changed packages ---"
+
+          # Get list of changed directories under packages/
+          CHANGED_DIRS=$(git diff --name-only HEAD~1 HEAD -- packages/ \
+            | cut -d'/' -f2 \
+            | sort -u)
+
+          if [ -z "$CHANGED_DIRS" ]; then
+            echo "No package directories changed. Nothing to publish."
+            exit 0
+          fi
+
+          echo "Changed package directories:"
+          echo "$CHANGED_DIRS"
+          echo ""
+
+          PUBLISH_FAILED=0
+
+          for DIR in $CHANGED_DIRS; do
+            PKG_DIR="packages/$DIR"
+
+            if [ ! -f "$PKG_DIR/package.json" ]; then
+              echo "SKIP: $PKG_DIR has no package.json"
+              continue
+            fi
+
+            PKG_NAME=$(node -e "console.log(require('./$PKG_DIR/package.json').name || '')")
+            PKG_VERSION=$(node -e "console.log(require('./$PKG_DIR/package.json').version || '')")
+            IS_PRIVATE=$(node -e "console.log(require('./$PKG_DIR/package.json').private === true)")
+
+            if [ "$IS_PRIVATE" = "true" ]; then
+              echo "SKIP: $PKG_NAME is private"
+              continue
+            fi
+
+            if [ -z "$PKG_NAME" ] || [ -z "$PKG_VERSION" ]; then
+              echo "SKIP: $PKG_DIR missing name or version"
+              continue
+            fi
+
+            echo ""
+            echo "--- Publishing $PKG_NAME@$PKG_VERSION ---"
+
+            # Check if this version already exists on the registry
+            if npm view "$PKG_NAME@$PKG_VERSION" version 2>/dev/null; then
+              echo "SKIP: $PKG_NAME@$PKG_VERSION already published"
+              continue
+            fi
+
+            cd "$PKG_DIR"
+            if pnpm publish --no-git-checks --access restricted; then
+              echo "OK: Published $PKG_NAME@$PKG_VERSION"
+            else
+              echo "FAIL: Could not publish $PKG_NAME@$PKG_VERSION"
+              PUBLISH_FAILED=1
+            fi
+            cd "$GITHUB_WORKSPACE"
+          done
+
+          if [ "$PUBLISH_FAILED" -eq 1 ]; then
+            echo ""
+            echo "Some packages failed to publish. Check logs above."
+            exit 1
+          fi

@@ -1,0 +1,10 @@
+{
+  "permissions": {
+    "deny": [
+      "Read(src/lib/admin-keys.*)",
+      "Write(src/lib/admin-keys.*)",
+      "Edit(src/lib/admin-keys.*)"
+    ]
+  },
+  "hooks": {}
+}

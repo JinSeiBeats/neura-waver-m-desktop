@@ -1,0 +1,29 @@
+{
+  "ecosystem": "odyn",
+  "variables": {
+    "PROJECT_NAME": "ODYN ecosystem",
+    "PROTECTED_DIRS": "packages/, apps/, firmware/, cad/, .claude/, .github/",
+    "APP_LIST": "- hub (port 3010)\\n- maker (port 3011)\\n- cad-viewer (port 3012)",
+    "PORTS": "3010, 3011, 3012",
+    "DB_NAMES": "odyn_hub_db, odyn_maker_db",
+    "DEPLOY_URLS": "hub.example.com, maker.example.com",
+    "SCOPE_EXAMPLES": "hub, maker, cad, firmware, thermal, device, shared, config, deploy, docs",
+    "MEMORY_PATH": ".claude/memory",
+    "WELCOME_MESSAGE": "Welcome to the ODYN ecosystem! IoT/hardware platform with firmware SDK, CAD tools, and device management.",
+    "APP_NAMES": "hub, maker, cad-viewer",
+    "PREREQUISITE_CHECKS": "pnpm install && pnpm build:packages",
+    "EXTRA_INSTALL_STEPS": "Set up firmware SDK toolchain (see docs/firmware-setup.md)",
+    "APP_DIRECTORIES": "apps/hub, apps/maker, apps/cad-viewer",
+    "VALIDATION_COMMANDS": "pnpm lint && pnpm typecheck && pnpm test && pnpm test:firmware",
+    "ABSTRACTION_CHECK": "Verify no hardcoded device names in shared code. Use device-key system for all device-specific logic.",
+    "ABSTRACTION_COMPLIANCE_CHECK": "grep -r 'specific-device-name' packages/ --include='*.ts' --include='*.tsx' | grep -v 'device-key' | grep -v node_modules",
+    "EXTRA_AGENTS": "",
+    "FILTER_NAMES": "voltage, amperage, interface, protocol, manufacturer",
+    "PROJECT_CONTEXT": "IoT/hardware platform with firmware management, CAD integration, and thermal validation"
+  },
+  "overrides": {
+    "claude-hooks/base/damage-control/protection-levels.ts": true
+  },
+  "extraFiles": {},
+  "skipFiles": []
+}

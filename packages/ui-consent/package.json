@@ -1,0 +1,27 @@
+{
+  "name": "@mw/ui-consent",
+  "version": "0.1.0",
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com"
+  },
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./cookie-consent": "./src/CookieConsent.tsx",
+    "./cookie-settings": "./src/CookieSettings.tsx",
+    "./script-manager": "./src/ScriptManager.tsx"
+  },
+  "dependencies": {
+    "@mw/shared-lib": "workspace:*",
+    "lucide-react": ">=0.400.0"
+  },
+  "peerDependencies": {
+    "react": ">=19.0.0",
+    "next": ">=15.0.0",
+    "next-intl": ">=4.0.0"
+  },
+  "devDependencies": {
+    "@mw/tsconfig": "workspace:*",
+    "typescript": "^5.8.2"
+  }
+}

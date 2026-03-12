@@ -1,0 +1,25 @@
+{
+  "name": "@mw/config",
+  "version": "1.0.0",
+  "description": "Shared ESLint, PostCSS, and build configuration presets for the Master Weaver ecosystem",
+  "type": "module",
+  "main": "./src/index.ts",
+  "types": "./src/index.ts",
+  "exports": {
+    ".": "./src/index.ts",
+    "./eslint/nextjs": "./src/eslint/nextjs.js",
+    "./eslint/vite-react": "./src/eslint/vite-react.js",
+    "./postcss": "./src/postcss/config.js",
+    "./headers": "./src/headers.ts"
+  },
+  "files": [
+    "src"
+  ],
+  "devDependencies": {
+    "@mw/tsconfig": "workspace:*",
+    "typescript": "^5.9.0"
+  },
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com"
+  }
+}

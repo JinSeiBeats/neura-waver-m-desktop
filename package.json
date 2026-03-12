@@ -1,0 +1,47 @@
+{
+  "name": "master-weaver-master",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Meta-repository orchestrating the Master Weaver ecosystem: shared packages, audit tooling, Claude config sync",
+  "type": "module",
+  "scripts": {
+    "build": "turbo run build",
+    "lint": "turbo run lint",
+    "test": "turbo run test",
+    "prepare": "husky",
+    "mw": "node cli/src/index.js",
+    "publish:changed": "node cli/src/index.js publish",
+    "upgrade:all": "node cli/src/index.js upgrade --dry-run"
+  },
+  "devDependencies": {
+    "@commitlint/cli": "^20.4.3",
+    "@commitlint/config-conventional": "^20.4.3",
+    "husky": "^9.1.7",
+    "lint-staged": "^16.3.3",
+    "turbo": "^2.5.0"
+  },
+  "packageManager": "pnpm@10.6.2",
+  "lint-staged": {
+    "packages/**/*.{js,ts,jsx,tsx}": [
+      "eslint --fix --no-warn-ignored"
+    ],
+    "packages/**/package.json": [
+      "node cli/src/index.js audit --type structure --quiet"
+    ],
+    "cli/**/*.js": [
+      "eslint --fix --no-warn-ignored"
+    ]
+  },
+  "commitlint": {
+    "extends": [
+      "@commitlint/config-conventional"
+    ],
+    "rules": {
+      "scope-enum": [2, "always", [
+        "ui", "shared-lib", "config", "auth", "cli", "audit",
+        "openmailer", "tsconfig", "deps", "ci", "hooks"
+      ]],
+      "scope-empty": [1, "never"]
+    }
+  }
+}

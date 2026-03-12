@@ -1,0 +1,144 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://masterweaver.de/schemas/claude-sync.schema.json",
+  "title": "Claude Sync Configuration",
+  "description": "Configuration for syncing Claude Code settings from master-weaver-master to consuming repos. Place as .claude-sync.json in the root of each consuming repository.",
+  "type": "object",
+  "required": ["ecosystem"],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": {
+      "type": "string",
+      "description": "JSON Schema reference for IDE validation"
+    },
+    "ecosystem": {
+      "type": "string",
+      "enum": ["finder", "odyn", "etd", "dashboard", "crowds", "admin"],
+      "description": "Which ecosystem this repo belongs to. Determines which settings overlay, hooks, skills, and agents are synced."
+    },
+    "variables": {
+      "type": "object",
+      "description": "Template variables substituted into synced files. Keys are placeholder names (e.g. PROJECT_NAME), values are the repo-specific replacements.",
+      "properties": {
+        "PROJECT_NAME": {
+          "type": "string",
+          "description": "The repository/project name (e.g. master-weaver-finder)"
+        },
+        "PROTECTED_DIRS": {
+          "type": "string",
+          "description": "Comma-separated list of directories that require extra caution when modifying"
+        },
+        "APP_LIST": {
+          "type": "string",
+          "description": "Comma-separated list of app names in this repo"
+        },
+        "APP_DIRECTORIES": {
+          "type": "string",
+          "description": "Comma-separated list of app directory paths relative to repo root"
+        },
+        "PORTS": {
+          "type": "string",
+          "description": "Comma-separated list of dev server ports for each app"
+        },
+        "DB_NAMES": {
+          "type": "string",
+          "description": "Comma-separated list of database file names"
+        },
+        "DEPLOY_URLS": {
+          "type": "string",
+          "description": "Comma-separated list of production domain names"
+        },
+        "SCOPE_EXAMPLES": {
+          "type": "string",
+          "description": "Comma-separated list of valid commit scope prefixes"
+        },
+        "MEMORY_PATH": {
+          "type": "string",
+          "description": "Path to the Claude memory directory relative to repo root",
+          "default": ".claude/memory"
+        },
+        "WELCOME_MESSAGE": {
+          "type": "string",
+          "description": "Message shown at session start to orient Claude"
+        },
+        "FILTER_NAMES": {
+          "type": "string",
+          "description": "Comma-separated list of key dependency names for filtering/context"
+        },
+        "VALIDATION_COMMANDS": {
+          "type": "string",
+          "description": "Shell command(s) to validate the build (run by hooks and agents)"
+        },
+        "ABSTRACTION_CHECK": {
+          "type": "string",
+          "description": "Human-readable description of the key abstraction pattern to enforce"
+        },
+        "ABSTRACTION_COMPLIANCE_CHECK": {
+          "type": "string",
+          "description": "Description of automated compliance check for the abstraction pattern"
+        },
+        "EXTRA_AGENTS": {
+          "type": "string",
+          "description": "Comma-separated list of additional agent names beyond the base set"
+        }
+      },
+      "additionalProperties": {
+        "type": "string",
+        "description": "Custom variable for repo-specific template substitution"
+      }
+    },
+    "overrides": {
+      "type": "object",
+      "description": "Map of template file paths (relative to templates/) that this repo overrides locally. When true, the sync tool skips that file so the repo can maintain its own version. When a string, it points to a local file path to use instead.",
+      "additionalProperties": {
+        "oneOf": [
+          {
+            "type": "boolean",
+            "description": "Set to true to skip syncing this file (repo maintains its own version)"
+          },
+          {
+            "type": "string",
+            "description": "Path to a local override file (relative to repo root) to use instead of the template"
+          }
+        ]
+      }
+    },
+    "extraFiles": {
+      "type": "object",
+      "description": "Map of additional files to sync beyond the base set. Keys are destination paths (relative to repo root), values are source paths (relative to templates/).",
+      "additionalProperties": {
+        "type": "string",
+        "description": "Source path in master-weaver-master/templates/ to copy from"
+      }
+    },
+    "skipFiles": {
+      "type": "array",
+      "description": "List of template file paths (relative to templates/) to skip entirely during sync. Use this to exclude ecosystem-specific files that do not apply to this repo.",
+      "items": {
+        "type": "string"
+      },
+      "uniqueItems": true
+    },
+    "settingsOverlay": {
+      "type": "string",
+      "description": "Name of the settings overlay file to merge on top of base settings (e.g. 'finder'). If omitted, defaults to the ecosystem value. Resolves to templates/claude-settings/{value}.json.",
+      "enum": ["finder", "odyn", "etd", "dashboard", "crowds", "admin"]
+    },
+    "syncVersion": {
+      "type": "integer",
+      "description": "Schema version for migration support. Current version is 1.",
+      "minimum": 1,
+      "default": 1
+    },
+    "lastSyncedAt": {
+      "type": "string",
+      "format": "date-time",
+      "description": "ISO 8601 timestamp of the last successful sync. Set automatically by the sync tool."
+    },
+    "lastSyncedCommit": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{7,40}$",
+      "description": "Git commit hash of master-weaver-master at last sync. Set automatically by the sync tool."
+    }
+  }
+}

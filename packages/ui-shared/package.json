@@ -1,0 +1,37 @@
+{
+  "name": "@mw/ui-shared",
+  "version": "0.1.0",
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com"
+  },
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./affiliate-disclaimer": "./src/AffiliateDisclaimer.tsx",
+    "./app-switcher": "./src/AppSwitcher.tsx",
+    "./bug-hunt-leaderboard": "./src/BugHuntLeaderboard.tsx",
+    "./live-log-viewer": "./src/LiveLogViewer.tsx",
+    "./partnership-notice": "./src/PartnershipCentralizedNotice.tsx",
+    "./safe-image": "./src/SafeImage.tsx",
+    "./share-button": "./src/ShareButton.tsx",
+    "./theme-toggle": "./src/ThemeToggle.tsx"
+  },
+  "dependencies": {
+    "@mw/shared-lib": "workspace:*",
+    "lucide-react": ">=0.400.0"
+  },
+  "peerDependencies": {
+    "react": ">=19.0.0",
+    "next": ">=15.0.0",
+    "next-intl": ">=4.0.0",
+    "next-themes": ">=0.3.0"
+  },
+  "peerDependenciesMeta": {
+    "next-intl": { "optional": true },
+    "next-themes": { "optional": true }
+  },
+  "devDependencies": {
+    "@mw/tsconfig": "workspace:*",
+    "typescript": "^5.8.2"
+  }
+}

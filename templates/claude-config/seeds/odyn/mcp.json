@@ -1,0 +1,16 @@
+{
+  "mcpServers": {
+    "chrome-devtools-hub": {
+      "command": "npx",
+      "args": ["-y", "chrome-devtools-mcp", "--browserUrl", "http://127.0.0.1:9222"]
+    },
+    "chrome-devtools-maker": {
+      "command": "npx",
+      "args": ["-y", "chrome-devtools-mcp", "--browserUrl", "http://127.0.0.1:9223"]
+    },
+    "chrome-devtools-cad": {
+      "command": "npx",
+      "args": ["-y", "chrome-devtools-mcp", "--browserUrl", "http://127.0.0.1:9224"]
+    }
+  }
+}

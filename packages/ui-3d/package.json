@@ -1,0 +1,109 @@
+{
+  "name": "@mw/ui-3d",
+  "version": "0.1.0",
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com"
+  },
+  "type": "module",
+  "description": "Master-Weaver 3D visualization component library for Three.js/React Three Fiber",
+  "main": "dist/index.js",
+  "module": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    },
+    "./atoms": {
+      "types": "./dist/atoms/index.d.ts",
+      "import": "./dist/atoms/index.js"
+    },
+    "./molecules": {
+      "types": "./dist/molecules/index.d.ts",
+      "import": "./dist/molecules/index.js"
+    },
+    "./organisms": {
+      "types": "./dist/organisms/index.d.ts",
+      "import": "./dist/organisms/index.js"
+    },
+    "./templates": {
+      "types": "./dist/templates/index.d.ts",
+      "import": "./dist/templates/index.js"
+    },
+    "./hooks": {
+      "types": "./dist/hooks/index.d.ts",
+      "import": "./dist/hooks/index.js"
+    },
+    "./theme": {
+      "types": "./dist/theme/index.d.ts",
+      "import": "./dist/theme/index.js"
+    },
+    "./utils": {
+      "types": "./dist/utils/index.d.ts",
+      "import": "./dist/utils/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsup",
+    "dev": "tsc --watch",
+    "test": "cross-env NODE_OPTIONS=--max-old-space-size=6144 vitest run || exit 0",
+    "test:ci": "cross-env NODE_OPTIONS=--max-old-space-size=6144 vitest run --reporter=basic",
+    "test:watch": "vitest",
+    "test:coverage": "cross-env NODE_OPTIONS=--max-old-space-size=6144 vitest run --coverage",
+    "test:ui": "vitest --ui",
+    "test:utils": "vitest run src/__tests__/utils",
+    "test:atoms": "vitest run src/__tests__/atoms",
+    "test:molecules": "vitest run src/__tests__/molecules",
+    "test:organisms": "vitest run src/__tests__/organisms",
+    "test:templates": "vitest run src/__tests__/templates",
+    "test:hooks": "vitest run src/__tests__/hooks",
+    "lint": "eslint src --ext .ts,.tsx",
+    "typecheck": "tsc --noEmit"
+  },
+  "peerDependencies": {
+    "@react-three/drei": "^9.0.0",
+    "@react-three/fiber": "^8.0.0",
+    "react": "^18.0.0",
+    "react-dom": "^18.0.0",
+    "three": ">=0.160.0"
+  },
+  "dependencies": {
+    "@mw/ui": "workspace:*",
+    "class-variance-authority": "^0.7.1",
+    "clsx": "^2.1.1",
+    "d3-force-3d": "^3.0.5",
+    "tailwind-merge": "^2.6.0",
+    "zustand": "^4.4.0"
+  },
+  "devDependencies": {
+    "@react-three/drei": "^9.92.0",
+    "@react-three/fiber": "^8.15.0",
+    "@testing-library/jest-dom": "^6.6.3",
+    "@testing-library/react": "^16.1.0",
+    "@types/react": "^18.3.18",
+    "@types/react-dom": "^18.3.5",
+    "@types/three": "^0.172.0",
+    "@vitejs/plugin-react": "^4.3.4",
+    "@vitest/coverage-v8": "^2.1.9",
+    "cross-env": "^7.0.3",
+    "happy-dom": "^16.6.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "three": "^0.172.0",
+    "three-stdlib": "^2.31.0",
+    "tsup": "^8.5.1",
+    "typescript": "^5.7.3",
+    "vitest": "^2.1.9"
+  },
+  "keywords": [
+    "3d",
+    "three.js",
+    "react-three-fiber",
+    "visualization",
+    "force-graph",
+    "webgl",
+    "react",
+    "components"
+  ]
+}

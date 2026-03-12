@@ -1,0 +1,17 @@
+echo "Running pre-push checks..."
+
+# Typecheck all packages
+pnpm turbo typecheck 2>/dev/null
+if [ $? -ne 0 ]; then
+  echo "Typecheck failed. Fix type errors before pushing."
+  exit 1
+fi
+
+# Structure audit (fast, no external deps)
+node cli/src/index.js audit --type structure 2>/dev/null
+if [ $? -ne 0 ]; then
+  echo "Structure audit failed. Run 'pnpm mw audit --type structure' for details."
+  exit 1
+fi
+
+echo "Pre-push checks passed."

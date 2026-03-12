@@ -1,0 +1,9 @@
+{
+  "name": "@mw/tsconfig",
+  "version": "1.0.0",
+  "description": "Shared TypeScript configurations for the Master Weaver ecosystem",
+  "files": ["base.json", "nextjs.json"],
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com"
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "name": "@mw/auth-nextauth",
+  "version": "1.0.0",
+  "description": "NextAuth v5 + Logto OIDC factory for the Master Weaver ecosystem",
+  "type": "module",
+  "main": "./src/index.ts",
+  "types": "./src/index.ts",
+  "exports": {
+    ".": "./src/index.ts",
+    "./types": "./src/types.ts"
+  },
+  "files": ["src"],
+  "dependencies": {
+    "@mw/shared-lib": "workspace:*"
+  },
+  "peerDependencies": {
+    "next-auth": "*",
+    "@auth/drizzle-adapter": "*",
+    "drizzle-orm": "*",
+    "next": "*"
+  },
+  "devDependencies": {
+    "@mw/tsconfig": "workspace:*",
+    "@types/node": "^25.3.0",
+    "typescript": "^5.9.0"
+  },
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com"
+  }
+}

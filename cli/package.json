@@ -1,0 +1,12 @@
+{
+  "name": "@mw/cli",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "bin": {
+    "mw": "./src/index.js"
+  },
+  "scripts": {
+    "mw": "node src/index.js"
+  }
+}

@@ -1,0 +1,150 @@
+name: PR Drift Detection
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - "packages/**"
+      - "templates/**"
+
+permissions:
+  contents: read
+  pull-requests: write
+
+jobs:
+  drift-check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 10.6.2
+
+      - name: Setup Node 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Run Claude config drift check
+        id: claude-drift
+        run: |
+          set +e
+          OUTPUT=$(node cli/src/index.js audit --type claude-config --format markdown 2>&1)
+          EXIT_CODE=$?
+          set -e
+
+          # Write to file (multi-line safe)
+          echo "$OUTPUT" > claude-drift-report.md
+
+          # Set exit code for later
+          echo "exit_code=$EXIT_CODE" >> "$GITHUB_OUTPUT"
+
+      - name: Run shared package drift check
+        id: shared-drift
+        run: |
+          set +e
+          OUTPUT=$(node cli/src/index.js audit --type shared-drift --format markdown 2>&1)
+          EXIT_CODE=$?
+          set -e
+
+          echo "$OUTPUT" > shared-drift-report.md
+
+          echo "exit_code=$EXIT_CODE" >> "$GITHUB_OUTPUT"
+
+      - name: Post drift report as PR comment
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const fs = require('fs');
+
+            let claudeReport = '';
+            let sharedReport = '';
+
+            try {
+              claudeReport = fs.readFileSync('claude-drift-report.md', 'utf8').trim();
+            } catch {
+              claudeReport = '_Claude config drift check did not produce output._';
+            }
+
+            try {
+              sharedReport = fs.readFileSync('shared-drift-report.md', 'utf8').trim();
+            } catch {
+              sharedReport = '_Shared package drift check did not produce output._';
+            }
+
+            const claudeExit = '${{ steps.claude-drift.outputs.exit_code }}';
+            const sharedExit = '${{ steps.shared-drift.outputs.exit_code }}';
+
+            const claudeStatus = claudeExit === '0' ? 'No drift detected' : 'Drift detected';
+            const sharedStatus = sharedExit === '0' ? 'No drift detected' : 'Drift detected';
+
+            const marker = '<!-- mw-drift-check -->';
+
+            const body = [
+              marker,
+              '## Drift Detection Report',
+              '',
+              `### Claude Config Drift - ${claudeStatus}`,
+              '',
+              '<details>',
+              '<summary>Show details</summary>',
+              '',
+              claudeReport,
+              '',
+              '</details>',
+              '',
+              `### Shared Package Drift - ${sharedStatus}`,
+              '',
+              '<details>',
+              '<summary>Show details</summary>',
+              '',
+              sharedReport,
+              '',
+              '</details>',
+              '',
+              `---`,
+              `_Run: ${context.runId} | ${new Date().toISOString()}_`,
+            ].join('\n');
+
+            // Find existing comment from this workflow
+            const { data: comments } = await github.rest.issues.listComments({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              issue_number: context.issue.number,
+              per_page: 100,
+            });
+
+            const existing = comments.find(c => c.body && c.body.includes(marker));
+
+            if (existing) {
+              await github.rest.issues.updateComment({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                comment_id: existing.id,
+                body,
+              });
+              core.info(`Updated comment ${existing.id}`);
+            } else {
+              await github.rest.issues.createComment({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                issue_number: context.issue.number,
+                body,
+              });
+              core.info('Created new drift report comment');
+            }
+
+      - name: Fail if drift detected
+        if: steps.claude-drift.outputs.exit_code != '0' || steps.shared-drift.outputs.exit_code != '0'
+        run: |
+          echo "Drift was detected. Review the PR comment for details."
+          echo "Claude config exit: ${{ steps.claude-drift.outputs.exit_code }}"
+          echo "Shared drift exit: ${{ steps.shared-drift.outputs.exit_code }}"
+          exit 1

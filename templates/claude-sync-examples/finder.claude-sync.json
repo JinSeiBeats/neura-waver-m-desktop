@@ -1,0 +1,34 @@
+{
+  "$schema": "../claude-sync.schema.json",
+  "ecosystem": "finder",
+  "variables": {
+    "PROJECT_NAME": "master-weaver-finder",
+    "PROTECTED_DIRS": "apps/finder-finder/src/lib,apps/filament-finder/src/lib,apps/machine-finder/src/lib,apps/resin-finder/src/lib",
+    "APP_LIST": "finder-finder, filament-finder, machine-finder, resin-finder",
+    "APP_DIRECTORIES": "apps/finder-finder,apps/filament-finder,apps/machine-finder,apps/resin-finder",
+    "PORTS": "3001, 3002, 3003, 3004",
+    "DB_NAMES": "finderfinder.db, filamenthub.db, machinefinder.db, resinhub.db",
+    "DEPLOY_URLS": "finderfinder.de, filamentfinder.de, machinefinder.de, resinfinder.de",
+    "SCOPE_EXAMPLES": "finder, filament, machine, resin, shared, openmailer",
+    "MEMORY_PATH": ".claude/memory",
+    "WELCOME_MESSAGE": "Welcome to the Finder monorepo - 4 product comparison apps with shared packages",
+    "FILTER_NAMES": "openmailer,drizzle,logto",
+    "VALIDATION_COMMANDS": "pnpm turbo build && pnpm turbo test",
+    "ABSTRACTION_CHECK": "Ensure product-key abstraction is used (never hardcode filament/machine/resin)",
+    "ABSTRACTION_COMPLIANCE_CHECK": "Check product-key pattern compliance in all new code",
+    "EXTRA_AGENTS": "product-key-reviewer, drift-detector, deploy-scout, test-runner"
+  },
+  "overrides": {
+    "claude-hooks/base/damage-control/protection-levels.ts": true
+  },
+  "extraFiles": {
+    ".claude/hooks/deploy-safety.ts": "claude-hooks/finder/deploy-safety.ts",
+    ".claude/hooks/deploy-write-safety.ts": "claude-hooks/finder/deploy-write-safety.ts",
+    ".claude/hooks/product-key-consolidated.ts": "claude-hooks/finder/product-key-consolidated.ts",
+    ".claude/hooks/product-key-validator.ts": "claude-hooks/finder/product-key-validator.ts",
+    ".claude/hooks/schema-drift-detector.ts": "claude-hooks/finder/schema-drift-detector.ts",
+    ".claude/hooks/shared-package-guard.ts": "claude-hooks/finder/shared-package-guard.ts",
+    ".claude/hooks/translation-completeness.ts": "claude-hooks/finder/translation-completeness.ts"
+  },
+  "skipFiles": []
+}

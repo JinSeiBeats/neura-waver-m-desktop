@@ -1,0 +1,205 @@
+{
+  "$schema": "./ecosystem.schema.json",
+  "version": 1,
+  "basePath": "..",
+  "ecosystems": {
+    "finder": {
+      "description": "Product comparison platform (filament, resin, machine, finder-finder)",
+      "repos": {
+        "master-weaver-finder": {
+          "type": "monorepo",
+          "stack": ["next16", "react19", "tailwind4", "drizzle", "logto"],
+          "packageManager": "pnpm",
+          "hasOpenmailer": true,
+          "hasOpenaccounting": true,
+          "hasClaude": true,
+          "apps": ["finder-finder", "filament-finder", "machine-finder", "resin-finder"],
+          "packages": ["openmailer-core", "openmailer-db", "openmailer-email", "openmailer-queue", "openaccounting", "shared", "config", "tsconfig"]
+        },
+        "master-weaver-finder-starter": {
+          "type": "starter",
+          "stack": ["next16", "react19", "tailwind4", "drizzle", "logto"],
+          "packageManager": "pnpm",
+          "hasOpenmailer": true,
+          "hasOpenaccounting": true,
+          "hasClaude": true,
+          "templateFor": "finder"
+        }
+      }
+    },
+    "odyn": {
+      "description": "IoT/hardware platform (firmware, CAD, device management)",
+      "repos": {
+        "master-weaver-ODYN": {
+          "type": "monorepo",
+          "stack": ["next16", "react19", "tailwind4", "drizzle", "logto"],
+          "packageManager": "pnpm",
+          "hasOpenmailer": false,
+          "hasOpenaccounting": false,
+          "hasClaude": true,
+          "customFeatures": ["firmware-sdk", "cad-lib", "thermal-validation"]
+        },
+        "master-weaver-ODYN-starter": {
+          "type": "starter",
+          "stack": ["next16", "react19", "tailwind4", "drizzle", "logto"],
+          "packageManager": "pnpm",
+          "hasOpenmailer": false,
+          "hasOpenaccounting": false,
+          "hasClaude": true,
+          "templateFor": "odyn"
+        }
+      }
+    },
+    "dashboard": {
+      "description": "Central management dashboard",
+      "repos": {
+        "master-weaver-dashboard": {
+          "type": "standalone",
+          "stack": ["next16", "react19", "tailwind4"],
+          "packageManager": "pnpm",
+          "hasOpenmailer": false,
+          "hasOpenaccounting": false,
+          "hasClaude": true
+        },
+        "master-weaver-dashboard-starter": {
+          "type": "starter",
+          "stack": ["next16", "react19", "tailwind4"],
+          "packageManager": "pnpm",
+          "hasOpenmailer": false,
+          "hasOpenaccounting": false,
+          "hasClaude": true,
+          "templateFor": "dashboard"
+        }
+      }
+    },
+    "crowds": {
+      "description": "Crowd-sourced data platform with E2B sandboxes",
+      "repos": {
+        "master-weaver-crowds": {
+          "type": "monorepo",
+          "stack": ["next16", "react19", "e2b"],
+          "packageManager": "pnpm",
+          "hasOpenmailer": false,
+          "hasOpenaccounting": false,
+          "hasClaude": true,
+          "customFeatures": ["e2b-sandboxes"]
+        },
+        "master-weaver-crowds-finder": {
+          "type": "monorepo",
+          "stack": ["next16", "react19", "tailwind4", "drizzle", "logto"],
+          "packageManager": "pnpm",
+          "hasOpenmailer": true,
+          "hasOpenaccounting": true,
+          "hasClaude": true
+        }
+      }
+    },
+    "etd": {
+      "description": "Ersatzteildrucken - 3D printed spare parts marketplace",
+      "repos": {
+        "master-weaver-ersatzteildrucken": {
+          "type": "monorepo",
+          "stack": ["next16", "react19", "tailwind4", "drizzle", "logto"],
+          "packageManager": "pnpm",
+          "hasOpenmailer": true,
+          "hasOpenaccounting": true,
+          "hasClaude": true
+        }
+      }
+    },
+    "admin": {
+      "description": "Standalone admin panel template with modular feature toggles",
+      "repos": {
+        "master-weaver-admin-starter": {
+          "type": "starter",
+          "stack": ["next16", "react19", "tailwind4", "drizzle", "logto"],
+          "packageManager": "pnpm",
+          "hasOpenmailer": true,
+          "hasOpenaccounting": true,
+          "hasClaude": true,
+          "templateFor": "admin"
+        }
+      }
+    },
+    "feedback": {
+      "description": "Standardized feedback loop and automated dev flow pipeline starter",
+      "repos": {
+        "master-weaver-feedback-starter": {
+          "type": "starter",
+          "stack": ["next16", "react19", "tailwind4", "drizzle"],
+          "packageManager": "pnpm",
+          "hasOpenmailer": false,
+          "hasOpenaccounting": false,
+          "hasClaude": true,
+          "templateFor": "feedback"
+        }
+      }
+    },
+    "devtools": {
+      "description": "Chrome DevTools control plane — dynamic browser pool, task execution, and screenshot capture",
+      "repos": {
+        "master-weaver-devtools-manager": {
+          "type": "standalone",
+          "stack": ["node22", "express5", "dockerode", "chrome-devtools-protocol"],
+          "packageManager": "npm",
+          "hasOpenmailer": false,
+          "hasOpenaccounting": false,
+          "hasClaude": true,
+          "customFeatures": ["chrome-pool", "cdp-task-execution", "screenshot-capture", "dynamic-scaling"]
+        }
+      }
+    }
+  },
+  "references": {
+    "master-weaver": {
+      "description": "Original MW core orchestration (multi-agent CLI) - reference only",
+      "type": "reference"
+    },
+    "master-weaver-roadmap": {
+      "description": "Interactive roadmap SPA (Vite + React) - reference/planning tool",
+      "type": "reference",
+      "stack": ["vite7", "react19", "tailwind4"]
+    },
+    "master-weaver-finance": {
+      "description": "Financial tracking and reporting",
+      "type": "reference"
+    }
+  },
+  "sharedPackages": {
+    "@mw/openmailer-core": { "consumers": ["finder", "etd", "crowds"], "tier": 1 },
+    "@mw/openmailer-db": { "consumers": ["finder", "etd", "crowds"], "tier": 1 },
+    "@mw/openmailer-email": { "consumers": ["finder", "etd", "crowds"], "tier": 1 },
+    "@mw/openmailer-queue": { "consumers": ["finder", "etd", "crowds"], "tier": 1 },
+    "@mw/openaccounting": { "consumers": ["finder", "etd", "crowds"], "tier": 1 },
+    "@mw/tsconfig": { "consumers": ["finder", "etd", "crowds", "odyn", "dashboard"], "tier": 1 },
+
+    "@mw/shared-lib": { "consumers": ["finder", "etd", "crowds"], "tier": 2 },
+    "@mw/ui-admin": { "consumers": ["finder", "etd"], "tier": 2 },
+    "@mw/ui-base": { "consumers": ["finder", "etd", "crowds"], "tier": 2 },
+    "@mw/ui-seo": { "consumers": ["finder", "etd"], "tier": 2 },
+    "@mw/ui-auth": { "consumers": ["finder", "etd", "odyn", "dashboard", "crowds"], "tier": 2 },
+    "@mw/ui-consent": { "consumers": ["finder", "etd", "crowds"], "tier": 2 },
+    "@mw/ui-tracking": { "consumers": ["finder", "etd"], "tier": 2 },
+    "@mw/ui-shared": { "consumers": ["finder", "etd", "crowds"], "tier": 2 },
+    "@mw/auth-nextauth": { "consumers": ["finder", "etd", "odyn", "dashboard", "crowds"], "tier": 2 },
+    "@mw/config": { "consumers": ["finder", "etd", "odyn", "dashboard", "crowds"], "tier": 2 },
+    "@mw/product-config": { "consumers": ["finder", "etd"], "tier": 2 },
+
+    "@mw/ui": { "consumers": ["finder", "etd", "odyn"], "tier": 3 },
+    "@mw/ui-crowds": { "consumers": ["crowds"], "tier": 3 },
+    "@mw/ui-3d": { "consumers": ["finder", "etd", "odyn"], "tier": 3 },
+    "@mw/ui-fluent": { "consumers": ["finder", "etd"], "tier": 3 },
+    "@mw/ui-material": { "consumers": ["finder", "etd"], "tier": 3 },
+    "@mw/ui-swiss": { "consumers": ["finder", "etd"], "tier": 3 },
+    "@mw/ui-layouts": { "consumers": ["finder", "etd", "dashboard"], "tier": 3 },
+    "@mw/ui-generator": { "consumers": ["finder", "etd"], "tier": 3 },
+    "@mw/ui-dev-tools": { "consumers": ["finder", "etd", "odyn", "dashboard", "crowds"], "tier": 3 },
+    "@mw/design-context": { "consumers": ["finder", "etd", "odyn", "dashboard"], "tier": 3 },
+    "@mw/ui-dashboard": { "consumers": ["dashboard"], "tier": 3 },
+    "@mw/ui-atoms": { "consumers": ["finder", "etd", "crowds"], "tier": 3 },
+
+    "@mw/feedback-core": { "consumers": ["feedback", "finder", "odyn", "crowds", "dashboard"], "tier": 2 },
+    "@mw/worker-core": { "consumers": ["feedback", "finder", "odyn", "crowds"], "tier": 2 },
+    "@mw/devtools-manager": { "consumers": ["devtools", "feedback", "odyn", "finder", "crowds", "dashboard"], "tier": 2 }
+  }
+}

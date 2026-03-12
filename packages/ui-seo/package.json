@@ -1,0 +1,21 @@
+{
+  "name": "@mw/ui-seo",
+  "version": "0.1.0",
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com"
+  },
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./breadcrumb-jsonld": "./src/BreadcrumbJsonLd.tsx",
+    "./organization-jsonld": "./src/OrganizationJsonLd.tsx",
+    "./website-jsonld": "./src/WebSiteJsonLd.tsx"
+  },
+  "peerDependencies": {
+    "react": ">=19.0.0"
+  },
+  "devDependencies": {
+    "@mw/tsconfig": "workspace:*",
+    "typescript": "^5.8.2"
+  }
+}

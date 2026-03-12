@@ -1,0 +1,63 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Master Weaver Ecosystem Registry",
+  "description": "Registry of all repos, ecosystems, and shared packages in the Master Weaver ecosystem",
+  "type": "object",
+  "required": ["version", "basePath", "ecosystems"],
+  "properties": {
+    "$schema": { "type": "string" },
+    "version": { "type": "integer", "minimum": 1 },
+    "basePath": { "type": "string", "description": "Relative path to the parent directory containing all repos" },
+    "ecosystems": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": ["description", "repos"],
+        "properties": {
+          "description": { "type": "string" },
+          "repos": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "object",
+              "required": ["type", "stack", "packageManager"],
+              "properties": {
+                "type": { "type": "string", "enum": ["monorepo", "standalone", "starter"] },
+                "stack": { "type": "array", "items": { "type": "string" } },
+                "packageManager": { "type": "string", "enum": ["pnpm", "npm", "yarn", "bun"] },
+                "hasOpenmailer": { "type": "boolean" },
+                "hasOpenaccounting": { "type": "boolean" },
+                "hasClaude": { "type": "boolean" },
+                "templateFor": { "type": "string" },
+                "apps": { "type": "array", "items": { "type": "string" } },
+                "packages": { "type": "array", "items": { "type": "string" } },
+                "customFeatures": { "type": "array", "items": { "type": "string" } }
+              }
+            }
+          }
+        }
+      }
+    },
+    "references": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "description": { "type": "string" },
+          "type": { "type": "string" },
+          "stack": { "type": "array", "items": { "type": "string" } }
+        }
+      }
+    },
+    "sharedPackages": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": ["consumers", "tier"],
+        "properties": {
+          "consumers": { "type": "array", "items": { "type": "string" } },
+          "tier": { "type": "integer", "minimum": 1, "maximum": 3 }
+        }
+      }
+    }
+  }
+}

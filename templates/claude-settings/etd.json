@@ -1,0 +1,10 @@
+{
+  "permissions": {
+    "deny": [
+      "Read(drizzle/*.sql)",
+      "Bash(*railway variables set*SECRET*)",
+      "Bash(*railway variables set*KEY*)"
+    ]
+  },
+  "hooks": {}
+}

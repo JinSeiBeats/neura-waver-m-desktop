@@ -1,0 +1,38 @@
+---
+name: review
+description: Run automated code review with parallel checks for code quality, abstraction compliance, and consistency.
+user_invocable: true
+arguments:
+  - name: scope
+    description: "Scope of review: all (default), quick, {{EXTRA_SCOPES}}"
+    required: false
+---
+
+# /review — Automated Code Review
+
+Run comprehensive automated review before pushing.
+
+## Usage
+- `/review` — Full review with all checks (parallel)
+- `/review quick` — Fast check: lint + typecheck only
+{{EXTRA_USAGE}}
+
+## Steps
+
+### 1. Gather Changed Files
+```bash
+git diff --name-only main...HEAD
+```
+
+### 2. Run Checks (Parallel)
+
+**Agent 1: Abstraction Compliance**
+{{ABSTRACTION_CHECK}}
+
+**Agent 2: Code Quality**
+- Run lint and typecheck on changed packages
+- Check for console.log, TODO/FIXME, files over 300 lines
+
+{{EXTRA_AGENTS}}
+
+### 3. Compile Results and Recommendations

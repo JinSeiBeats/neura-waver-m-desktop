@@ -1,0 +1,39 @@
+{
+  "$schema": "../claude-sync.schema.json",
+  "ecosystem": "dashboard",
+  "variables": {
+    "PROJECT_NAME": "master-weaver-dashboard",
+    "PROTECTED_DIRS": "src/lib,src/db",
+    "APP_LIST": "dashboard",
+    "APP_DIRECTORIES": ".",
+    "PORTS": "3020",
+    "DB_NAMES": "dashboard.db",
+    "DEPLOY_URLS": "dashboard.masterweaver.de",
+    "SCOPE_EXAMPLES": "dashboard, shared",
+    "MEMORY_PATH": ".claude/memory",
+    "WELCOME_MESSAGE": "Welcome to the Master Weaver Dashboard - central management panel",
+    "FILTER_NAMES": "logto",
+    "VALIDATION_COMMANDS": "pnpm build && pnpm test",
+    "ABSTRACTION_CHECK": "Standalone app - no multi-app abstraction needed",
+    "ABSTRACTION_COMPLIANCE_CHECK": "N/A",
+    "EXTRA_AGENTS": ""
+  },
+  "overrides": {},
+  "extraFiles": {},
+  "skipFiles": [
+    "claude-hooks/finder/deploy-safety.ts",
+    "claude-hooks/finder/deploy-write-safety.ts",
+    "claude-hooks/finder/product-key-consolidated.ts",
+    "claude-hooks/finder/product-key-validator.ts",
+    "claude-hooks/finder/schema-drift-detector.ts",
+    "claude-hooks/finder/shared-package-guard.ts",
+    "claude-hooks/finder/translation-completeness.ts",
+    "claude-hooks/odyn/cad-safety-hook.ts",
+    "claude-hooks/odyn/thermal-validator.ts",
+    "claude-hooks/odyn/device-key-hook.ts",
+    "claude-hooks/odyn/pin-conflict-detector.ts",
+    "claude-skills/finder",
+    "claude-skills/odyn",
+    "claude-agents/finder"
+  ]
+}

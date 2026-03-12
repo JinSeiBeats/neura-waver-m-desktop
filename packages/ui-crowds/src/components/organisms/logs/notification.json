@@ -1,0 +1,16 @@
+[
+  {
+    "session_id": "e28d4ce8-5230-497a-83f3-a78e859eec67",
+    "transcript_path": "/home/oko/.claude/projects/-mnt-c-Users-olive-Documents-AI-Projects-CROWDS/e28d4ce8-5230-497a-83f3-a78e859eec67.jsonl",
+    "cwd": "/mnt/c/Users/olive/Documents/AI_Projects/CROWDS/packages/ui/src/components/organisms",
+    "hook_event_name": "Notification",
+    "message": "Claude needs your permission to use Bash"
+  },
+  {
+    "session_id": "e28d4ce8-5230-497a-83f3-a78e859eec67",
+    "transcript_path": "/home/oko/.claude/projects/-mnt-c-Users-olive-Documents-AI-Projects-CROWDS/e28d4ce8-5230-497a-83f3-a78e859eec67.jsonl",
+    "cwd": "/mnt/c/Users/olive/Documents/AI_Projects/CROWDS/packages/ui/src/components/organisms",
+    "hook_event_name": "Notification",
+    "message": "Claude needs your permission to use Bash"
+  }
+]

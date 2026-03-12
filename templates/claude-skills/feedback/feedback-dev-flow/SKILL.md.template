@@ -1,0 +1,29 @@
+# {{PROJECT_NAME}} - Feedback Dev Flow Pipeline
+
+Manage the automated feedback-to-fix pipeline for {{PROJECT_NAME}}.
+
+## Workflow
+1. User submits feedback (bug/feature/general)
+2. Admin creates a dev flow request from feedback
+3. Worker generates an AI plan (review steps, affected files)
+4. Admin reviews and approves/rejects the plan
+5. Worker executes the approved plan (creates branch, commits, pushes)
+6. Admin reviews the PR and merges
+
+## Target Apps
+{{APP_LIST}}
+
+## Key Files
+- `src/actions/dev-flow-actions.ts` -- Server actions for the pipeline
+- `src/lib/dev-flow/state-machine.ts` -- Configurable state transitions
+- `src/lib/dev-flow/worker-client.ts` -- HTTP client to worker service
+- `src/app/api/dev-flow/webhook/route.ts` -- Worker callback receiver
+- `config/feedback-starter.config.ts` -- State machine and module config
+
+## Validation
+{{VALIDATION_COMMANDS}}
+
+## Environment Variables
+- `DEV_FLOW_WORKER_URL` -- Worker service URL
+- `DEV_FLOW_WORKER_SECRET` -- Bearer token for worker API
+- `DEV_FLOW_CALLBACK_SECRET` -- Bearer token for webhook callbacks

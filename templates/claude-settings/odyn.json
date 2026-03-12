@@ -1,0 +1,55 @@
+{
+  "permissions": {
+    "deny": [
+      "Read(packages/firmware-sdk/src/keys/**)",
+      "Write(packages/firmware-sdk/src/keys/**)",
+      "Edit(packages/firmware-sdk/src/keys/**)",
+      "Read(**/*.stl)",
+      "Read(**/*.step)",
+      "Read(**/*.iges)",
+      "Write(**/*.stl)",
+      "Write(**/*.step)",
+      "Write(**/*.iges)",
+      "Bash(*flash firmware*)",
+      "Bash(*ota push*)",
+      "Bash(*device reset --hard*)",
+      "Bash(*esptool*erase_flash*)"
+    ]
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Write|Edit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "npx tsx .claude/hooks/cad-safety-hook.ts",
+            "timeout": 10000
+          },
+          {
+            "type": "command",
+            "command": "npx tsx .claude/hooks/thermal-validator.ts",
+            "timeout": 10000
+          },
+          {
+            "type": "command",
+            "command": "npx tsx .claude/hooks/device-key-hook.ts",
+            "timeout": 10000
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Write|Edit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "npx tsx .claude/hooks/pin-conflict-detector.ts",
+            "timeout": 15000
+          }
+        ]
+      }
+    ]
+  }
+}

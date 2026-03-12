@@ -1,0 +1,12 @@
+[
+  {"schluessel": "2", "bezeichnung": "Umsatzsteuer 7%", "steuersatz": 7.0, "steuerkonto": "1771", "typ": "umsatzsteuer", "ustva_kennzahl": "86"},
+  {"schluessel": "3", "bezeichnung": "Umsatzsteuer 19%", "steuersatz": 19.0, "steuerkonto": "1776", "typ": "umsatzsteuer", "ustva_kennzahl": "81"},
+  {"schluessel": "5", "bezeichnung": "Umsatzsteuer 0% steuerfrei mit VSt-Abzug", "steuersatz": 0.0, "steuerkonto": null, "typ": "umsatzsteuer", "ustva_kennzahl": "43"},
+  {"schluessel": "8", "bezeichnung": "Vorsteuer 7%", "steuersatz": 7.0, "steuerkonto": "1570", "typ": "vorsteuer", "ustva_kennzahl": "66"},
+  {"schluessel": "9", "bezeichnung": "Vorsteuer 19%", "steuersatz": 19.0, "steuerkonto": "1576", "typ": "vorsteuer", "ustva_kennzahl": "66"},
+  {"schluessel": "10", "bezeichnung": "Innergemeinschaftlicher Erwerb USt+VSt 19%", "steuersatz": 19.0, "steuerkonto": "1774", "typ": "umsatzsteuer", "ustva_kennzahl": "89"},
+  {"schluessel": "11", "bezeichnung": "Steuerfrei §4 Nr. 1a UStG (EU-Lieferung)", "steuersatz": 0.0, "steuerkonto": null, "typ": "umsatzsteuer", "ustva_kennzahl": "41"},
+  {"schluessel": "12", "bezeichnung": "Steuerfrei §4 Nr. 1a UStG (Ausfuhrlieferung)", "steuersatz": 0.0, "steuerkonto": null, "typ": "umsatzsteuer", "ustva_kennzahl": "43"},
+  {"schluessel": "13", "bezeichnung": "Reverse Charge §13b (Leistungsempfaenger)", "steuersatz": 19.0, "steuerkonto": "1787", "typ": "umsatzsteuer", "ustva_kennzahl": "46"},
+  {"schluessel": "40", "bezeichnung": "USt-frei ohne VSt-Abzug (Kleinunternehmer)", "steuersatz": 0.0, "steuerkonto": null, "typ": "umsatzsteuer", "ustva_kennzahl": null}
+]

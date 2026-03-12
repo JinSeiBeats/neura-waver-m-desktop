@@ -1,0 +1,56 @@
+{
+  "name": "@mw/ui-admin",
+  "version": "0.1.0",
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com"
+  },
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./activity-pulse": "./src/ActivityPulse.tsx",
+    "./admin-dashboard-client": "./src/AdminDashboardClient.tsx",
+    "./admin-icon": "./src/AdminIcon.tsx",
+    "./admin-layout-client": "./src/AdminLayoutClient.tsx",
+    "./admin-sidebar-wrapper": "./src/AdminSidebarWrapper.tsx",
+    "./animated-card-grid": "./src/AnimatedCardGrid.tsx",
+    "./command-palette": "./src/CommandPalette.tsx",
+    "./command-palette-provider": "./src/CommandPaletteProvider.tsx",
+    "./count-up-number": "./src/CountUpNumber.tsx",
+    "./dashboard-section": "./src/DashboardSection.tsx",
+    "./favorite-cards": "./src/FavoriteCards.tsx",
+    "./flow-nav-widget": "./src/FlowNavWidget.tsx",
+    "./focus-mode-controller": "./src/FocusModeController.tsx",
+    "./focus-mode-toggle": "./src/FocusModeToggle.tsx",
+    "./focus-timer": "./src/FocusTimer.tsx",
+    "./guided-flow": "./src/guided-flow/index.ts",
+    "./guided-flow/area-select": "./src/guided-flow/GuidedFlowAreaSelect.tsx",
+    "./guided-flow/container": "./src/guided-flow/GuidedFlowContainer.tsx",
+    "./guided-flow/dest-select": "./src/guided-flow/GuidedFlowDestSelect.tsx",
+    "./guided-flow/progress": "./src/guided-flow/GuidedFlowProgress.tsx",
+    "./guided-flow/quick-start": "./src/guided-flow/GuidedFlowQuickStart.tsx",
+    "./keyboard-shortcuts-help": "./src/KeyboardShortcutsHelp.tsx",
+    "./kpi-card": "./src/KpiCard.tsx",
+    "./progress-ring": "./src/ProgressRing.tsx",
+    "./recently-visited-cards": "./src/RecentlyVisitedCards.tsx",
+    "./sidebar-rail": "./src/SidebarRail.tsx",
+    "./sparkline": "./src/Sparkline.tsx",
+    "./spotlight-overlay": "./src/SpotlightOverlay.tsx",
+    "./zen-onboarding": "./src/ZenOnboarding.tsx"
+  },
+  "dependencies": {
+    "@mw/shared-lib": "workspace:*",
+    "lucide-react": ">=0.400.0"
+  },
+  "peerDependencies": {
+    "react": ">=19.0.0",
+    "react-dom": ">=19.0.0",
+    "cmdk": ">=1.0.0"
+  },
+  "peerDependenciesMeta": {
+    "cmdk": { "optional": true }
+  },
+  "devDependencies": {
+    "@mw/tsconfig": "workspace:*",
+    "typescript": "^5.8.2"
+  }
+}

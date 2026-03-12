@@ -1,0 +1,66 @@
+{
+  "name": "@mw/shared-lib",
+  "version": "0.1.0",
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com"
+  },
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./logger": "./src/lib/logger.ts",
+    "./utils": "./src/lib/utils.ts",
+    "./roles": "./src/lib/roles.ts",
+    "./rate-limit": "./src/lib/rate-limit.ts",
+    "./sanitize-html": "./src/lib/sanitize-html.ts",
+    "./url-utils": "./src/lib/url-utils.ts",
+    "./sql-utils": "./src/lib/sql-utils.ts",
+    "./bug-hunt-scoring": "./src/lib/bug-hunt-scoring.ts",
+    "./dashboard-periods": "./src/lib/dashboard-periods.ts",
+    "./seo-audit-utils": "./src/lib/seo-audit-utils.ts",
+    "./tracking-client": "./src/lib/tracking-client.ts",
+    "./openmailer-client": "./src/lib/openmailer-client.ts",
+    "./railway-api": "./src/lib/railway-api.ts",
+    "./logto-management-api": "./src/lib/logto-management-api.ts",
+    "./next-config-factory": "./src/lib/next-config-factory.ts",
+    "./screenshot-capture": "./src/lib/screenshot-capture.ts",
+    "./semrush-api": "./src/lib/semrush-api.ts",
+    "./web-vitals-client": "./src/lib/web-vitals-client.ts",
+    "./guided-flow-factory": "./src/lib/guided-flow-factory.ts",
+    "./guided-flow-utils": "./src/lib/guided-flow-utils.ts",
+    "./stores/admin-nav": "./src/stores/adminNavStore.ts",
+    "./stores/toast": "./src/stores/toastStore.ts",
+    "./stores/consent": "./src/stores/consentStore.ts",
+    "./stores/design-panel": "./src/stores/designPanelStore.ts",
+    "./stores/email": "./src/stores/emailStore.ts",
+    "./db/create-db": "./src/db/create-db.ts",
+    "./i18n/routing": "./src/i18n/routing.ts",
+    "./actions/finder-auth": "./src/actions/finder-auth-actions.ts",
+    "./types/admin": "./src/types/admin.ts",
+    "./types/admin-guided-flow": "./src/types/admin-guided-flow.ts",
+    "./types/admin-onboarding": "./src/types/admin-onboarding.ts",
+    "./hooks/admin-shortcuts": "./src/hooks/useAdminShortcuts.ts"
+  },
+  "dependencies": {
+    "clsx": "^2.1.1"
+  },
+  "peerDependencies": {
+    "zustand": ">=5.0.0",
+    "better-sqlite3": ">=11.0.0",
+    "drizzle-orm": ">=0.43.0",
+    "next": ">=15.0.0",
+    "next-intl": ">=4.0.0",
+    "react": ">=19.0.0"
+  },
+  "peerDependenciesMeta": {
+    "zustand": { "optional": true },
+    "better-sqlite3": { "optional": true },
+    "drizzle-orm": { "optional": true },
+    "next": { "optional": true },
+    "next-intl": { "optional": true },
+    "react": { "optional": true }
+  },
+  "devDependencies": {
+    "@mw/tsconfig": "workspace:*",
+    "typescript": "^5.8.2"
+  }
+}

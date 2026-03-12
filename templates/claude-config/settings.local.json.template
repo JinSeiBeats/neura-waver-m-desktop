@@ -1,0 +1,35 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash",
+      "Read",
+      "Write",
+      "Edit",
+      "Glob",
+      "Grep",
+      "WebFetch",
+      "WebSearch",
+      "NotebookEdit",
+      "Task",
+      "TodoWrite",
+      "Skill",
+      "AskUserQuestion",
+      "EnterPlanMode",
+      "ExitPlanMode",
+      "EnterWorktree",
+
+      "mcp__serena__*",
+      "mcp__chrome-devtools__*",
+      "mcp__sequential-thinking__*",
+      "mcp__railway-mcp-server__*"
+    ]
+  },
+
+  "enableAllProjectMcpServers": true,
+  "enabledMcpjsonServers": [
+    "sequential-thinking",
+    "serena",
+    "chrome-devtools",
+    "railway-mcp-server"
+  ]
+}

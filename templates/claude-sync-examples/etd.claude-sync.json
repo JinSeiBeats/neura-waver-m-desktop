@@ -1,0 +1,39 @@
+{
+  "$schema": "../claude-sync.schema.json",
+  "ecosystem": "etd",
+  "variables": {
+    "PROJECT_NAME": "master-weaver-ersatzteildrucken",
+    "PROTECTED_DIRS": "src/lib,src/db",
+    "APP_LIST": "ersatzteildrucken",
+    "APP_DIRECTORIES": ".",
+    "PORTS": "3005",
+    "DB_NAMES": "ersatzteildrucken.db",
+    "DEPLOY_URLS": "ersatzteildrucken.de",
+    "SCOPE_EXAMPLES": "etd, shared, openmailer",
+    "MEMORY_PATH": ".claude/memory",
+    "WELCOME_MESSAGE": "Welcome to Ersatzteildrucken - 3D printed spare parts marketplace",
+    "FILTER_NAMES": "openmailer,drizzle,logto",
+    "VALIDATION_COMMANDS": "pnpm build && pnpm test",
+    "ABSTRACTION_CHECK": "Single-app repo - no product-key abstraction needed",
+    "ABSTRACTION_COMPLIANCE_CHECK": "N/A",
+    "EXTRA_AGENTS": ""
+  },
+  "overrides": {},
+  "extraFiles": {},
+  "skipFiles": [
+    "claude-hooks/finder/deploy-safety.ts",
+    "claude-hooks/finder/deploy-write-safety.ts",
+    "claude-hooks/finder/product-key-consolidated.ts",
+    "claude-hooks/finder/product-key-validator.ts",
+    "claude-hooks/finder/schema-drift-detector.ts",
+    "claude-hooks/finder/shared-package-guard.ts",
+    "claude-hooks/finder/translation-completeness.ts",
+    "claude-hooks/odyn/cad-safety-hook.ts",
+    "claude-hooks/odyn/thermal-validator.ts",
+    "claude-hooks/odyn/device-key-hook.ts",
+    "claude-hooks/odyn/pin-conflict-detector.ts",
+    "claude-skills/finder",
+    "claude-skills/odyn",
+    "claude-agents/finder"
+  ]
+}
