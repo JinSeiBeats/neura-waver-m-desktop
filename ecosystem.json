@@ -51,24 +51,26 @@
       }
     },
     "dashboard": {
-      "description": "Central management dashboard",
+      "description": "Central management dashboard — template registry + monorepo starter",
       "repos": {
         "master-weaver-dashboard": {
-          "type": "standalone",
-          "stack": ["next16", "react19", "tailwind4"],
-          "packageManager": "pnpm",
-          "hasOpenmailer": false,
-          "hasOpenaccounting": false,
-          "hasClaude": true
-        },
-        "master-weaver-dashboard-starter": {
-          "type": "starter",
-          "stack": ["next16", "react19", "tailwind4"],
+          "type": "template-registry",
+          "stack": ["next15", "react19", "tailwind4", "astro5", "vite", "express", "grafana"],
           "packageManager": "pnpm",
           "hasOpenmailer": false,
           "hasOpenaccounting": false,
           "hasClaude": true,
-          "templateFor": "dashboard"
+          "customFeatures": ["multi-template", "data-adapters", "design-tokens", "multi-tenant"]
+        },
+        "master-weaver-dashboard-starter": {
+          "type": "starter",
+          "stack": ["next15", "react19", "tailwind4", "drizzle", "recharts", "zustand"],
+          "packageManager": "pnpm",
+          "hasOpenmailer": false,
+          "hasOpenaccounting": false,
+          "hasClaude": true,
+          "templateFor": "dashboard",
+          "packages": ["config", "shared", "data-adapters", "theming", "tsconfig"]
         }
       }
     },
@@ -177,11 +179,11 @@
     "@mw/ui-admin": { "consumers": ["finder", "etd"], "tier": 2 },
     "@mw/ui-base": { "consumers": ["finder", "etd", "crowds"], "tier": 2 },
     "@mw/ui-seo": { "consumers": ["finder", "etd"], "tier": 2 },
-    "@mw/ui-auth": { "consumers": ["finder", "etd", "odyn", "dashboard", "crowds"], "tier": 2 },
+    "@mw/ui-auth": { "consumers": ["finder", "etd", "odyn", "crowds"], "tier": 2 },
     "@mw/ui-consent": { "consumers": ["finder", "etd", "crowds"], "tier": 2 },
     "@mw/ui-tracking": { "consumers": ["finder", "etd"], "tier": 2 },
     "@mw/ui-shared": { "consumers": ["finder", "etd", "crowds"], "tier": 2 },
-    "@mw/auth-nextauth": { "consumers": ["finder", "etd", "odyn", "dashboard", "crowds"], "tier": 2 },
+    "@mw/auth-nextauth": { "consumers": ["finder", "etd", "odyn", "crowds"], "tier": 2 },
     "@mw/config": { "consumers": ["finder", "etd", "odyn", "dashboard", "crowds"], "tier": 2 },
     "@mw/product-config": { "consumers": ["finder", "etd"], "tier": 2 },
 
@@ -200,6 +202,8 @@
 
     "@mw/feedback-core": { "consumers": ["feedback", "finder", "odyn", "crowds", "dashboard"], "tier": 2 },
     "@mw/worker-core": { "consumers": ["feedback", "finder", "odyn", "crowds"], "tier": 2 },
-    "@mw/devtools-manager": { "consumers": ["devtools", "feedback", "odyn", "finder", "crowds", "dashboard"], "tier": 2 }
+    "@mw/devtools-manager": { "consumers": ["devtools", "feedback", "odyn", "finder", "crowds", "dashboard"], "tier": 2 },
+
+    "@mw/test-utils": { "consumers": ["finder", "etd", "odyn", "dashboard", "crowds", "feedback"], "tier": 2 }
   }
 }

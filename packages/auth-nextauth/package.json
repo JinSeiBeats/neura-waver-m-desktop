@@ -3,18 +3,43 @@
   "version": "1.0.0",
   "description": "NextAuth v5 + Logto OIDC factory for the Master Weaver ecosystem",
   "type": "module",
-  "main": "./src/index.ts",
-  "types": "./src/index.ts",
+  "main": "./dist/index.mjs",
+  "module": "./dist/index.mjs",
+  "types": "./dist/index.d.mts",
   "exports": {
-    ".": "./src/index.ts",
-    "./types": "./src/types.ts"
+    ".": {
+      "import": "./dist/index.mjs",
+      "require": "./dist/index.cjs",
+      "types": "./dist/index.d.mts"
+    },
+    "./types": {
+      "import": "./dist/types.mjs",
+      "require": "./dist/types.cjs",
+      "types": "./dist/types.d.mts"
+    },
+    "./logto-provider": {
+      "import": "./dist/logto-provider.mjs",
+      "require": "./dist/logto-provider.cjs",
+      "types": "./dist/logto-provider.d.mts"
+    },
+    "./admin-auth": {
+      "import": "./dist/admin-auth.mjs",
+      "require": "./dist/admin-auth.cjs",
+      "types": "./dist/admin-auth.d.mts"
+    }
   },
-  "files": ["src"],
+  "files": ["dist", "src"],
+  "scripts": {
+    "build": "tsup",
+    "dev": "tsup --watch",
+    "typecheck": "tsc --noEmit"
+  },
   "dependencies": {
     "@mw/shared-lib": "workspace:*"
   },
   "peerDependencies": {
     "next-auth": "*",
+    "@auth/core": "*",
     "@auth/drizzle-adapter": "*",
     "drizzle-orm": "*",
     "next": "*"
@@ -22,6 +47,7 @@
   "devDependencies": {
     "@mw/tsconfig": "workspace:*",
     "@types/node": "^25.3.0",
+    "tsup": "^8.0.0",
     "typescript": "^5.9.0"
   },
   "publishConfig": {

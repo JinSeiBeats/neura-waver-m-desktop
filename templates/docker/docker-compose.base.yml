@@ -1,0 +1,63 @@
+# ============================================
+# Master Weaver — Docker Compose Base Anchors
+# ============================================
+# Shared YAML anchors for all ecosystem repos.
+# Import this file via `docker compose -f docker-compose.base.yml -f docker-compose.dev.yml up`
+# or copy the x-* blocks into your repo's docker-compose.dev.yml.
+#
+# Requires: Docker Compose v2.20+ (merge support for x-* extensions)
+# ============================================
+
+# ------------------------------------------------------------------
+# x-dev-base: Common config for pnpm + turbo monorepo dev containers
+# ------------------------------------------------------------------
+# Usage in services:
+#   my-service:
+#     <<: *dev-base
+#     environment:
+#       - APP_FILTER=my-app-name
+#       - PORT=3011
+#     ports:
+#       - "3011:3011"
+# ------------------------------------------------------------------
+x-dev-base: &dev-base
+  image: node:22-alpine
+  working_dir: /app
+  environment:
+    - NODE_ENV=development
+  volumes:
+    # Mount the entire monorepo so turbo, pnpm workspaces, and
+    # shared packages all resolve correctly.
+    - .:/app
+    # Root node_modules — anonymous volume prevents host/container
+    # OS/arch conflicts.
+    - /app/node_modules
+  networks:
+    - dev
+  restart: "no"
+  # Install deps on first run, then start the turbo dev server.
+  # Subsequent runs reuse the anonymous node_modules volume.
+  # $$APP_FILTER is escaped so Docker Compose passes $APP_FILTER
+  # to the shell inside the container.
+  entrypoint: /bin/sh -c "corepack enable pnpm && pnpm install && exec pnpm turbo dev --filter=$$APP_FILTER"
+
+# ------------------------------------------------------------------
+# x-chrome-worker: Browserless Chrome for DevTools / scraping / testing
+# ------------------------------------------------------------------
+x-chrome-worker: &chrome-worker
+  image: browserless/chrome:latest
+  environment:
+    - CONNECTION_TIMEOUT=600000
+    - MAX_CONCURRENT_SESSIONS=3
+    - PREBOOT_CHROME=true
+    - KEEP_ALIVE=true
+  extra_hosts:
+    - "host.docker.internal:host-gateway"
+  restart: unless-stopped
+
+# ------------------------------------------------------------------
+# Default network — all services on the same bridge
+# ------------------------------------------------------------------
+networks:
+  dev:
+    driver: bridge

@@ -32,9 +32,35 @@
     "./stores/consent": "./src/stores/consentStore.ts",
     "./stores/design-panel": "./src/stores/designPanelStore.ts",
     "./stores/email": "./src/stores/emailStore.ts",
+    "./db": "./src/db/index.ts",
     "./db/create-db": "./src/db/create-db.ts",
+    "./db/schema": "./src/db/schema/index.ts",
+    "./db/schema/auth": "./src/db/schema/auth.ts",
+    "./db/schema/categories": "./src/db/schema/categories.ts",
+    "./db/schema/community": "./src/db/schema/community.ts",
+    "./db/schema/collections": "./src/db/schema/collections.ts",
+    "./db/schema/admin": "./src/db/schema/admin.ts",
+    "./db/schema/ads": "./src/db/schema/ads.ts",
+    "./i18n": "./src/i18n/index.ts",
+    "./i18n/config": "./src/i18n/config.ts",
+    "./i18n/types": "./src/i18n/types.ts",
     "./i18n/routing": "./src/i18n/routing.ts",
+    "./i18n/request": "./src/i18n/request.ts",
+    "./i18n/messages/en": "./src/i18n/messages/en.json",
+    "./i18n/messages/de": "./src/i18n/messages/de.json",
     "./actions/finder-auth": "./src/actions/finder-auth-actions.ts",
+    "./actions": "./src/actions/index.ts",
+    "./actions/types": "./src/actions/types.ts",
+    "./actions/consent": "./src/actions/consent-actions.ts",
+    "./actions/campaign": "./src/actions/campaign-actions.ts",
+    "./actions/cohort": "./src/actions/cohort-actions.ts",
+    "./actions/segment": "./src/actions/segment-actions.ts",
+    "./actions/lead-score": "./src/actions/lead-score-actions.ts",
+    "./actions/workflow": "./src/actions/workflow-actions.ts",
+    "./actions/ranking": "./src/actions/ranking-actions.ts",
+    "./actions/user-notes": "./src/actions/user-notes-actions.ts",
+    "./actions/user-edit": "./src/actions/user-edit-actions.ts",
+    "./actions/user-class": "./src/actions/user-class-actions.ts",
     "./types/admin": "./src/types/admin.ts",
     "./types/admin-guided-flow": "./src/types/admin-guided-flow.ts",
     "./types/admin-onboarding": "./src/types/admin-onboarding.ts",
@@ -44,23 +70,40 @@
     "clsx": "^2.1.1"
   },
   "peerDependencies": {
-    "zustand": ">=5.0.0",
     "better-sqlite3": ">=11.0.0",
     "drizzle-orm": ">=0.43.0",
     "next": ">=15.0.0",
     "next-intl": ">=4.0.0",
-    "react": ">=19.0.0"
+    "react": ">=19.0.0",
+    "zod": ">=3.0.0",
+    "zustand": ">=5.0.0"
   },
   "peerDependenciesMeta": {
-    "zustand": { "optional": true },
-    "better-sqlite3": { "optional": true },
-    "drizzle-orm": { "optional": true },
-    "next": { "optional": true },
-    "next-intl": { "optional": true },
-    "react": { "optional": true }
+    "zustand": {
+      "optional": true
+    },
+    "better-sqlite3": {
+      "optional": true
+    },
+    "drizzle-orm": {
+      "optional": true
+    },
+    "next": {
+      "optional": true
+    },
+    "next-intl": {
+      "optional": true
+    },
+    "react": {
+      "optional": true
+    },
+    "zod": {
+      "optional": true
+    }
   },
   "devDependencies": {
     "@mw/tsconfig": "workspace:*",
-    "typescript": "^5.8.2"
+    "typescript": "^5.8.2",
+    "zod": "^4.3.6"
   }
 }

@@ -30,7 +30,7 @@ export type QueueName = (typeof QUEUE_NAMES)[keyof typeof QUEUE_NAMES];
  *
  * @example
  * ```ts
- * import { createQueue, QUEUE_NAMES } from "@finder/openmailer-queue";
+ * import { createQueue, QUEUE_NAMES } from "@mw/openmailer-queue";
  *
  * const emailQueue = createQueue(QUEUE_NAMES.EMAIL);
  * await emailQueue.add("send-batch", { campaignId: "abc", contactIds: ["1","2"] });

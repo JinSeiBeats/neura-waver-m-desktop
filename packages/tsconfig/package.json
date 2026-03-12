@@ -2,7 +2,14 @@
   "name": "@mw/tsconfig",
   "version": "1.0.0",
   "description": "Shared TypeScript configurations for the Master Weaver ecosystem",
-  "files": ["base.json", "nextjs.json"],
+  "license": "UNLICENSED",
+  "private": true,
+  "exports": {
+    "./base.json": "./base.json",
+    "./nextjs.json": "./nextjs.json",
+    "./library.json": "./library.json"
+  },
+  "files": ["base.json", "nextjs.json", "library.json"],
   "publishConfig": {
     "registry": "https://npm.pkg.github.com"
   }

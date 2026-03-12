@@ -1,0 +1,68 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "description": "Renovate config for Finder ecosystem repos (monorepo with OpenMailer, OpenAccounting, multi-app).",
+  "extends": [
+    "local>master-weaver-master:templates/renovate/renovate.base.json"
+  ],
+  "packageRules": [
+    {
+      "description": "Group OpenMailer internal packages",
+      "groupName": "openmailer",
+      "matchPackagePatterns": ["^@openmailer/"],
+      "matchPackageNames": [
+        "nodemailer",
+        "@types/nodemailer",
+        "bull",
+        "bullmq",
+        "ioredis"
+      ],
+      "automerge": false
+    },
+    {
+      "description": "Group next-auth (beta track — requires careful review)",
+      "groupName": "next-auth",
+      "matchPackageNames": [
+        "next-auth",
+        "@auth/drizzle-adapter",
+        "@auth/core"
+      ],
+      "automerge": false,
+      "labels": ["dependencies", "auth", "needs-review"]
+    },
+    {
+      "description": "Group next-intl with routing helpers",
+      "groupName": "next-intl",
+      "matchPackageNames": [
+        "next-intl",
+        "use-intl",
+        "@formatjs/intl-localematcher",
+        "negotiator"
+      ],
+      "automerge": false
+    },
+    {
+      "description": "Group Recharts visualization library",
+      "groupName": "recharts",
+      "matchPackageNames": ["recharts"],
+      "automerge": true,
+      "matchUpdateTypes": ["minor", "patch"]
+    },
+    {
+      "description": "Group Redis/queue dependencies for OpenMailer",
+      "groupName": "redis-queue",
+      "matchPackageNames": [
+        "ioredis",
+        "bullmq",
+        "bull",
+        "@types/ioredis"
+      ],
+      "automerge": false
+    },
+    {
+      "description": "Ignore workspace protocol packages (pnpm workspace:*)",
+      "matchPackagePatterns": ["^@finder/", "^@openmailer/"],
+      "matchCurrentValue": "workspace:*",
+      "enabled": false
+    }
+  ]
+}

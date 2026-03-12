@@ -11,6 +11,9 @@
   },
   "files": ["src"],
   "scripts": {
+    "db:generate": "drizzle-kit generate",
+    "db:migrate": "drizzle-kit migrate",
+    "db:studio": "drizzle-kit studio",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
@@ -21,6 +24,7 @@
   "devDependencies": {
     "@mw/tsconfig": "workspace:*",
     "@types/pg": "^8.11.0",
+    "drizzle-kit": "^0.31.0",
     "typescript": "^5.9.0"
   },
   "publishConfig": {

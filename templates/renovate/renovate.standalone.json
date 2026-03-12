@@ -1,0 +1,57 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "description": "Renovate config for standalone repos (devtools-manager, etc.) without monorepo complexity.",
+  "extends": [
+    "local>master-weaver-master:templates/renovate/renovate.base.json"
+  ],
+  "packageRules": [
+    {
+      "description": "Group Express and middleware",
+      "groupName": "express",
+      "matchPackageNames": [
+        "express",
+        "@types/express",
+        "cors",
+        "@types/cors",
+        "helmet",
+        "compression",
+        "@types/compression",
+        "morgan",
+        "@types/morgan"
+      ],
+      "automerge": true,
+      "matchUpdateTypes": ["minor", "patch"]
+    },
+    {
+      "description": "Group Docker/container tooling",
+      "groupName": "docker-tooling",
+      "matchPackageNames": [
+        "dockerode",
+        "@types/dockerode"
+      ],
+      "automerge": false
+    },
+    {
+      "description": "Group Puppeteer/Chrome DevTools dependencies",
+      "groupName": "puppeteer-cdp",
+      "matchPackageNames": [
+        "puppeteer-core",
+        "chrome-remote-interface",
+        "lighthouse"
+      ],
+      "automerge": false
+    },
+    {
+      "description": "Group Node.js type definitions",
+      "groupName": "node-types",
+      "matchPackageNames": ["@types/node"],
+      "automerge": true,
+      "matchUpdateTypes": ["minor", "patch"]
+    },
+    {
+      "description": "Auto-merge all patch updates for standalone repos (lower risk surface)",
+      "matchUpdateTypes": ["patch"],
+      "automerge": true
+    }
+  ]
+}

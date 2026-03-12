@@ -1,15 +1,38 @@
 {
   "name": "@mw/product-config",
   "version": "1.0.0",
-  "description": "ProductConfig interface for the Master Weaver ecosystem",
+  "description": "Generic EntityConfig<T> base with ProductConfig and DeviceConfig extensions for the Master Weaver ecosystem",
   "type": "module",
-  "main": "./src/index.ts",
-  "types": "./src/index.ts",
+  "main": "dist/index.js",
+  "module": "dist/index.mjs",
+  "types": "dist/index.d.ts",
   "exports": {
-    ".": "./src/index.ts",
-    "./types": "./src/types.ts"
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.mjs",
+      "require": "./dist/index.js"
+    },
+    "./product": {
+      "types": "./dist/product-config.d.ts",
+      "import": "./dist/product-config.mjs",
+      "require": "./dist/product-config.js"
+    },
+    "./device": {
+      "types": "./dist/device-config.d.ts",
+      "import": "./dist/device-config.mjs",
+      "require": "./dist/device-config.js"
+    }
   },
-  "files": ["src"],
+  "files": ["dist", "src"],
+  "scripts": {
+    "build": "tsup",
+    "dev": "tsup --watch",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "tsup": "^8.5.1",
+    "typescript": "^5.9.3"
+  },
   "publishConfig": {
     "registry": "https://npm.pkg.github.com"
   }

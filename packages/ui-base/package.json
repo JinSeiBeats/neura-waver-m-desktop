@@ -1,23 +1,74 @@
 {
   "name": "@mw/ui-base",
-  "version": "0.1.0",
+  "version": "1.0.0",
+  "description": "Shared UI primitive components: Button, Card, Badge, Input, Select, Tabs, Skeleton, Textarea, ThemeToggle, SafeImage, and gamification widgets",
   "publishConfig": {
     "registry": "https://npm.pkg.github.com"
   },
   "type": "module",
+  "main": "dist/index.js",
+  "module": "dist/index.js",
+  "types": "dist/index.d.ts",
   "exports": {
-    ".": "./src/index.ts",
-    "./card": "./src/Card.tsx",
-    "./skeleton": "./src/Skeleton.tsx"
+    ".": {
+      "import": "./dist/index.js",
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./components/*": {
+      "import": "./dist/components/*.js",
+      "types": "./dist/components/*.d.ts",
+      "default": "./dist/components/*.js"
+    },
+    "./lib/utils": {
+      "import": "./dist/lib/utils.js",
+      "types": "./dist/lib/utils.d.ts",
+      "default": "./dist/lib/utils.js"
+    }
   },
-  "dependencies": {
-    "@mw/shared-lib": "workspace:*"
+  "scripts": {
+    "build": "tsup",
+    "dev": "tsup --watch",
+    "typecheck": "tsc --noEmit"
   },
   "peerDependencies": {
-    "react": ">=19.0.0"
+    "react": ">=18.0.0",
+    "react-dom": ">=18.0.0",
+    "lucide-react": ">=0.300.0",
+    "next-themes": ">=0.3.0"
+  },
+  "peerDependenciesMeta": {
+    "lucide-react": {
+      "optional": true
+    },
+    "next-themes": {
+      "optional": true
+    }
+  },
+  "dependencies": {
+    "clsx": "^2.1.0"
   },
   "devDependencies": {
     "@mw/tsconfig": "workspace:*",
+    "@types/react": "^18.3.18",
+    "lucide-react": "^0.460.0",
+    "next-themes": "^0.4.4",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "tsup": "^8.0.0",
     "typescript": "^5.8.2"
-  }
+  },
+  "keywords": [
+    "ui",
+    "components",
+    "react",
+    "tailwindcss",
+    "primitives",
+    "button",
+    "card",
+    "badge",
+    "input",
+    "skeleton",
+    "tabs"
+  ]
 }

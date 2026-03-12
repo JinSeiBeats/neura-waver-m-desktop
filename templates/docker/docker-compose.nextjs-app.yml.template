@@ -1,0 +1,41 @@
+# ============================================
+# Next.js App Service Template
+# ============================================
+# Template variables:
+#   {{APP_NAME}}       — Service name (e.g., filament-finder, odyn-hub)
+#   {{APP_FILTER}}     — Turbo filter name (e.g., filamenthub, odynhub)
+#   {{PORT}}           — Port number (e.g., 3012)
+#   {{ENV_FILE_PATH}}  — Path to .env.local (e.g., apps/filament-finder/.env.local)
+#   {{NETWORK_NAME}}   — Docker network name (e.g., finder-dev, odyn-dev)
+#
+# Optional variables (remove lines if unused):
+#   {{EXTRA_ENVIRONMENT}}  — Additional environment variables block
+#   {{DEPENDS_ON}}         — Service dependencies (e.g., worker)
+#   {{EXTRA_VOLUMES}}      — Additional anonymous volumes for workspace packages
+# ============================================
+
+# Requires x-dev-base anchor from docker-compose.base.yml
+# Include via:  docker compose -f docker-compose.base.yml -f <this-file> up
+
+services:
+  {{APP_NAME}}:
+    <<: *dev-base
+    container_name: {{APP_NAME}}-dev
+    environment:
+      - NODE_ENV=development
+      - APP_FILTER={{APP_FILTER}}
+      - PORT={{PORT}}
+      {{EXTRA_ENVIRONMENT}}
+    env_file:
+      - path: {{ENV_FILE_PATH}}
+        required: false
+    ports:
+      - "{{PORT}}:{{PORT}}"
+    volumes:
+      - .:/app
+      - /app/node_modules
+      - /app/apps/{{APP_NAME}}/node_modules
+      {{EXTRA_VOLUMES}}
+    networks:
+      - {{NETWORK_NAME}}
+    {{DEPENDS_ON}}

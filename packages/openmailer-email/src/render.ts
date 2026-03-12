@@ -26,7 +26,7 @@ export interface ContactData {
  *
  * @example
  * ```ts
- * import { renderTemplate } from "@finder/openmailer-email";
+ * import { renderTemplate } from "@mw/openmailer-email";
  *
  * const html = renderTemplate(
  *   "<p>Hello {{contact.firstName}}, your code is {{contact.custom.referralCode}}</p>",

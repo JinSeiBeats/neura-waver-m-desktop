@@ -1,0 +1,33 @@
+# ============================================
+# Chrome Browserless Worker Template
+# ============================================
+# Template variables:
+#   {{WORKER_NAME}}    — Service name (e.g., chrome-hub, chrome-maker)
+#   {{PORT}}           — External port mapping to internal 3000 (e.g., 9222)
+#   {{NETWORK_NAME}}   — Docker network name (e.g., odyn-dev, finder-dev)
+#
+# Optional variables (remove lines if unused):
+#   {{MAX_CONCURRENT_SESSIONS}}  — Max concurrent Chrome sessions (default: 3)
+#   {{CONNECTION_TIMEOUT}}       — Connection timeout in ms (default: 600000)
+#   {{PROFILE}}                  — Docker Compose profile gate (e.g., full, arena)
+# ============================================
+
+# Requires x-chrome-worker anchor from docker-compose.base.yml
+# Include via:  docker compose -f docker-compose.base.yml -f <this-file> up
+
+services:
+  {{WORKER_NAME}}:
+    <<: *chrome-worker
+    container_name: {{WORKER_NAME}}
+    ports:
+      - "{{PORT}}:3000"
+    environment:
+      - CONNECTION_TIMEOUT={{CONNECTION_TIMEOUT}}
+      - MAX_CONCURRENT_SESSIONS={{MAX_CONCURRENT_SESSIONS}}
+      - PREBOOT_CHROME=true
+      - KEEP_ALIVE=true
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    networks:
+      - {{NETWORK_NAME}}
+    {{PROFILE}}
