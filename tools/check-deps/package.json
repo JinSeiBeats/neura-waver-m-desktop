@@ -1,0 +1,14 @@
+{
+  "name": "@mw/check-deps",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "bin": {
+    "mw-check-deps": "./src/index.js"
+  },
+  "scripts": {
+    "check": "node src/index.js check",
+    "align": "node src/index.js align",
+    "fix": "node src/index.js fix --apply"
+  }
+}

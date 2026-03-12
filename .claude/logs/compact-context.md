@@ -1,23 +1,11 @@
-# Pre-Compact Context (2026-03-12T01:59:15.635Z)
+# Pre-Compact Context (2026-03-12T02:57:58.770Z)
 
 **Branch:** master
-**Affected areas:** packages/, templates/, audit/, cli/
+**Affected areas:** cli/
 
-**Changed files (17):**
-- .claude/
-- .github/
-- .gitignore
-- .husky/
-- .npmrc
-- CLAUDE.md
-- README.md
-- audit/
-- cli/
-- ecosystem.json
-- ecosystem.schema.json
+**Changed files (5):**
+- .claude/logs/errors.jsonl
+- cli/src/index.js
 - package.json
-- packages/
-- pnpm-lock.yaml
-- pnpm-workspace.yaml
-- templates/
-- turbo.json
+- cli/src/commands/tools.js
+- tools/

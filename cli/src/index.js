@@ -10,6 +10,7 @@ import { setup } from './commands/setup.js'
 import { upgrade } from './commands/upgrade.js'
 import { diff } from './commands/diff.js'
 import { publish } from './commands/publish.js'
+import { tools } from './commands/tools.js'
 
 const __dirname = dirname(fileURLToPath(import.meta.url))
 const ROOT = resolve(__dirname, '../..')
@@ -25,6 +26,7 @@ const commands = {
   upgrade,
   diff,
   publish,
+  tools,
   help: () => printHelp(),
 }
 
@@ -43,6 +45,7 @@ function printHelp() {
     upgrade [options]   Bump @mw/* versions across consuming repos
     diff [options]      Show shared code divergence (master vs repo)
     publish [options]   Publish changed @mw/* packages to registry
+    tools <tool>        Run operational tools (check-deps, db, railway, translation)
     help                Show this help message
 
   Audit options:
@@ -97,6 +100,10 @@ function printHelp() {
     mw publish --dry-run
     mw publish --all
     mw publish --package @mw/shared-lib
+    mw tools check-deps
+    mw tools db status --repo finder
+    mw tools railway check
+    mw tools translation check --verbose
 `)
 }
 

@@ -1,0 +1,6 @@
+{
+  "description": "Shared sections expected in all i18n-enabled repos",
+  "sharedSections": [
+    "common", "errors", "navigation"
+  ]
+}

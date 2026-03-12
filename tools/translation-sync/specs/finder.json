@@ -1,0 +1,12 @@
+{
+  "description": "Finder ecosystem translation spec",
+  "referenceLocale": "en",
+  "productSections": [
+    "machines", "filaments", "resins", "products",
+    "machine", "filament", "resin", "product"
+  ],
+  "sharedSections": [
+    "common", "admin", "auth", "navigation", "footer",
+    "seo", "errors", "forms", "pagination", "filters"
+  ]
+}
