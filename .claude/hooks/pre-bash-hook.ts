@@ -40,6 +40,7 @@ const SAFE_COMMANDS = [
   /^pnpm\s+(install|add|remove|run|exec)\b/, /^node\b/, /^npx\b/, /^tsx?\b/,
   /^grep\b/, /^find\b/, /^mkdir\b/, /^cp\b/, /^mv\b/, /^touch\b/,
   /^which\b/, /^env$/, /^printenv\b/, /^date$/, /^whoami$/,
+  /^lsof\b/, /^pgrep\b/, /^ss\b/, /^fd\b/, /^fdfind\b/, /^tput\b/, /^netstat\b/,
 ];
 
 const BLOCKED_PATTERNS: Array<{ pattern: RegExp; reason: string }> = [
@@ -66,6 +67,8 @@ const WARNING_PATTERNS: Array<{ pattern: RegExp; message: string }> = [
   { pattern: /git\s+branch\s+-[dD]\s/, message: "WARNING: Deleting a git branch." },
   { pattern: /(?:chmod|chown)\s+/, message: "WARNING: Changing file permissions/ownership." },
   { pattern: /curl\s+.*\|\s*(bash|sh|zsh)\b/, message: "WARNING: Piping curl to shell." },
+  { pattern: /cd\s+repos\/.*&&.*git\b/, message: "WARNING: Git operations inside repos/ submodules. Use the source repo directly." },
+  { pattern: /pnpm\s+publish\b(?!.*--dry-run)/, message: "WARNING: Publishing without --dry-run. Add --dry-run to preview first." },
 ];
 
 function normalizeCommand(cmd: string): string {
