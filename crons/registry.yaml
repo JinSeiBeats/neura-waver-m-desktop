@@ -268,4 +268,30 @@ ecosystems:
       runner: node-cron
       status: planned
 
+  affiliate:
+    - name: partner-sync
+      schedule: "0 */6 * * *"
+      description: "Sync partner statuses and activity from affiliate networks"
+      runner: node-cron
+      status: planned
+
+    - name: network-sync
+      schedule: "0 */4 * * *"
+      description: "Pull product feeds from configured affiliate networks (AWIN, Impact, Amazon, Direct)"
+      runner: node-cron
+      status: planned
+
+    - name: discovery-scan
+      schedule: "0 2 * * *"
+      description: "Crawl potential partner websites, score prospects with AI"
+      runner: node-cron
+      tier: ai-assisted
+      status: planned
+
+    - name: campaign-metrics
+      schedule: "0 */2 * * *"
+      description: "Collect campaign performance metrics and evaluate alert conditions"
+      runner: node-cron
+      status: planned
+
   admin: []

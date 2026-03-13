@@ -425,8 +425,8 @@
           "type": "starter",
           "accessTier": "open",
           "path": "master-weaver-affiliate-manager",
-          "stack": ["next15", "drizzle", "postgres", "turborepo", "express"],
-          "features": ["affiliate-crm", "network-integration", "crawler", "campaigns", "sync", "promotion-calendar", "campaign-templates", "performance-alerts"],
+          "stack": ["next15", "drizzle", "sqlite", "pnpm-workspace", "express"],
+          "features": ["affiliate-crm", "network-integration", "crawler", "campaigns", "sync", "promotion-calendar", "campaign-templates", "performance-alerts", "v1-api"],
           "sharedPackages": [
             "@mw/affiliate-core",
             "@mw/affiliate-ui",
@@ -445,14 +445,14 @@
           "templateFor": "affiliate-manager",
           "infrastructure": {
             "workers": ["crawler-worker", "sync-worker"],
-            "crons": ["partner-sync", "campaign-metrics", "discovery-scan", "alert-evaluation"],
+            "crons": ["partner-sync", "network-sync", "discovery-scan", "campaign-metrics"],
             "agents": ["discovery-agent", "sync-agent", "campaign-optimizer"],
             "services": [
               { "name": "affiliate-app", "port": 4100 },
               { "name": "crawler-worker", "port": 4101 }
             ],
             "deployment": "railway",
-            "starterScore": 0
+            "starterScore": 35
           }
         }
       }
