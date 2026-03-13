@@ -16,6 +16,7 @@
       "odyn":             { "min": 4120, "max": 4129 },
       "feedback":         { "min": 4130, "max": 4139 },
       "dashboard":        { "min": 4140, "max": 4149 },
+      "finance":          { "min": 4150, "max": 4159 },
       "roadmap":          { "min": 4200, "max": 4299 }
     },
     "reserved": [
@@ -79,7 +80,10 @@
       { "name": "admin-roadmap", "port": 4207, "owner": "roadmap" },
       { "name": "feedback-roadmap", "port": 4208, "owner": "roadmap" },
       { "name": "devtools-roadmap", "port": 4209, "owner": "roadmap" },
-      { "name": "roadmap-worker", "port": 4210, "owner": "roadmap" }
+      { "name": "roadmap-worker", "port": 4210, "owner": "roadmap" },
+
+      { "name": "finance-app", "port": 4150, "owner": "finance" },
+      { "name": "finance-api", "port": 4151, "owner": "finance" }
     ]
   },
   "ecosystems": {
@@ -203,14 +207,15 @@
       "description": "Crowd-sourced data platform — NestJS backend, WebSocket, marketplace",
       "repos": {
         "master-weaver-crowds": {
-          "type": "archived",
+          "type": "monorepo",
           "accessTier": "protected",
-          "note": "Superseded by master-weaver-crowds-starter (complete rewrite). Main/dev updated with crowds-starter content.",
-          "stack": ["next16", "react19", "e2b"],
+          "stack": ["next16", "react19", "tailwind4", "nestjs11", "socketio", "drizzle", "logto", "postgresql"],
           "packageManager": "pnpm",
-          "hasOpenmailer": false,
-          "hasOpenaccounting": false,
-          "hasClaude": true
+          "hasOpenmailer": true,
+          "hasOpenaccounting": true,
+          "hasClaude": true,
+          "apps": ["crowds-app", "crowds-teams", "crowds-api", "openmailer-worker"],
+          "packages": ["config", "shared", "shared-ui", "crowds-db", "tsconfig"]
         },
         "master-weaver-crowds-starter": {
           "type": "monorepo",
@@ -264,12 +269,46 @@
             "deployment": "railway",
             "starterScore": 0
           }
+        },
+        "master-weaver-ersatzteildrucken-starter": {
+          "type": "starter",
+          "accessTier": "open",
+          "stack": ["next16", "react19", "tailwind4", "drizzle", "logto"],
+          "packageManager": "pnpm",
+          "hasOpenmailer": true,
+          "hasOpenaccounting": true,
+          "hasClaude": true,
+          "templateFor": "etd",
+          "infrastructure": {
+            "workers": ["openmailer-worker"],
+            "crons": [],
+            "agents": [],
+            "services": [
+              { "name": "ersatzteildrucken", "port": 4080 },
+              { "name": "openmailer-api", "port": 4081 },
+              { "name": "openmailer-worker", "port": 4082 },
+              { "name": "lighthouse-service", "port": 4083 }
+            ],
+            "deployment": "railway",
+            "starterScore": 0
+          }
         }
       }
     },
     "admin": {
       "description": "Standalone admin panel template with modular feature toggles",
       "repos": {
+        "master-weaver-admin": {
+          "type": "monorepo",
+          "accessTier": "protected",
+          "stack": ["next16", "react19", "tailwind4", "drizzle", "logto"],
+          "packageManager": "pnpm",
+          "hasOpenmailer": true,
+          "hasOpenaccounting": true,
+          "hasClaude": true,
+          "apps": ["admin"],
+          "packages": ["config", "shared", "openaccounting", "tsconfig"]
+        },
         "master-weaver-admin-starter": {
           "type": "starter",
           "accessTier": "open",
@@ -295,6 +334,17 @@
     "feedback": {
       "description": "Standardized feedback loop and automated dev flow pipeline starter",
       "repos": {
+        "master-weaver-feedback": {
+          "type": "monorepo",
+          "accessTier": "protected",
+          "stack": ["next16", "react19", "tailwind4", "drizzle"],
+          "packageManager": "pnpm",
+          "hasOpenmailer": false,
+          "hasOpenaccounting": false,
+          "hasClaude": true,
+          "apps": ["feedback-app", "worker"],
+          "packages": ["feedback-config"]
+        },
         "master-weaver-feedback-starter": {
           "type": "starter",
           "accessTier": "open",
@@ -348,6 +398,17 @@
     "affiliate-manager": {
       "description": "Affiliate partnership CRM — partner discovery, network integration, campaign management, and finder sync",
       "repos": {
+        "master-weaver-affiliate": {
+          "type": "monorepo",
+          "accessTier": "protected",
+          "stack": ["next15", "drizzle", "postgres", "turborepo", "express"],
+          "packageManager": "pnpm",
+          "hasOpenmailer": false,
+          "hasOpenaccounting": false,
+          "hasClaude": true,
+          "apps": ["affiliate-app", "crawler-worker"],
+          "packages": ["affiliate-config"]
+        },
         "master-weaver-affiliate-manager": {
           "type": "starter",
           "accessTier": "open",
@@ -460,6 +521,58 @@
             "deployment": "docker",
             "starterScore": null
           }
+        },
+        "master-weaver-roadmap-starter": {
+          "type": "starter",
+          "accessTier": "open",
+          "stack": ["vite7", "react19", "next16", "tailwind4", "express5", "drizzle", "sqlite"],
+          "packageManager": "pnpm",
+          "hasOpenmailer": false,
+          "hasOpenaccounting": false,
+          "hasClaude": true,
+          "templateFor": "roadmap",
+          "apps": ["roadmap-vite", "roadmap-api", "roadmap-worker", "example-roadmap-fork"],
+          "packages": ["@roadmap/config", "@roadmap/shared", "@roadmap/shared-api", "@roadmap/tsconfig"],
+          "infrastructure": {
+            "workers": ["roadmap-worker"],
+            "crons": [],
+            "agents": [],
+            "services": [
+              { "name": "roadmap-vite", "port": 4200 },
+              { "name": "roadmap-api", "port": 4201 },
+              { "name": "roadmap-worker", "port": 4210 },
+              { "name": "example-roadmap-fork", "port": 4202 }
+            ],
+            "deployment": "docker",
+            "starterScore": 0
+          }
+        }
+      }
+    },
+    "finance": {
+      "description": "Financial tracking and reporting — starter sandbox for AI experimentation",
+      "repos": {
+        "master-weaver-finance": {
+          "type": "starter",
+          "accessTier": "open",
+          "stack": ["next16", "react19", "tailwind4", "fastify", "drizzle"],
+          "packageManager": "pnpm",
+          "hasOpenmailer": false,
+          "hasOpenaccounting": false,
+          "hasClaude": true,
+          "apps": ["finance-app", "finance-api", "worker"],
+          "packages": ["shared", "config", "tsconfig"],
+          "infrastructure": {
+            "workers": ["worker"],
+            "crons": [],
+            "agents": [],
+            "services": [
+              { "name": "finance-app", "port": 4150 },
+              { "name": "finance-api", "port": 4151 }
+            ],
+            "deployment": "railway",
+            "starterScore": 0
+          }
         }
       }
     }
@@ -469,8 +582,8 @@
       "description": "Original MW core orchestration (multi-agent CLI) - reference only",
       "type": "reference"
     },
-    "master-weaver-finance": {
-      "description": "Financial tracking and reporting",
+    "master-weaver-arconda-master": {
+      "description": "Arconda master reference - legacy",
       "type": "reference"
     }
   },
