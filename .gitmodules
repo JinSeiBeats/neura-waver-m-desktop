@@ -1,51 +1,66 @@
 [submodule "repos/master-weaver-finder"]
 	path = repos/master-weaver-finder
-	url = https://github.com/Oconemy/master-weaver-finder.git
+	url = https://github.com/Threedreamz/master-weaver-finder.git
 [submodule "repos/master-weaver-finder-starter"]
 	path = repos/master-weaver-finder-starter
-	url = https://github.com/Oconemy/master-weaver-finder-starter.git
+	url = https://github.com/Threedreamz/master-weaver-finder-starter.git
 [submodule "repos/master-weaver-ODYN"]
 	path = repos/master-weaver-ODYN
-	url = https://github.com/Oconemy/master-weaver-ODYN.git
+	url = https://github.com/Threedreamz/master-weaver-ODYN.git
 [submodule "repos/master-weaver-ODYN-starter"]
 	path = repos/master-weaver-ODYN-starter
-	url = https://github.com/Oconemy/master-weaver-ODYN-starter.git
+	url = https://github.com/Threedreamz/master-weaver-ODYN-starter.git
 [submodule "repos/master-weaver-dashboard"]
 	path = repos/master-weaver-dashboard
-	url = https://github.com/Oconemy/master-weaver-dashboard.git
+	url = https://github.com/Threedreamz/master-weaver-dashboard.git
 [submodule "repos/master-weaver-dashboard-starter"]
 	path = repos/master-weaver-dashboard-starter
-	url = https://github.com/Oconemy/master-weaver-dashboard-starter.git
+	url = https://github.com/Threedreamz/master-weaver-dashboard-starter.git
 [submodule "repos/master-weaver-crowds"]
 	path = repos/master-weaver-crowds
-	url = https://github.com/Oconemy/master-weaver-crowds.git
+	url = https://github.com/Threedreamz/master-weaver-crowds.git
 [submodule "repos/master-weaver-crowds-starter"]
 	path = repos/master-weaver-crowds-starter
-	url = https://github.com/Oconemy/master-weaver-crowds-starter.git
+	url = https://github.com/Threedreamz/master-weaver-crowds-starter.git
 [submodule "repos/master-weaver-ersatzteildrucken"]
 	path = repos/master-weaver-ersatzteildrucken
-	url = https://github.com/Oconemy/master-weaver-ersatzteildrucken.git
+	url = https://github.com/Threedreamz/master-weaver-ersatzteildrucken.git
 [submodule "repos/master-weaver-admin-starter"]
 	path = repos/master-weaver-admin-starter
-	url = https://github.com/Oconemy/master-weaver-admin-starter.git
+	url = https://github.com/Threedreamz/master-weaver-admin-starter.git
 [submodule "repos/master-weaver-feedback-starter"]
 	path = repos/master-weaver-feedback-starter
-	url = https://github.com/Oconemy/master-weaver-feedback-starter.git
+	url = https://github.com/Threedreamz/master-weaver-feedback-starter.git
 [submodule "repos/master-weaver-finance"]
 	path = repos/master-weaver-finance
-	url = https://github.com/Oconemy/master-weaver-finance.git
+	url = https://github.com/Threedreamz/master-weaver-finance.git
 [submodule "repos/master-weaver-roadmap"]
 	path = repos/master-weaver-roadmap
-	url = https://github.com/Oconemy/master-weaver-roadmap.git
+	url = https://github.com/Threedreamz/master-weaver-roadmap.git
 [submodule "repos/master-weaver-devtools-manager"]
 	path = repos/master-weaver-devtools-manager
-	url = https://github.com/Oconemy/master-weaver-devtools-manager.git
+	url = https://github.com/Threedreamz/master-weaver-devtools-manager.git
 [submodule "repos/master-weaver-affiliate-manager"]
 	path = repos/master-weaver-affiliate-manager
-	url = https://github.com/Oconemy/master-weaver-affiliate-manager.git
+	url = https://github.com/Threedreamz/master-weaver-affiliate-manager.git
 [submodule "repos/master-weaver-design"]
 	path = repos/master-weaver-design
-	url = https://github.com/Oconemy/master-weaver-design.git
+	url = https://github.com/Threedreamz/master-weaver-design.git
 [submodule "repos/master-weaver-design-starter"]
 	path = repos/master-weaver-design-starter
-	url = https://github.com/Oconemy/master-weaver-design-starter.git
+	url = https://github.com/Threedreamz/master-weaver-design-starter.git
+[submodule "repos/master-weaver-ersatzteildrucken-starter"]
+	path = repos/master-weaver-ersatzteildrucken-starter
+	url = https://github.com/Threedreamz/master-weaver-ersatzteildrucken-starter.git
+[submodule "repos/master-weaver-roadmap-starter"]
+	path = repos/master-weaver-roadmap-starter
+	url = https://github.com/Threedreamz/master-weaver-roadmap-starter.git
+[submodule "repos/master-weaver-admin"]
+	path = repos/master-weaver-admin
+	url = https://github.com/Threedreamz/master-weaver-admin.git
+[submodule "repos/master-weaver-feedback"]
+	path = repos/master-weaver-feedback
+	url = https://github.com/Threedreamz/master-weaver-feedback.git
+[submodule "repos/master-weaver-affiliate"]
+	path = repos/master-weaver-affiliate
+	url = https://github.com/Threedreamz/master-weaver-affiliate.git
