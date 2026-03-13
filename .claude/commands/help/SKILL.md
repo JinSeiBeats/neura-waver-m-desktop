@@ -38,6 +38,11 @@ Show all available slash commands, agents, and rules configured for master-weave
 | `/changelog [range]` | Generate changelog from conventional commits |
 | `/upgrade-deps [mode]` | Dependency upgrade automation (check, upgrade, major, security) |
 
+### Autonomous Improvement
+| Command | Description |
+|---------|-------------|
+| `/self-improvement [scope] [mode]` | Autonomous ecosystem improvement (20 agents, 6 phases, safe branch) |
+
 ### Git & Collaboration
 | Command | Description |
 |---------|-------------|
