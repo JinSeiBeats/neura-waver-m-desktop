@@ -58,15 +58,31 @@ async function accessCheck(root, args) {
     console.log()
   }
 
-  // Check org-level 2FA
+  // Check org-level 2FA for Threedreamz
   if (ghAvailable) {
     try {
       const orgInfo = execSync(
-        'gh api /orgs/Oconemy --jq ".two_factor_requirement_enabled // false"',
+        'gh api orgs/Threedreamz --jq ".two_factor_requirement_enabled // false"',
         { encoding: 'utf-8', stdio: ['pipe', 'pipe', 'pipe'], timeout: 10000 }
       ).trim()
       const twoFaEnabled = orgInfo === 'true'
       console.log(`  Org 2FA requirement: ${twoFaEnabled ? 'ENABLED' : 'NOT ENABLED'}`)
+
+      // Check member 2FA compliance
+      try {
+        const nonCompliant = execSync(
+          'gh api "orgs/Threedreamz/members?filter=2fa_disabled" --jq length',
+          { encoding: 'utf-8', stdio: ['pipe', 'pipe', 'pipe'], timeout: 10000 }
+        ).trim()
+        const totalMembers = execSync(
+          'gh api "orgs/Threedreamz/members" --jq length',
+          { encoding: 'utf-8', stdio: ['pipe', 'pipe', 'pipe'], timeout: 10000 }
+        ).trim()
+        const without2FA = parseInt(nonCompliant, 10)
+        const total = parseInt(totalMembers, 10)
+        console.log(`  Member 2FA compliance: ${total - without2FA}/${total} members have 2FA${without2FA > 0 ? ` (${without2FA} without!)` : ''}`)
+      } catch { /* ignore */ }
+
       console.log()
     } catch {
       console.log('  Org 2FA requirement: UNKNOWN (API access denied or rate limited)')
@@ -300,7 +316,7 @@ function checkGhCli() {
 function getGhBranchProtection(repoName) {
   try {
     const result = execSync(
-      `gh api repos/Oconemy/${repoName}/branches/main/protection --jq "{reviews: (.required_pull_request_reviews.required_approving_review_count // 0), enforce: .enforce_admins.enabled}" 2>/dev/null`,
+      `gh api repos/Threedreamz/${repoName}/branches/main/protection --jq "{reviews: (.required_pull_request_reviews.required_approving_review_count // 0), enforce: .enforce_admins.enabled}" 2>/dev/null`,
       { encoding: 'utf-8', stdio: ['pipe', 'pipe', 'pipe'], timeout: 10000 }
     ).trim()
 
