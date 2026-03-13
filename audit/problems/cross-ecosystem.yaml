@@ -1,0 +1,199 @@
+# Cross-Ecosystem Problems
+# Generated: 2026-03-13
+# Source: ecosystem-interconnectivity-2026-03-13.md
+
+- id: ECO-ZOD-SPLIT
+  severity: critical
+  category: version-alignment
+  title: "Zod v3/v4 split across ecosystem"
+  description: >
+    Finder ecosystem uses Zod v4.3.6 while ETD, feedback, and affiliate-manager
+    remain on Zod v3.24.0. Shared packages (@mw/affiliate-actions) built with
+    v3 schemas cannot be safely consumed by v4 repos due to API differences.
+  affected:
+    - etd
+    - feedback
+    - affiliate-manager
+  fix: "Migrate affected repos to Zod v4. Update @mw/affiliate-actions schemas."
+  effort: "2-3 days"
+  status: open
+  detected: 2026-03-13
+
+- id: ECO-DRIZZLE-DRIFT
+  severity: critical
+  category: version-alignment
+  title: "Drizzle ORM version spread (0.36 to 0.45)"
+  description: >
+    Nine minor version gap between ODYN (0.36.0) and canonical (0.45.1).
+    Relational query API, aggregate functions, and type inference differ
+    significantly. Shared @mw/* packages must work across all versions.
+  affected:
+    - odyn (0.36.0)
+    - feedback (0.39.0)
+    - dashboard (0.38.0)
+    - crowds (0.38.0)
+    - affiliate-manager (0.43.0)
+    - etd (0.44.2)
+  fix: "Upgrade all repos to ^0.45.1, starting with ODYN (furthest behind)."
+  effort: "1-2 days per repo"
+  status: open
+  detected: 2026-03-13
+
+- id: ECO-SYNC-GAP
+  severity: high
+  category: standardization
+  title: "67% of repos missing .claude-sync.json"
+  description: >
+    Only 5/15 repos have .claude-sync.json for template sync. Flagship repos
+    (finder-starter, ODYN-starter) are among the missing, causing Claude Code
+    config drift.
+  affected:
+    - finder-starter
+    - ODYN-starter
+    - crowds
+    - ersatzteildrucken
+    - admin-starter
+    - affiliate-manager
+    - roadmap-starter
+    - finance
+    - ersatzteildrucken-starter
+    - crowds-starter
+  fix: "Add .claude-sync.json to all repos. Prioritize finder-starter and ODYN-starter."
+  effort: "30 min per repo"
+  status: open
+  detected: 2026-03-13
+
+- id: ECO-PHANTOM-CONSUMERS
+  severity: critical
+  category: package-health
+  title: "31/37 @mw/* packages have zero verified consumers"
+  description: >
+    Automated import scan across all 27 repos reveals that only 6 of 37
+    packages in master-weaver-master/packages/ have any real consumers:
+    @mw/affiliate-core (2 repos, 40 imports), @mw/affiliate-crawler (2, 13),
+    @mw/affiliate-ui (2, 8), @mw/affiliate-networks (2, 7),
+    @mw/affiliate-actions (2, 5), @mw/tsconfig (2 devDep, 0 imports).
+    The remaining 31 packages — including all openmailer-*, openaccounting,
+    all ui-*, auth-nextauth, config, shared-lib, worker-core, test-utils —
+    have zero verified imports anywhere. ecosystem.json contains ~120+
+    phantom consumer declarations.
+  affected:
+    - ecosystem.json sharedPackages section (120+ phantom declarations)
+    - 31 packages with zero consumers
+  fix: >
+    Update ecosystem.json to reflect actual usage. Mark aspirational consumers
+    as status=planned. Add CI validation that checks declared vs actual imports.
+    Consider archiving or consolidating zero-consumer packages.
+  effort: "2 days"
+  status: open
+  detected: 2026-03-13
+
+- id: ECO-SCHEMA-DUPLICATION
+  severity: medium
+  category: reusability
+  title: "22+ shared tables duplicated across repos"
+  description: >
+    OpenMailer and OpenAccounting table definitions exist in both @mw/*
+    canonical packages and local repo copies. Schema changes don't propagate
+    to duplicated definitions.
+  affected:
+    - finder (openmailer-core, openaccounting local copies)
+    - etd (openmailer local copy)
+    - crowds (db package local copy)
+    - admin (openaccounting local copy)
+  fix: "Migrate repos to import tables from @mw/* packages directly."
+  effort: "1 week"
+  status: open
+  detected: 2026-03-13
+
+- id: ECO-PHASE-A-STALE
+  severity: medium
+  category: package-health
+  title: "All packages on file: references — no published versions"
+  description: >
+    Every @mw/* package consumer uses file: references to local checkout.
+    No packages have been published to npm or GitHub Packages despite
+    the publish workflow existing. Blocks CI/CD and new developer onboarding.
+  affected:
+    - all @mw/* consumers
+  fix: "Execute Phase A adoption plan. Publish tier-1 packages first."
+  effort: "2-3 days for initial publish, 1 week for full rollout"
+  status: open
+  detected: 2026-03-13
+  reference: "plans/phase-a-adoption-plan.md"
+
+- id: ECO-NEXTJS-SPLIT
+  severity: high
+  category: version-alignment
+  title: "Next.js 15/16 split across ecosystem"
+  description: >
+    Canonical version is Next.js ^16.1.6 but ODYN (^15.3.0), dashboard (^15.1.0),
+    and affiliate-manager (^15.0.0) are still on Next.js 15. Crowds uses exact pin
+    (15.5.9) instead of caret range. This blocks shared component libraries that
+    rely on Next.js 16 APIs.
+  affected:
+    - odyn (^15.3.0)
+    - dashboard (^15.1.0)
+    - affiliate-manager (^15.0.0)
+    - crowds (15.5.9 exact pin)
+  fix: "Upgrade ODYN, dashboard, affiliate-manager, and crowds to Next.js ^16.1.6."
+  effort: "1-2 days per repo"
+  status: open
+  detected: 2026-03-13
+
+- id: ECO-NEXTINTL-SPLIT
+  severity: high
+  category: version-alignment
+  title: "next-intl v3/v4 split across ecosystem"
+  description: >
+    Canonical version is next-intl ^4.8.3 but affiliate-manager is still on
+    ^3.20.0. The v3→v4 migration includes breaking changes in routing API,
+    middleware configuration, and message format.
+  affected:
+    - affiliate-manager (^3.20.0)
+  fix: "Migrate affiliate-manager to next-intl v4 following the official migration guide."
+  effort: "1 day"
+  status: open
+  detected: 2026-03-13
+
+- id: ECO-SCOPE-COLLISION
+  severity: high
+  category: package-health
+  title: "@mw/ scope reused as workspace-local namespace across independent repos"
+  description: >
+    Multiple repos (finderauth, devtools-manager, arconda-master) define their
+    own @mw/* packages as workspace-internal. @mw/auth-core lives in finderauth
+    (not master-weaver-master), @mw/devtools-types lives in devtools-manager.
+    60+ distinct @mw/* package names exist across the ecosystem but only 37
+    live in master-weaver-master. The scope has no stable cross-repo meaning.
+  affected:
+    - finderauth (@mw/auth-core, @mw/finderauth-nextauth, @mw/finderauth-react, @mw/finderauth-admin-sdk)
+    - devtools-manager (@mw/devtools-types, @mw/devtools-client, @mw/devtools-dashboard)
+    - ecosystem.json (incorrectly lists finderauth packages as master-weaver-master packages)
+  fix: >
+    Decide on clear ownership: either centralize all @mw/* in master-weaver-master
+    or adopt scoped namespaces (@mw-auth/*, @mw-devtools/*) for repo-internal packages.
+    Update ecosystem.json to distinguish master-weaver-master packages from workspace-internal.
+  effort: "1 day for decision + 2-3 days for migration"
+  status: open
+  detected: 2026-03-13
+
+- id: ECO-STARTER-SCORES
+  severity: high
+  category: quality
+  title: "7/13 starters score 0 on readiness checklist"
+  description: >
+    Most starters lack setup scripts, seed data, env templates, CI config,
+    or tests. Only finder-starter and design-starter score 100.
+  affected:
+    - roadmap-starter (0)
+    - finance (0)
+    - crowds-starter (0)
+    - etd-starter (0)
+    - opensoftware-starter (0)
+    - finderauth (0)
+    - admin-marketing (0)
+  fix: "Score each starter against templates/starter-checklist.yaml and address gaps."
+  effort: "1-2 days per starter"
+  status: open
+  detected: 2026-03-13
