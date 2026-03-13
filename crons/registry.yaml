@@ -1,0 +1,271 @@
+# Master Weaver Cron Registry
+# Canonical source of truth for all scheduled tasks across ecosystems
+# Read by `mw crons` CLI command and roadmap apps
+
+version: 1
+lastUpdated: "2026-03-12"
+
+# Universal crons - every ecosystem gets these
+universal:
+  - name: health-watchdog
+    schedule: "*/5 * * * *"
+    description: "Service health ping and degradation detection"
+    runner: node-cron
+    tier: heuristic
+    status: active
+
+  - name: code-health
+    schedule: "0 */2 * * *"
+    description: "ESLint scanning, complexity analysis, dead code detection"
+    runner: node-cron
+    tier: heuristic
+    status: active
+
+  - name: security-sentinel
+    schedule: "0 1 * * *"
+    description: "Secret detection, git history scanning, dependency audit"
+    runner: node-cron
+    tier: heuristic
+    status: active
+    implementedAs: secret-scanner
+
+  - name: system-entropy
+    schedule: "0 6 * * *"
+    description: "Daily health score (0-100) with trend analysis"
+    runner: node-cron
+    tier: heuristic
+    status: active
+
+  - name: backup-verification
+    schedule: "0 2 * * *"
+    description: "SQLite backup creation and integrity checks"
+    runner: node-cron
+    tier: shell
+    status: active
+
+  - name: drift-check
+    schedule: "0 0 * * 1"
+    description: "Template drift detection across repos"
+    runner: node-cron
+    tier: heuristic
+    status: active
+
+  - name: dep-freshness
+    schedule: "0 6 * * 1"
+    description: "Check dependency versions, flag outdated packages"
+    runner: node-cron
+    tier: heuristic
+    status: active
+
+  - name: resource-guardian
+    schedule: "*/30 * * * *"
+    description: "Docker cleanup, disk usage monitoring"
+    runner: node-cron
+    tier: shell
+    status: active
+
+  - name: claude-code-scanner
+    schedule: "0 7 * * *"
+    description: "Scan for Claude Code CLI updates, assess relevance, manage test branch"
+    runner: github-actions
+    tier: ai-assisted
+    status: active
+
+  - name: license-compliance
+    schedule: "0 4 * * 1"
+    description: "Scan dependencies for license compliance violations"
+    runner: node-cron
+    tier: heuristic
+    status: active
+
+  - name: bundle-tracker
+    schedule: "0 5 * * *"
+    description: "Track Next.js bundle sizes, flag regressions > 10%"
+    runner: node-cron
+    tier: heuristic
+    status: active
+
+  - name: lighthouse-audit
+    schedule: "0 3 * * *"
+    description: "Run Lighthouse-style audits on deployed services via DevTools Manager"
+    runner: node-cron
+    tier: browser
+    status: active
+
+  - name: smoke-test
+    schedule: "0 */4 * * *"
+    description: "E2E smoke tests on deployed services via DevTools Manager"
+    runner: node-cron
+    tier: browser
+    status: active
+
+  - name: visual-regression
+    schedule: "0 4 * * 1"
+    description: "Screenshot comparison for visual regression detection"
+    runner: node-cron
+    tier: browser
+    status: planned
+
+  - name: auth-health
+    schedule: "0 */6 * * *"
+    description: "Check Logto OIDC endpoint health, auth config consistency, and access tier compliance"
+    runner: node-cron
+    tier: heuristic
+    status: active
+
+  - name: port-conflict
+    schedule: "0 1 * * *"
+    description: "Detect duplicate port assignments and invalid ranges across ecosystem"
+    runner: node-cron
+    tier: heuristic
+    status: active
+
+  - name: ecosystem-scorecard
+    schedule: "0 8 * * 1"
+    description: "Weekly AI-synthesized ecosystem health report"
+    runner: node-cron
+    tier: ai-assisted
+    status: planned
+
+# Per-ecosystem crons
+ecosystems:
+  finder:
+    - name: translation-sync
+      schedule: "0 */6 * * *"
+      description: "Sync i18n translations across 4 apps (10 locales)"
+      runner: github-actions
+      status: active
+
+    - name: scraper-monitor
+      schedule: "0 */4 * * *"
+      description: "Monitor product scraper health and data freshness"
+      runner: node-cron
+      status: active
+
+    - name: lighthouse-audit
+      schedule: "0 2 * * *"
+      description: "Run Lighthouse on all 4 finder apps"
+      runner: node-cron
+      status: planned
+
+    - name: product-key-audit
+      schedule: "0 3 * * *"
+      description: "Scan for product-key abstraction violations"
+      runner: node-cron
+      status: planned
+
+  odyn:
+    - name: device-validation
+      schedule: "0 3 * * *"
+      description: "Validate device configurations and schemas"
+      runner: node-cron
+      status: planned
+
+    - name: firmware-check
+      schedule: "0 6 * * 1"
+      description: "Check firmware versions across devices"
+      runner: node-cron
+      status: planned
+
+    - name: cad-render-health
+      schedule: "0 */4 * * *"
+      description: "Monitor CAD rendering pipeline health"
+      runner: node-cron
+      status: planned
+
+  dashboard:
+    - name: template-drift
+      schedule: "0 0 * * 1"
+      description: "Check template registry for drift"
+      runner: github-actions
+      status: planned
+
+    - name: theme-validation
+      schedule: "0 4 * * *"
+      description: "Validate theme tokens across all templates"
+      runner: node-cron
+      status: planned
+
+    - name: adapter-health
+      schedule: "0 */4 * * *"
+      description: "Check data adapter connectivity"
+      runner: node-cron
+      status: planned
+
+  crowds:
+    - name: marketplace-health
+      schedule: "0 */2 * * *"
+      description: "Monitor marketplace API and WebSocket health"
+      runner: node-cron
+      status: planned
+
+    - name: websocket-monitor
+      schedule: "*/10 * * * *"
+      description: "Check WebSocket gateway connection health"
+      runner: node-cron
+      status: planned
+
+    - name: sandbox-cleanup
+      schedule: "0 */2 * * *"
+      description: "Clean up stale E2B sandbox instances"
+      runner: node-cron
+      status: planned
+
+  etd:
+    - name: catalog-freshness
+      schedule: "0 4 * * *"
+      description: "Check spare parts catalog data freshness"
+      runner: node-cron
+      status: planned
+
+    - name: supplier-health
+      schedule: "0 */4 * * *"
+      description: "Monitor supplier API integrations"
+      runner: node-cron
+      status: planned
+
+    - name: logistics-check
+      schedule: "0 5 * * *"
+      description: "Verify logistics partner API connectivity"
+      runner: node-cron
+      status: planned
+
+  feedback:
+    - name: improvement-scan
+      schedule: "0 */6 * * *"
+      description: "Scan feedback for improvement opportunities"
+      runner: external
+      status: active
+
+    - name: dev-flow-throughput
+      schedule: "0 8 * * *"
+      description: "Calculate daily dev-flow pipeline throughput"
+      runner: node-cron
+      status: planned
+
+    - name: gamification-sync
+      schedule: "0 7 * * *"
+      description: "Sync gamification points and leaderboard"
+      runner: node-cron
+      status: planned
+
+  devtools:
+    - name: pool-scaler
+      schedule: "*/10 * * * *"
+      description: "Auto-scale Chrome instance pool based on demand"
+      runner: node-cron
+      status: planned
+
+    - name: container-cleanup
+      schedule: "0 */2 * * *"
+      description: "Clean up idle Chrome containers"
+      runner: node-cron
+      status: planned
+
+    - name: task-metrics
+      schedule: "0 * * * *"
+      description: "Aggregate task execution metrics"
+      runner: node-cron
+      status: planned
+
+  admin: []

@@ -1,0 +1,186 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "description": "Master Weaver ecosystem base Renovate config. Shared across all repos.",
+  "extends": [
+    "config:recommended",
+    "group:monorepos",
+    "group:recommended",
+    ":separateMajorReleases"
+  ],
+  "labels": ["dependencies"],
+  "prConcurrentLimit": 5,
+  "schedule": ["before 8am on Monday"],
+  "timezone": "Europe/Berlin",
+  "automergeType": "pr",
+  "platformAutomerge": true,
+  "rangeStrategy": "replace",
+  "ignorePaths": ["**/node_modules/**"],
+  "ignoreDeps": [],
+  "packageRules": [
+    {
+      "description": "Ignore local @mw/* packages linked via file: protocol",
+      "matchPackagePatterns": ["^@mw/"],
+      "matchDatasources": ["npm"],
+      "enabled": false
+    },
+    {
+      "description": "Group Next.js + React + React DOM — major upgrades require manual review",
+      "groupName": "next-react",
+      "matchPackageNames": [
+        "next",
+        "react",
+        "react-dom",
+        "@types/react",
+        "@types/react-dom",
+        "eslint-config-next"
+      ],
+      "matchUpdateTypes": ["minor", "patch"],
+      "automerge": false
+    },
+    {
+      "description": "Pin Next.js + React major updates for manual review",
+      "matchPackageNames": [
+        "next",
+        "react",
+        "react-dom",
+        "@types/react",
+        "@types/react-dom"
+      ],
+      "matchUpdateTypes": ["major"],
+      "automerge": false,
+      "labels": ["dependencies", "major", "needs-review"]
+    },
+    {
+      "description": "Group Drizzle ORM ecosystem",
+      "groupName": "drizzle",
+      "matchPackageNames": [
+        "drizzle-orm",
+        "drizzle-kit",
+        "drizzle-zod"
+      ],
+      "automerge": false
+    },
+    {
+      "description": "Group Tailwind CSS ecosystem",
+      "groupName": "tailwind",
+      "matchPackagePatterns": ["^tailwindcss", "^@tailwindcss/"],
+      "matchPackageNames": [
+        "tailwindcss",
+        "postcss",
+        "autoprefixer"
+      ],
+      "automerge": false
+    },
+    {
+      "description": "Group Logto authentication packages",
+      "groupName": "logto",
+      "matchPackagePatterns": ["^@logto/"],
+      "automerge": false
+    },
+    {
+      "description": "Group testing dependencies",
+      "groupName": "testing",
+      "matchPackageNames": [
+        "vitest",
+        "@vitejs/plugin-react"
+      ],
+      "matchPackagePatterns": ["^@testing-library/"],
+      "automerge": true,
+      "matchUpdateTypes": ["minor", "patch"]
+    },
+    {
+      "description": "Group TypeScript toolchain",
+      "groupName": "typescript-toolchain",
+      "matchPackageNames": [
+        "typescript",
+        "tsup",
+        "tsx",
+        "ts-node"
+      ],
+      "matchPackagePatterns": ["^@types/"],
+      "excludePackageNames": ["@types/react", "@types/react-dom"],
+      "automerge": false
+    },
+    {
+      "description": "Group Zod schema library",
+      "groupName": "zod",
+      "matchPackageNames": ["zod"],
+      "automerge": false,
+      "labels": ["dependencies", "needs-review"]
+    },
+    {
+      "description": "Group Zustand state management",
+      "groupName": "zustand",
+      "matchPackageNames": ["zustand"],
+      "automerge": true,
+      "matchUpdateTypes": ["minor", "patch"]
+    },
+    {
+      "description": "Group build tooling (turbo, husky)",
+      "groupName": "build-tools",
+      "matchPackageNames": [
+        "turbo",
+        "husky",
+        "lint-staged"
+      ],
+      "automerge": true,
+      "matchUpdateTypes": ["minor", "patch"]
+    },
+    {
+      "description": "Auto-merge patch updates for devDependencies",
+      "matchDepTypes": ["devDependencies"],
+      "matchUpdateTypes": ["patch"],
+      "automerge": true
+    },
+    {
+      "description": "Auto-merge minor updates for safe linting/formatting packages",
+      "matchPackageNames": [
+        "eslint",
+        "prettier",
+        "eslint-config-prettier",
+        "eslint-plugin-react",
+        "eslint-plugin-react-hooks"
+      ],
+      "matchPackagePatterns": ["^@eslint/", "^eslint-plugin-"],
+      "matchUpdateTypes": ["minor", "patch"],
+      "automerge": true
+    },
+    {
+      "description": "Pin all major updates — require manual approval",
+      "matchUpdateTypes": ["major"],
+      "automerge": false,
+      "labels": ["dependencies", "major"]
+    },
+    {
+      "description": "Group sharp image processing",
+      "groupName": "sharp",
+      "matchPackageNames": ["sharp"],
+      "automerge": false
+    },
+    {
+      "description": "Group lucide icon library",
+      "groupName": "lucide",
+      "matchPackageNames": ["lucide-react"],
+      "automerge": true,
+      "matchUpdateTypes": ["minor", "patch"]
+    },
+    {
+      "description": "Group next-intl internationalization",
+      "groupName": "next-intl",
+      "matchPackageNames": [
+        "next-intl",
+        "use-intl"
+      ],
+      "automerge": false
+    },
+    {
+      "description": "Group better-sqlite3 database driver",
+      "groupName": "better-sqlite3",
+      "matchPackageNames": [
+        "better-sqlite3",
+        "@types/better-sqlite3"
+      ],
+      "automerge": false
+    }
+  ]
+}

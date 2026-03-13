@@ -1,0 +1,11 @@
+{
+  "description": "ODYN ecosystem translation spec",
+  "referenceLocale": "en",
+  "productSections": [
+    "devices", "device", "firmware", "cad", "thermal"
+  ],
+  "sharedSections": [
+    "common", "admin", "auth", "navigation", "footer",
+    "seo", "errors", "forms"
+  ]
+}

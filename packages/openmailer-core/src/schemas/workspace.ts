@@ -1,18 +1,17 @@
 import { z } from 'zod';
 
 /**
- * Workspace schema adapted for the Finder ecosystem.
+ * Workspace schema for the OpenMailer email marketing infrastructure.
  *
- * Each Finder app (FinderFinder, FilamentFinder, MachineFinder, ResinFinder)
- * gets its own workspace. The `finderApp` field identifies which app owns this
- * workspace, enabling per-app email marketing configuration while sharing the
- * same OpenMailer infrastructure.
+ * Each ecosystem app gets its own workspace. The `appId` field identifies
+ * which app owns this workspace, enabling per-app email marketing
+ * configuration while sharing the same OpenMailer infrastructure.
  */
 export const workspaceSchema = z.object({
   id: z.string().uuid(),
   name: z.string(),
-  /** Identifies the owning Finder app (e.g. "finderfinder", "filamentfinder") */
-  finderApp: z.string().optional(),
+  /** Identifies the owning app (e.g. "filamentfinder", "ersatzteildrucken") */
+  appId: z.string().optional(),
   settings: z.object({
     brandColors: z.array(z.string()).default([]),
     defaultFromName: z.string().optional(),

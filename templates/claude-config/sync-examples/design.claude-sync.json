@@ -1,0 +1,23 @@
+{
+  "ecosystem": "design",
+  "variables": {
+    "PROJECT_NAME": "Design System Toolkit",
+    "APP_LIST": "design-hub (:3006), playground (:3001), theme-studio (:3002), layout-builder (:3003), ui-generator (:3007)",
+    "PORTS": "3001, 3002, 3003, 3006, 3007",
+    "SCOPE_EXAMPLES": "hub, playground, theme, layout, generator, context, shared, config",
+    "MEMORY_PATH": ".claude/logs/compact-context.md",
+    "WELCOME_MESSAGE": "Welcome to the Design System Toolkit! Start with `pnpm dev` to launch all 5 apps.",
+    "APP_NAMES": "design-hub, playground, theme-studio, layout-builder, ui-generator",
+    "PREREQUISITE_CHECKS": "Node.js 22+, pnpm 9+",
+    "EXTRA_INSTALL_STEPS": "No additional steps required",
+    "APP_DIRECTORIES": "apps/design-hub, apps/playground, apps/theme-studio, apps/layout-builder, apps/ui-generator, apps/worker",
+    "VALIDATION_COMMANDS": "pnpm turbo build && pnpm turbo typecheck && pnpm turbo test",
+    "ABSTRACTION_CHECK": "Verify all theme tokens use HSL triplet format, not hex/rgb. Verify component types registered in all locations.",
+    "PROJECT_CONTEXT": "Design system toolkit with SSE-powered cross-app state sync. 5 apps + worker sharing state through @design/context."
+  },
+  "overrides": {},
+  "extraFiles": {},
+  "skipFiles": [
+    "claude-rules/openmailer.md"
+  ]
+}

@@ -14,7 +14,13 @@
     "./partnership-notice": "./src/PartnershipCentralizedNotice.tsx",
     "./safe-image": "./src/SafeImage.tsx",
     "./share-button": "./src/ShareButton.tsx",
-    "./theme-toggle": "./src/ThemeToggle.tsx"
+    "./theme-toggle": "./src/ThemeToggle.tsx",
+    "./stores": "./src/stores/index.ts",
+    "./stores/compareStore": "./src/stores/compareStore.ts",
+    "./stores/consentStore": "./src/stores/consentStore.ts",
+    "./stores/designPanelStore": "./src/stores/designPanelStore.ts",
+    "./stores/emailStore": "./src/stores/emailStore.ts",
+    "./stores/toastStore": "./src/stores/toastStore.ts"
   },
   "dependencies": {
     "@mw/shared-lib": "workspace:*",
@@ -24,11 +30,13 @@
     "react": ">=19.0.0",
     "next": ">=15.0.0",
     "next-intl": ">=4.0.0",
-    "next-themes": ">=0.3.0"
+    "next-themes": ">=0.3.0",
+    "zustand": ">=4.5.0"
   },
   "peerDependenciesMeta": {
     "next-intl": { "optional": true },
-    "next-themes": { "optional": true }
+    "next-themes": { "optional": true },
+    "zustand": { "optional": true }
   },
   "devDependencies": {
     "@mw/tsconfig": "workspace:*",

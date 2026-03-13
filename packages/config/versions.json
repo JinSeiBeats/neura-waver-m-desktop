@@ -1,0 +1,38 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "Canonical version manifest for the Master Weaver ecosystem. These are the target versions all repos should align to.",
+  "generatedAt": "2026-03-12",
+  "canonical": {
+    "next": "^16.1.6",
+    "react": "^19.2.4",
+    "react-dom": "^19.2.4",
+    "typescript": "^5.9.3",
+    "tailwindcss": "^4.2.1",
+    "drizzle-orm": "^0.45.1",
+    "drizzle-kit": "^0.31.9",
+    "zod": "^4.3.6",
+    "zustand": "^5.0.11",
+    "next-intl": "^4.8.3",
+    "next-auth": "^5.0.0-beta.30",
+    "lucide-react": "^0.576.0",
+    "eslint": "^9.39.3",
+    "prettier": "^3.5.0",
+    "better-sqlite3": "^12.6.2",
+    "sharp": "^0.34.5",
+    "postcss": "^8.5.8",
+    "vitest": "^3.2.4",
+    "tsx": "^4.21.0",
+    "turbo": "^2.5.0",
+    "husky": "^9.1.7"
+  },
+  "notes": {
+    "next": "v16 is the ecosystem standard. ODYN is still on v15 and must be upgraded.",
+    "zod": "v4 is the ecosystem standard (major upgrade from v3). ODYN, ETD, and feedback-starter still on v3.",
+    "drizzle-orm": "v0.45.x is the target. ODYN (0.36.x), ETD (0.44.x), and feedback-starter (0.39.x) are behind.",
+    "react": "19.2.x is the target. ODYN uses ^19.0.0 (minor behind). feedback-starter uses ^19.1.0.",
+    "next-auth": "beta.30 is the target. ETD is on beta.25.",
+    "better-sqlite3": "v12.x is the target. ODYN (v11.0.0), ETD (v11.9.1), and feedback-starter (v11.8.0) are behind.",
+    "zustand": "5.0.11 is the target. ETD is on 5.0.5. ODYN and feedback-starter do not use it.",
+    "typescript": "5.9.3 is the target. feedback-starter uses ^5.8.0."
+  }
+}

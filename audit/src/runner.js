@@ -9,6 +9,10 @@ import { docker } from './auditors/docker.js'
 import { translation } from './auditors/translation.js'
 import { sharedDrift } from './auditors/shared-drift.js'
 import { dbHealth } from './auditors/db-health.js'
+import { starterScore } from './auditors/starter-score.js'
+import { infrastructure } from './auditors/infrastructure.js'
+import { claudeCodeUpdates } from './auditors/claude-code-updates.js'
+import { authConfig } from './auditors/auth-config.js'
 
 const ALL_AUDITORS = [
   depFreshness,
@@ -21,6 +25,10 @@ const ALL_AUDITORS = [
   translation,
   sharedDrift,
   dbHealth,
+  starterScore,
+  infrastructure,
+  claudeCodeUpdates,
+  authConfig,
 ]
 
 /**
@@ -37,7 +45,7 @@ export async function runAudit(root, options = {}) {
   const results = []
 
   // Filter repos
-  let repos = registry.repos.filter(r => r.exists && r.type !== 'reference')
+  let repos = registry.repos.filter(r => r.exists && r.type && r.type !== 'reference' && r.type !== 'archived')
   if (options.repoFilter) {
     repos = repos.filter(r =>
       r.ecosystem === options.repoFilter ||

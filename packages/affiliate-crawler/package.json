@@ -1,0 +1,53 @@
+{
+  "name": "@mw/affiliate-crawler",
+  "version": "0.1.0",
+  "description": "AI-powered affiliate partner discovery and profiling pipeline built on @mw/devtools-manager browser automation",
+  "type": "module",
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs"
+    },
+    "./scrapers": {
+      "types": "./dist/scrapers.d.ts",
+      "import": "./dist/scrapers.js",
+      "require": "./dist/scrapers.cjs"
+    },
+    "./analyzer": {
+      "types": "./dist/analyzer.d.ts",
+      "import": "./dist/analyzer.js",
+      "require": "./dist/analyzer.cjs"
+    },
+    "./pipeline": {
+      "types": "./dist/pipeline.d.ts",
+      "import": "./dist/pipeline.js",
+      "require": "./dist/pipeline.cjs"
+    }
+  },
+  "files": ["dist", "src"],
+  "scripts": {
+    "build": "tsup",
+    "dev": "tsup --watch",
+    "typecheck": "tsc --noEmit"
+  },
+  "peerDependencies": {
+    "@mw/affiliate-networks": "workspace:*"
+  },
+  "peerDependenciesMeta": {
+    "@mw/affiliate-networks": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "tsup": "^8.5.1",
+    "typescript": "^5.9.3"
+  },
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com"
+  }
+}

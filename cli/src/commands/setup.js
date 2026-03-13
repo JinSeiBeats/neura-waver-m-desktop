@@ -1,4 +1,4 @@
-import { existsSync, mkdirSync, copyFileSync, readFileSync } from 'node:fs'
+import { existsSync, mkdirSync, copyFileSync, readFileSync, readdirSync } from 'node:fs'
 import { resolve, join } from 'node:path'
 import { loadRegistry } from '../registry.js'
 import { getArgValue } from '../lib/args.js'
@@ -23,7 +23,8 @@ export async function setup(root, args) {
     console.log()
     console.log('  Usage: mw setup <ecosystem> [options]')
     console.log()
-    console.log('  Ecosystems:  finder, odyn, dashboard, base')
+    const availableSeeds = discoverSeeds(root)
+    console.log(`  Ecosystems:  ${availableSeeds.join(', ')}`)
     console.log()
     console.log('  Options:')
     console.log('    --repo <name>   Target a specific repo')
@@ -39,8 +40,8 @@ export async function setup(root, args) {
     return
   }
 
-  // Resolve seed directory
-  const validSeeds = ['finder', 'odyn', 'dashboard', 'base']
+  // Resolve seed directory (dynamically discover available seeds)
+  const validSeeds = discoverSeeds(root)
   const seedName = validSeeds.includes(target) ? target : 'base'
   const seedDir = resolve(root, 'templates', 'claude-config', 'seeds', seedName)
 
@@ -155,5 +156,21 @@ export async function setup(root, args) {
     console.log('    2. Run: mw sync --dry-run --repo <name>')
     console.log('    3. Run: mw sync --repo <name>')
     console.log()
+  }
+}
+
+/**
+ * Discover available seed directories from templates/claude-config/seeds/.
+ * Returns sorted list of seed names (directory names).
+ */
+function discoverSeeds(root) {
+  const seedsRoot = resolve(root, 'templates', 'claude-config', 'seeds')
+  try {
+    return readdirSync(seedsRoot, { withFileTypes: true })
+      .filter(d => d.isDirectory())
+      .map(d => d.name)
+      .sort()
+  } catch {
+    return ['base']
   }
 }

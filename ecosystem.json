@@ -2,12 +2,97 @@
   "$schema": "./ecosystem.schema.json",
   "version": 1,
   "basePath": "..",
+  "portRegistry": {
+    "validRange": { "min": 4000, "max": 4999 },
+    "ranges": {
+      "finder":           { "min": 4000, "max": 4049 },
+      "devtools":         { "min": 4050, "max": 4059 },
+      "system":           { "min": 4060, "max": 4069 },
+      "crowds":           { "min": 4070, "max": 4079 },
+      "etd":              { "min": 4080, "max": 4089 },
+      "admin":            { "min": 4090, "max": 4099 },
+      "affiliate-manager":{ "min": 4100, "max": 4109 },
+      "design":           { "min": 4110, "max": 4119 },
+      "odyn":             { "min": 4120, "max": 4129 },
+      "feedback":         { "min": 4130, "max": 4139 },
+      "dashboard":        { "min": 4140, "max": 4149 },
+      "finance":          { "min": 4150, "max": 4159 },
+      "roadmap":          { "min": 4200, "max": 4299 }
+    },
+    "reserved": [
+      { "name": "finder-finder", "port": 4001, "owner": "finder" },
+      { "name": "filament-finder", "port": 4002, "owner": "finder" },
+      { "name": "machine-finder", "port": 4003, "owner": "finder" },
+      { "name": "resin-finder", "port": 4004, "owner": "finder" },
+      { "name": "finder-auth", "port": 4005, "owner": "finder" },
+      { "name": "lighthouse-service", "port": 4006, "owner": "finder" },
+      { "name": "openmailer-api", "port": 4010, "owner": "finder" },
+      { "name": "openmailer-worker", "port": 4015, "owner": "finder" },
+
+      { "name": "control-plane", "port": 4050, "owner": "devtools" },
+      { "name": "devtools-dashboard", "port": 4051, "owner": "devtools" },
+      { "name": "devtools-agent", "port": 4052, "owner": "devtools" },
+
+      { "name": "cron-scheduler", "port": 4061, "owner": "system" },
+      { "name": "worker-core", "port": 4063, "owner": "system" },
+
+      { "name": "crowds-app", "port": 4070, "owner": "crowds" },
+      { "name": "crowds-teams", "port": 4071, "owner": "crowds" },
+      { "name": "crowds-api", "port": 4072, "owner": "crowds" },
+      { "name": "crowds-openmailer-api", "port": 4073, "owner": "crowds" },
+      { "name": "crowds-openmailer-worker", "port": 4074, "owner": "crowds" },
+      { "name": "crowds-lighthouse", "port": 4075, "owner": "crowds" },
+
+      { "name": "ersatzteildrucken", "port": 4080, "owner": "etd" },
+      { "name": "etd-openmailer-api", "port": 4081, "owner": "etd" },
+      { "name": "etd-openmailer-worker", "port": 4082, "owner": "etd" },
+      { "name": "etd-lighthouse", "port": 4083, "owner": "etd" },
+
+      { "name": "admin-app", "port": 4090, "owner": "admin" },
+
+      { "name": "affiliate-app", "port": 4100, "owner": "affiliate-manager" },
+      { "name": "crawler-worker", "port": 4101, "owner": "affiliate-manager" },
+
+      { "name": "design-hub", "port": 4110, "owner": "design" },
+      { "name": "playground", "port": 4111, "owner": "design" },
+      { "name": "theme-studio", "port": 4112, "owner": "design" },
+      { "name": "layout-builder", "port": 4113, "owner": "design" },
+      { "name": "ui-generator", "port": 4114, "owner": "design" },
+      { "name": "design-worker", "port": 4115, "owner": "design" },
+      { "name": "component-docs", "port": 4116, "owner": "design" },
+
+      { "name": "odyn-hub", "port": 4120, "owner": "odyn" },
+      { "name": "odyn-maker", "port": 4121, "owner": "odyn" },
+      { "name": "arena-worker", "port": 4122, "owner": "odyn" },
+
+      { "name": "feedback-app", "port": 4130, "owner": "feedback" },
+      { "name": "feedback-worker", "port": 4131, "owner": "feedback" },
+
+      { "name": "analytics-app", "port": 4140, "owner": "dashboard" },
+
+      { "name": "roadmap-vite", "port": 4200, "owner": "roadmap" },
+      { "name": "roadmap-api", "port": 4201, "owner": "roadmap" },
+      { "name": "finder-roadmap", "port": 4202, "owner": "roadmap" },
+      { "name": "odyn-roadmap", "port": 4203, "owner": "roadmap" },
+      { "name": "dashboard-roadmap", "port": 4204, "owner": "roadmap" },
+      { "name": "crowds-roadmap", "port": 4205, "owner": "roadmap" },
+      { "name": "etd-roadmap", "port": 4206, "owner": "roadmap" },
+      { "name": "admin-roadmap", "port": 4207, "owner": "roadmap" },
+      { "name": "feedback-roadmap", "port": 4208, "owner": "roadmap" },
+      { "name": "devtools-roadmap", "port": 4209, "owner": "roadmap" },
+      { "name": "roadmap-worker", "port": 4210, "owner": "roadmap" },
+
+      { "name": "finance-app", "port": 4150, "owner": "finance" },
+      { "name": "finance-api", "port": 4151, "owner": "finance" }
+    ]
+  },
   "ecosystems": {
     "finder": {
       "description": "Product comparison platform (filament, resin, machine, finder-finder)",
       "repos": {
         "master-weaver-finder": {
           "type": "monorepo",
+          "accessTier": "protected",
           "stack": ["next16", "react19", "tailwind4", "drizzle", "logto"],
           "packageManager": "pnpm",
           "hasOpenmailer": true,
@@ -18,12 +103,30 @@
         },
         "master-weaver-finder-starter": {
           "type": "starter",
+          "accessTier": "open",
           "stack": ["next16", "react19", "tailwind4", "drizzle", "logto"],
           "packageManager": "pnpm",
           "hasOpenmailer": true,
           "hasOpenaccounting": true,
           "hasClaude": true,
-          "templateFor": "finder"
+          "templateFor": "finder",
+          "infrastructure": {
+            "workers": ["dev-flow-worker", "openmailer-worker"],
+            "crons": ["translation-sync", "drift-check", "lighthouse-audit", "scraper-monitor"],
+            "agents": ["deploy-scout", "drift-detector", "product-key-reviewer", "test-runner"],
+            "services": [
+              { "name": "finder-finder", "port": 4001 },
+              { "name": "filament-finder", "port": 4002 },
+              { "name": "machine-finder", "port": 4003 },
+              { "name": "resin-finder", "port": 4004 },
+              { "name": "finder-auth", "port": 4005 },
+              { "name": "lighthouse-service", "port": 4006 },
+              { "name": "openmailer-api", "port": 4010 },
+              { "name": "openmailer-worker", "port": 4015 }
+            ],
+            "deployment": "railway",
+            "starterScore": 100
+          }
         }
       }
     },
@@ -32,7 +135,8 @@
       "repos": {
         "master-weaver-ODYN": {
           "type": "monorepo",
-          "stack": ["next16", "react19", "tailwind4", "drizzle", "logto"],
+          "accessTier": "protected",
+          "stack": ["next15", "react19", "tailwind4", "drizzle", "logto"],
           "packageManager": "pnpm",
           "hasOpenmailer": false,
           "hasOpenaccounting": false,
@@ -41,56 +145,103 @@
         },
         "master-weaver-ODYN-starter": {
           "type": "starter",
-          "stack": ["next16", "react19", "tailwind4", "drizzle", "logto"],
+          "accessTier": "open",
+          "stack": ["next15", "react19", "tailwind4", "drizzle", "logto"],
           "packageManager": "pnpm",
           "hasOpenmailer": false,
           "hasOpenaccounting": false,
           "hasClaude": true,
-          "templateFor": "odyn"
+          "templateFor": "odyn",
+          "infrastructure": {
+            "workers": [],
+            "crons": ["device-validation", "firmware-check"],
+            "agents": ["firmware-validator", "device-test-runner"],
+            "services": [
+              { "name": "odyn-hub", "port": 4120 },
+              { "name": "odyn-maker", "port": 4121 },
+              { "name": "arena-worker", "port": 4122 }
+            ],
+            "deployment": "railway",
+            "starterScore": 78
+          }
         }
       }
     },
     "dashboard": {
-      "description": "Central management dashboard",
+      "description": "Central management dashboard — template registry + monorepo starter",
       "repos": {
         "master-weaver-dashboard": {
-          "type": "standalone",
-          "stack": ["next16", "react19", "tailwind4"],
-          "packageManager": "pnpm",
-          "hasOpenmailer": false,
-          "hasOpenaccounting": false,
-          "hasClaude": true
-        },
-        "master-weaver-dashboard-starter": {
-          "type": "starter",
-          "stack": ["next16", "react19", "tailwind4"],
+          "type": "template-registry",
+          "accessTier": "protected",
+          "stack": ["next15", "react19", "tailwind4", "astro5", "vite", "express", "grafana"],
           "packageManager": "pnpm",
           "hasOpenmailer": false,
           "hasOpenaccounting": false,
           "hasClaude": true,
-          "templateFor": "dashboard"
+          "customFeatures": ["multi-template", "data-adapters", "design-tokens", "multi-tenant"]
+        },
+        "master-weaver-dashboard-starter": {
+          "type": "starter",
+          "accessTier": "open",
+          "stack": ["next15", "react19", "tailwind4", "drizzle", "recharts", "zustand"],
+          "packageManager": "pnpm",
+          "hasOpenmailer": false,
+          "hasOpenaccounting": false,
+          "hasClaude": true,
+          "templateFor": "dashboard",
+          "packages": ["config", "shared", "data-adapters", "theming", "tsconfig"],
+          "infrastructure": {
+            "workers": [],
+            "crons": ["template-drift", "theme-validation"],
+            "agents": [],
+            "services": [
+              { "name": "analytics-app", "port": 4140 }
+            ],
+            "deployment": "railway",
+            "starterScore": 82
+          }
         }
       }
     },
     "crowds": {
-      "description": "Crowd-sourced data platform with E2B sandboxes",
+      "description": "Crowd-sourced data platform — NestJS backend, WebSocket, marketplace",
       "repos": {
         "master-weaver-crowds": {
           "type": "monorepo",
-          "stack": ["next16", "react19", "e2b"],
-          "packageManager": "pnpm",
-          "hasOpenmailer": false,
-          "hasOpenaccounting": false,
-          "hasClaude": true,
-          "customFeatures": ["e2b-sandboxes"]
-        },
-        "master-weaver-crowds-finder": {
-          "type": "monorepo",
-          "stack": ["next16", "react19", "tailwind4", "drizzle", "logto"],
+          "accessTier": "protected",
+          "stack": ["next16", "react19", "tailwind4", "nestjs11", "socketio", "drizzle", "logto", "postgresql"],
           "packageManager": "pnpm",
           "hasOpenmailer": true,
           "hasOpenaccounting": true,
-          "hasClaude": true
+          "hasClaude": true,
+          "apps": ["crowds-app", "crowds-teams", "crowds-api", "openmailer-worker"],
+          "packages": ["config", "shared", "shared-ui", "crowds-db", "tsconfig"]
+        },
+        "master-weaver-crowds-starter": {
+          "type": "monorepo",
+          "accessTier": "protected",
+          "stack": ["next16", "react19", "tailwind4", "nestjs11", "socketio", "drizzle", "logto", "postgresql"],
+          "packageManager": "pnpm",
+          "hasOpenmailer": true,
+          "hasOpenaccounting": true,
+          "hasClaude": true,
+          "apps": ["crowds-app", "crowds-teams", "crowds-api", "openmailer-worker"],
+          "packages": ["config", "shared", "shared-ui", "db", "tsconfig"],
+          "infrastructure": {
+            "workers": ["openmailer-worker"],
+            "crons": ["marketplace-health", "websocket-monitor", "sandbox-cleanup"],
+            "agents": ["sandbox-health-checker", "realtime-tester"],
+            "services": [
+              { "name": "crowds-app", "port": 4070 },
+              { "name": "crowds-teams", "port": 4071 },
+              { "name": "crowds-api", "port": 4072 },
+              { "name": "openmailer-api", "port": 4073 },
+              { "name": "openmailer-worker", "port": 4074 },
+              { "name": "lighthouse-service", "port": 4075 }
+            ],
+            "deployment": "railway",
+            "starterScore": 0
+          }
         }
       }
     },
@@ -99,39 +250,121 @@
       "repos": {
         "master-weaver-ersatzteildrucken": {
           "type": "monorepo",
+          "accessTier": "protected",
           "stack": ["next16", "react19", "tailwind4", "drizzle", "logto"],
           "packageManager": "pnpm",
           "hasOpenmailer": true,
           "hasOpenaccounting": true,
-          "hasClaude": true
+          "hasClaude": true,
+          "infrastructure": {
+            "workers": ["openmailer-worker"],
+            "crons": ["catalog-freshness", "supplier-health", "logistics-check"],
+            "agents": ["order-flow-checker"],
+            "services": [
+              { "name": "ersatzteildrucken", "port": 4080 },
+              { "name": "openmailer-api", "port": 4081 },
+              { "name": "openmailer-worker", "port": 4082 },
+              { "name": "lighthouse-service", "port": 4083 }
+            ],
+            "deployment": "railway",
+            "starterScore": 0
+          }
+        },
+        "master-weaver-ersatzteildrucken-starter": {
+          "type": "starter",
+          "accessTier": "open",
+          "stack": ["next16", "react19", "tailwind4", "drizzle", "logto"],
+          "packageManager": "pnpm",
+          "hasOpenmailer": true,
+          "hasOpenaccounting": true,
+          "hasClaude": true,
+          "templateFor": "etd",
+          "infrastructure": {
+            "workers": ["openmailer-worker"],
+            "crons": [],
+            "agents": [],
+            "services": [
+              { "name": "ersatzteildrucken", "port": 4080 },
+              { "name": "openmailer-api", "port": 4081 },
+              { "name": "openmailer-worker", "port": 4082 },
+              { "name": "lighthouse-service", "port": 4083 }
+            ],
+            "deployment": "railway",
+            "starterScore": 0
+          }
         }
       }
     },
     "admin": {
       "description": "Standalone admin panel template with modular feature toggles",
       "repos": {
-        "master-weaver-admin-starter": {
-          "type": "starter",
+        "master-weaver-admin": {
+          "type": "monorepo",
+          "accessTier": "protected",
           "stack": ["next16", "react19", "tailwind4", "drizzle", "logto"],
           "packageManager": "pnpm",
           "hasOpenmailer": true,
           "hasOpenaccounting": true,
           "hasClaude": true,
-          "templateFor": "admin"
+          "apps": ["admin"],
+          "packages": ["config", "shared", "openaccounting", "tsconfig"]
+        },
+        "master-weaver-admin-starter": {
+          "type": "starter",
+          "accessTier": "open",
+          "stack": ["next16", "react19", "tailwind4", "drizzle", "logto"],
+          "packageManager": "pnpm",
+          "hasOpenmailer": true,
+          "hasOpenaccounting": true,
+          "hasClaude": true,
+          "templateFor": "admin",
+          "infrastructure": {
+            "workers": [],
+            "crons": [],
+            "agents": ["rbac-reviewer"],
+            "services": [
+              { "name": "admin-app", "port": 4090 }
+            ],
+            "deployment": "railway",
+            "starterScore": 45
+          }
         }
       }
     },
     "feedback": {
       "description": "Standardized feedback loop and automated dev flow pipeline starter",
       "repos": {
-        "master-weaver-feedback-starter": {
-          "type": "starter",
+        "master-weaver-feedback": {
+          "type": "monorepo",
+          "accessTier": "protected",
           "stack": ["next16", "react19", "tailwind4", "drizzle"],
           "packageManager": "pnpm",
           "hasOpenmailer": false,
           "hasOpenaccounting": false,
           "hasClaude": true,
-          "templateFor": "feedback"
+          "apps": ["feedback-app", "worker"],
+          "packages": ["feedback-config"]
+        },
+        "master-weaver-feedback-starter": {
+          "type": "starter",
+          "accessTier": "open",
+          "stack": ["next16", "react19", "tailwind4", "drizzle"],
+          "packageManager": "pnpm",
+          "hasOpenmailer": false,
+          "hasOpenaccounting": false,
+          "hasClaude": true,
+          "templateFor": "feedback",
+          "infrastructure": {
+            "workers": ["dev-flow-worker"],
+            "crons": ["improvement-scan"],
+            "agents": ["checker-reviewer", "worker-health-checker"],
+            "services": [
+              { "name": "feedback-app", "port": 4130 },
+              { "name": "feedback-worker", "port": 4131 }
+            ],
+            "deployment": "railway",
+            "starterScore": 54
+          }
         }
       }
     },
@@ -140,12 +373,206 @@
       "repos": {
         "master-weaver-devtools-manager": {
           "type": "standalone",
-          "stack": ["node22", "express5", "dockerode", "chrome-devtools-protocol"],
+          "accessTier": "protected",
+          "stack": ["node22", "express5", "dockerode", "puppeteer-core"],
           "packageManager": "npm",
           "hasOpenmailer": false,
           "hasOpenaccounting": false,
           "hasClaude": true,
-          "customFeatures": ["chrome-pool", "cdp-task-execution", "screenshot-capture", "dynamic-scaling"]
+          "customFeatures": ["chrome-pool", "cdp-task-execution", "screenshot-capture", "dynamic-scaling"],
+          "infrastructure": {
+            "workers": [],
+            "crons": ["pool-scaler", "container-cleanup", "task-metrics"],
+            "agents": ["pool-monitor"],
+            "services": [
+              { "name": "control-plane", "port": 4050 },
+              { "name": "dashboard", "port": 4051 },
+              { "name": "agent", "port": 4052 }
+            ],
+            "deployment": "docker",
+            "starterScore": 0
+          }
+        }
+      }
+    },
+    "affiliate-manager": {
+      "description": "Affiliate partnership CRM — partner discovery, network integration, campaign management, and finder sync",
+      "repos": {
+        "master-weaver-affiliate": {
+          "type": "monorepo",
+          "accessTier": "protected",
+          "stack": ["next15", "drizzle", "postgres", "turborepo", "express"],
+          "packageManager": "pnpm",
+          "hasOpenmailer": false,
+          "hasOpenaccounting": false,
+          "hasClaude": true,
+          "apps": ["affiliate-app", "crawler-worker"],
+          "packages": ["affiliate-config"]
+        },
+        "master-weaver-affiliate-manager": {
+          "type": "starter",
+          "accessTier": "open",
+          "path": "master-weaver-affiliate-manager",
+          "stack": ["next15", "drizzle", "postgres", "turborepo", "express"],
+          "features": ["affiliate-crm", "network-integration", "crawler", "campaigns", "sync", "promotion-calendar", "campaign-templates", "performance-alerts"],
+          "sharedPackages": [
+            "@mw/affiliate-core",
+            "@mw/affiliate-ui",
+            "@mw/affiliate-actions",
+            "@mw/affiliate-networks",
+            "@mw/affiliate-crawler",
+            "@mw/ui-base",
+            "@mw/tsconfig",
+            "@mw/test-utils",
+            "@mw/devtools-manager"
+          ],
+          "packageManager": "pnpm",
+          "hasOpenmailer": false,
+          "hasOpenaccounting": false,
+          "hasClaude": true,
+          "templateFor": "affiliate-manager",
+          "infrastructure": {
+            "workers": ["crawler-worker", "sync-worker"],
+            "crons": ["partner-sync", "campaign-metrics", "discovery-scan", "alert-evaluation"],
+            "agents": ["discovery-agent", "sync-agent", "campaign-optimizer"],
+            "services": [
+              { "name": "affiliate-app", "port": 4100 },
+              { "name": "crawler-worker", "port": 4101 }
+            ],
+            "deployment": "railway",
+            "starterScore": 0
+          }
+        }
+      }
+    },
+    "design": {
+      "description": "Design system toolkit — layout builder, theme studio, component playground, and AI-powered UI generation",
+      "repos": {
+        "master-weaver-design": {
+          "type": "template-registry",
+          "accessTier": "protected",
+          "stack": ["next16", "react19", "tailwind3", "zustand5"],
+          "packageManager": "pnpm",
+          "hasOpenmailer": false,
+          "hasOpenaccounting": false,
+          "hasClaude": true,
+          "customFeatures": ["design-tokens", "sse-sync", "canvas-editor", "theme-presets", "ui-generation"]
+        },
+        "master-weaver-design-starter": {
+          "type": "starter",
+          "accessTier": "open",
+          "stack": ["next16", "react19", "tailwind3", "zustand5", "tsup", "express5"],
+          "packageManager": "pnpm",
+          "hasOpenmailer": false,
+          "hasOpenaccounting": false,
+          "hasClaude": true,
+          "templateFor": "design",
+          "apps": ["design-hub", "playground", "theme-studio", "layout-builder", "ui-generator", "worker"],
+          "packages": ["@design/context", "@design/config", "@design/shared", "@design/tsconfig"],
+          "infrastructure": {
+            "workers": ["design-worker"],
+            "crons": [],
+            "agents": ["design-system-agent", "design-test-runner"],
+            "services": [
+              { "name": "design-hub", "port": 4110 },
+              { "name": "playground", "port": 4111 },
+              { "name": "theme-studio", "port": 4112 },
+              { "name": "layout-builder", "port": 4113 },
+              { "name": "ui-generator", "port": 4114 },
+              { "name": "design-worker", "port": 4115 },
+              { "name": "component-docs", "port": 4116 }
+            ],
+            "deployment": "local",
+            "starterScore": 100
+          }
+        }
+      }
+    },
+    "roadmap": {
+      "description": "Ecosystem-wide roadmap monorepo — per-ecosystem Next.js roadmap forks with shared Vite SPA and API",
+      "repos": {
+        "master-weaver-roadmap": {
+          "type": "monorepo",
+          "accessTier": "protected",
+          "stack": ["vite7", "react19", "next16", "tailwind4", "express5", "drizzle", "sqlite"],
+          "packageManager": "pnpm",
+          "hasOpenmailer": false,
+          "hasOpenaccounting": false,
+          "hasClaude": true,
+          "apps": ["roadmap-vite", "roadmap-api", "roadmap-worker", "finder-roadmap", "odyn-roadmap", "dashboard-roadmap", "crowds-roadmap", "etd-roadmap", "admin-roadmap", "feedback-roadmap", "devtools-roadmap"],
+          "packages": ["@roadmap/config", "@roadmap/shared", "@roadmap/shared-api", "@roadmap/tsconfig"],
+          "infrastructure": {
+            "workers": ["roadmap-worker"],
+            "crons": ["health-watchdog", "code-health", "security-sentinel", "system-entropy", "backup-verification", "resource-guardian"],
+            "agents": ["code-health", "security", "review", "ops", "orchestrator", "fork-drift-detector"],
+            "services": [
+              { "name": "roadmap-vite", "port": 4200 },
+              { "name": "roadmap-api", "port": 4201 },
+              { "name": "roadmap-worker", "port": 4210 },
+              { "name": "finder-roadmap", "port": 4202 },
+              { "name": "odyn-roadmap", "port": 4203 },
+              { "name": "dashboard-roadmap", "port": 4204 },
+              { "name": "crowds-roadmap", "port": 4205 },
+              { "name": "etd-roadmap", "port": 4206 },
+              { "name": "admin-roadmap", "port": 4207 },
+              { "name": "feedback-roadmap", "port": 4208 },
+              { "name": "devtools-roadmap", "port": 4209 }
+            ],
+            "deployment": "docker",
+            "starterScore": null
+          }
+        },
+        "master-weaver-roadmap-starter": {
+          "type": "starter",
+          "accessTier": "open",
+          "stack": ["vite7", "react19", "next16", "tailwind4", "express5", "drizzle", "sqlite"],
+          "packageManager": "pnpm",
+          "hasOpenmailer": false,
+          "hasOpenaccounting": false,
+          "hasClaude": true,
+          "templateFor": "roadmap",
+          "apps": ["roadmap-vite", "roadmap-api", "roadmap-worker", "example-roadmap-fork"],
+          "packages": ["@roadmap/config", "@roadmap/shared", "@roadmap/shared-api", "@roadmap/tsconfig"],
+          "infrastructure": {
+            "workers": ["roadmap-worker"],
+            "crons": [],
+            "agents": [],
+            "services": [
+              { "name": "roadmap-vite", "port": 4200 },
+              { "name": "roadmap-api", "port": 4201 },
+              { "name": "roadmap-worker", "port": 4210 },
+              { "name": "example-roadmap-fork", "port": 4202 }
+            ],
+            "deployment": "docker",
+            "starterScore": 0
+          }
+        }
+      }
+    },
+    "finance": {
+      "description": "Financial tracking and reporting — starter sandbox for AI experimentation",
+      "repos": {
+        "master-weaver-finance": {
+          "type": "starter",
+          "accessTier": "open",
+          "stack": ["next16", "react19", "tailwind4", "fastify", "drizzle"],
+          "packageManager": "pnpm",
+          "hasOpenmailer": false,
+          "hasOpenaccounting": false,
+          "hasClaude": true,
+          "apps": ["finance-app", "finance-api", "worker"],
+          "packages": ["shared", "config", "tsconfig"],
+          "infrastructure": {
+            "workers": ["worker"],
+            "crons": [],
+            "agents": [],
+            "services": [
+              { "name": "finance-app", "port": 4150 },
+              { "name": "finance-api", "port": 4151 }
+            ],
+            "deployment": "railway",
+            "starterScore": 0
+          }
         }
       }
     }
@@ -155,13 +582,8 @@
       "description": "Original MW core orchestration (multi-agent CLI) - reference only",
       "type": "reference"
     },
-    "master-weaver-roadmap": {
-      "description": "Interactive roadmap SPA (Vite + React) - reference/planning tool",
-      "type": "reference",
-      "stack": ["vite7", "react19", "tailwind4"]
-    },
-    "master-weaver-finance": {
-      "description": "Financial tracking and reporting",
+    "master-weaver-arconda-master": {
+      "description": "Arconda master reference - legacy",
       "type": "reference"
     }
   },
@@ -177,11 +599,11 @@
     "@mw/ui-admin": { "consumers": ["finder", "etd"], "tier": 2 },
     "@mw/ui-base": { "consumers": ["finder", "etd", "crowds"], "tier": 2 },
     "@mw/ui-seo": { "consumers": ["finder", "etd"], "tier": 2 },
-    "@mw/ui-auth": { "consumers": ["finder", "etd", "odyn", "dashboard", "crowds"], "tier": 2 },
+    "@mw/ui-auth": { "consumers": ["finder", "etd", "odyn", "crowds"], "tier": 2 },
     "@mw/ui-consent": { "consumers": ["finder", "etd", "crowds"], "tier": 2 },
     "@mw/ui-tracking": { "consumers": ["finder", "etd"], "tier": 2 },
     "@mw/ui-shared": { "consumers": ["finder", "etd", "crowds"], "tier": 2 },
-    "@mw/auth-nextauth": { "consumers": ["finder", "etd", "odyn", "dashboard", "crowds"], "tier": 2 },
+    "@mw/auth-nextauth": { "consumers": ["finder", "etd", "odyn", "crowds"], "tier": 2 },
     "@mw/config": { "consumers": ["finder", "etd", "odyn", "dashboard", "crowds"], "tier": 2 },
     "@mw/product-config": { "consumers": ["finder", "etd"], "tier": 2 },
 
@@ -198,8 +620,16 @@
     "@mw/ui-dashboard": { "consumers": ["dashboard"], "tier": 3 },
     "@mw/ui-atoms": { "consumers": ["finder", "etd", "crowds"], "tier": 3 },
 
-    "@mw/feedback-core": { "consumers": ["feedback", "finder", "odyn", "crowds", "dashboard"], "tier": 2 },
+    "@mw/feedback-core": { "consumers": ["feedback", "finder", "odyn", "crowds", "dashboard"], "tier": 2, "status": "planned" },
     "@mw/worker-core": { "consumers": ["feedback", "finder", "odyn", "crowds"], "tier": 2 },
-    "@mw/devtools-manager": { "consumers": ["devtools", "feedback", "odyn", "finder", "crowds", "dashboard"], "tier": 2 }
+    "@mw/devtools-manager": { "consumers": ["devtools", "feedback", "odyn", "finder", "crowds", "dashboard"], "tier": 2 },
+
+    "@mw/test-utils": { "consumers": ["finder", "etd", "odyn", "dashboard", "crowds", "feedback"], "tier": 2 },
+
+    "@mw/affiliate-core": { "consumers": ["affiliate-manager", "finder"], "tier": 2 },
+    "@mw/affiliate-networks": { "consumers": ["affiliate-manager"], "tier": 2 },
+    "@mw/affiliate-crawler": { "consumers": ["affiliate-manager"], "tier": 2 },
+    "@mw/affiliate-ui": { "consumers": ["affiliate-manager", "finder"], "tier": 3 },
+    "@mw/affiliate-actions": { "consumers": ["affiliate-manager", "finder"], "tier": 3 }
   }
 }

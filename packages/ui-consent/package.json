@@ -1,27 +1,63 @@
 {
   "name": "@mw/ui-consent",
   "version": "0.1.0",
+  "description": "Shared cookie consent banner, settings panel, and script manager for the Master Weaver ecosystem",
   "publishConfig": {
     "registry": "https://npm.pkg.github.com"
   },
   "type": "module",
+  "main": "dist/index.js",
+  "module": "dist/index.js",
+  "types": "dist/index.d.ts",
   "exports": {
-    ".": "./src/index.ts",
-    "./cookie-consent": "./src/CookieConsent.tsx",
-    "./cookie-settings": "./src/CookieSettings.tsx",
-    "./script-manager": "./src/ScriptManager.tsx"
+    ".": {
+      "import": "./dist/index.js",
+      "default": "./dist/index.js",
+      "types": "./dist/index.d.ts"
+    },
+    "./cookie-consent": {
+      "import": "./dist/components/CookieConsent.js",
+      "default": "./dist/components/CookieConsent.js"
+    },
+    "./cookie-settings": {
+      "import": "./dist/components/CookieSettings.js",
+      "default": "./dist/components/CookieSettings.js"
+    },
+    "./script-manager": {
+      "import": "./dist/components/ScriptManager.js",
+      "default": "./dist/components/ScriptManager.js"
+    },
+    "./provider": {
+      "import": "./dist/ConsentStoreProvider.js",
+      "default": "./dist/ConsentStoreProvider.js"
+    },
+    "./types": {
+      "import": "./dist/types.js",
+      "default": "./dist/types.js"
+    }
+  },
+  "scripts": {
+    "build": "tsup",
+    "dev": "tsup --watch",
+    "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "@mw/shared-lib": "workspace:*",
     "lucide-react": ">=0.400.0"
   },
   "peerDependencies": {
-    "react": ">=19.0.0",
+    "react": ">=18.0.0",
     "next": ">=15.0.0",
-    "next-intl": ">=4.0.0"
+    "next-intl": ">=4.0.0",
+    "zustand": ">=4.5.0"
+  },
+  "peerDependenciesMeta": {
+    "next-intl": { "optional": true }
   },
   "devDependencies": {
     "@mw/tsconfig": "workspace:*",
+    "@types/react": "^19.0.0",
+    "react": "^19.0.0",
+    "tsup": "^8.0.0",
     "typescript": "^5.8.2"
   }
 }

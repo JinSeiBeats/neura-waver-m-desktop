@@ -1,0 +1,15 @@
+{
+  "name": "@mw/translation-sync",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "bin": {
+    "mw-translation-sync": "./src/index.js"
+  },
+  "scripts": {
+    "check": "node src/index.js check",
+    "cross-check": "node src/index.js cross-check",
+    "sync": "node src/index.js sync",
+    "fix": "node src/index.js fix"
+  }
+}

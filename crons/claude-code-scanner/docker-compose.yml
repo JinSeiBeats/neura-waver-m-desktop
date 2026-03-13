@@ -1,0 +1,32 @@
+# Claude Code Scanner — Docker Compose
+# Lightweight container that runs the scanner on a daily schedule.
+#
+# Usage:
+#   docker compose -f crons/claude-code-scanner/docker-compose.yml up -d
+#
+# Port: 3060 (health + manual trigger API)
+
+services:
+  claude-code-scanner:
+    image: node:22-alpine
+    container_name: mw-claude-code-scanner
+    working_dir: /app
+    environment:
+      - NODE_ENV=production
+      - PORT=3060
+      - SCAN_SCHEDULE=0 7 * * *
+    ports:
+      - "3060:3060"
+    entrypoint: ["node", "crons/claude-code-scanner/server.js"]
+    volumes:
+      - ../../:/app:ro
+      - scanner-data:/app/audit/reports/claude-code-updates
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://localhost:3060/health"]
+      interval: 60s
+      timeout: 10s
+      retries: 3
+
+volumes:
+  scanner-data:

@@ -1,21 +1,54 @@
 {
   "name": "@mw/ui-seo",
-  "version": "0.1.0",
+  "version": "1.0.0",
+  "description": "Shared SEO components: JSON-LD structured data, meta tags, OpenGraph, sitemap helpers",
   "publishConfig": {
     "registry": "https://npm.pkg.github.com"
   },
   "type": "module",
+  "main": "dist/index.js",
+  "module": "dist/index.js",
+  "types": "dist/index.d.ts",
   "exports": {
-    ".": "./src/index.ts",
-    "./breadcrumb-jsonld": "./src/BreadcrumbJsonLd.tsx",
-    "./organization-jsonld": "./src/OrganizationJsonLd.tsx",
-    "./website-jsonld": "./src/WebSiteJsonLd.tsx"
+    ".": {
+      "import": "./dist/index.js",
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./components/*": {
+      "import": "./dist/components/*.js",
+      "types": "./dist/components/*.d.ts",
+      "default": "./dist/components/*.js"
+    }
+  },
+  "scripts": {
+    "build": "tsup",
+    "dev": "tsup --watch",
+    "typecheck": "tsc --noEmit"
   },
   "peerDependencies": {
-    "react": ">=19.0.0"
+    "react": ">=18.0.0",
+    "next": ">=14.0.0"
+  },
+  "peerDependenciesMeta": {
+    "next": {
+      "optional": true
+    }
   },
   "devDependencies": {
-    "@mw/tsconfig": "workspace:*",
+    "@types/react": "^19.0.0",
+    "react": "^19.0.0",
+    "tsup": "^8.0.0",
     "typescript": "^5.8.2"
-  }
+  },
+  "keywords": [
+    "seo",
+    "json-ld",
+    "structured-data",
+    "schema-org",
+    "opengraph",
+    "meta-tags",
+    "react",
+    "next"
+  ]
 }

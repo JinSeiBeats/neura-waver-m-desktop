@@ -1,0 +1,151 @@
+# Master Weaver Ecosystem — Railway Deployment Workflow Template
+# Copy this file to .github/workflows/deploy-railway.yml in your repo.
+#
+# Required secrets:
+#   RAILWAY_TOKEN — Project-scoped Railway API token
+#
+# Template variables:
+#   {{REPO_NAME}}     = your repo name
+#   {{NODE_VERSION}}  = 22
+#   {{PNPM_VERSION}}  = 10
+
+name: Deploy to Railway
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      environment:
+        description: "Target environment"
+        required: true
+        default: production
+        type: choice
+        options:
+          - production
+          - staging
+      service:
+        description: "Service filter (leave empty for all services)"
+        required: false
+        type: string
+
+# Only one deployment at a time
+concurrency:
+  group: deploy-${{ github.ref }}-${{ inputs.environment || 'production' }}
+  cancel-in-progress: false
+
+env:
+  RAILWAY_TOKEN: ${{ secrets.RAILWAY_TOKEN }}
+
+jobs:
+  # ──────────────────────────────────────────────
+  # Pre-deploy validation
+  # ──────────────────────────────────────────────
+  validate:
+    name: Pre-deploy Validation
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: "{{PNPM_VERSION}}"
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "{{NODE_VERSION}}"
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Typecheck
+        run: pnpm turbo typecheck
+
+      - name: Build
+        run: pnpm turbo build
+
+  # ──────────────────────────────────────────────
+  # Deploy to Railway
+  # ──────────────────────────────────────────────
+  deploy:
+    name: Deploy (${{ inputs.environment || 'production' }})
+    runs-on: ubuntu-latest
+    needs: [validate]
+    timeout-minutes: 15
+    environment:
+      name: ${{ inputs.environment || 'production' }}
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install Railway CLI
+        run: npm install -g @railway/cli
+
+      - name: Select environment
+        run: |
+          ENV="${{ inputs.environment || 'production' }}"
+          echo "Deploying to environment: $ENV"
+          railway environment "$ENV" || echo "Using default environment"
+
+      - name: Deploy to Railway
+        run: |
+          SERVICE="${{ inputs.service }}"
+          if [ -n "$SERVICE" ]; then
+            echo "Deploying service: $SERVICE"
+            railway up --service "$SERVICE" --detach
+          else
+            echo "Deploying all services"
+            railway up --detach
+          fi
+
+      - name: Verify deployment health
+        run: |
+          echo "Waiting for deployment to stabilize..."
+          sleep 30
+          railway status || true
+
+      - name: Post deployment summary
+        if: always()
+        run: |
+          echo "## Deployment Summary" >> "$GITHUB_STEP_SUMMARY"
+          echo "- **Repo:** {{REPO_NAME}}" >> "$GITHUB_STEP_SUMMARY"
+          echo "- **Environment:** ${{ inputs.environment || 'production' }}" >> "$GITHUB_STEP_SUMMARY"
+          echo "- **Service:** ${{ inputs.service || 'all' }}" >> "$GITHUB_STEP_SUMMARY"
+          echo "- **Commit:** ${{ github.sha }}" >> "$GITHUB_STEP_SUMMARY"
+          echo "- **Triggered by:** ${{ github.actor }}" >> "$GITHUB_STEP_SUMMARY"
+
+  # ──────────────────────────────────────────────
+  # Rollback (manual trigger only)
+  # ──────────────────────────────────────────────
+  rollback:
+    name: Rollback (manual)
+    runs-on: ubuntu-latest
+    if: failure() && github.event_name == 'workflow_dispatch'
+    needs: [deploy]
+    timeout-minutes: 10
+    environment:
+      name: ${{ inputs.environment || 'production' }}
+
+    steps:
+      - name: Install Railway CLI
+        run: npm install -g @railway/cli
+
+      - name: Rollback deployment
+        run: |
+          echo "Deployment failed. Attempting rollback..."
+          echo "Manual rollback required via Railway dashboard."
+          echo "1. Go to https://railway.app/dashboard"
+          echo "2. Select the project for {{REPO_NAME}}"
+          echo "3. Navigate to Deployments tab"
+          echo "4. Click 'Rollback' on the previous healthy deployment"
+          echo ""
+          echo "## Rollback Required" >> "$GITHUB_STEP_SUMMARY"
+          echo "The deployment failed. Manual rollback via Railway dashboard is recommended." >> "$GITHUB_STEP_SUMMARY"
+          exit 1

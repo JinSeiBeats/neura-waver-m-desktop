@@ -1,0 +1,99 @@
+{
+  "name": "@mw/affiliate-core",
+  "version": "0.1.0",
+  "description": "Shared affiliate/partnership database schema, queries, types, and validators for the Master Weaver ecosystem",
+  "type": "module",
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    },
+    "./schema": {
+      "import": "./dist/schema/index.js",
+      "types": "./dist/schema/index.d.ts"
+    },
+    "./schema/enums": {
+      "import": "./dist/schema/enums.js",
+      "types": "./dist/schema/enums.d.ts"
+    },
+    "./schema/relations": {
+      "import": "./dist/schema/relations.js",
+      "types": "./dist/schema/relations.d.ts"
+    },
+    "./queries/partnerships": {
+      "import": "./dist/queries/partnerships.js",
+      "types": "./dist/queries/partnerships.d.ts"
+    },
+    "./queries/partner-sites": {
+      "import": "./dist/queries/partner-sites.js",
+      "types": "./dist/queries/partner-sites.d.ts"
+    },
+    "./queries/affiliate-networks": {
+      "import": "./dist/queries/affiliate-networks.js",
+      "types": "./dist/queries/affiliate-networks.d.ts"
+    },
+    "./queries/affiliate-products": {
+      "import": "./dist/queries/affiliate-products.js",
+      "types": "./dist/queries/affiliate-products.d.ts"
+    },
+    "./queries/campaigns": {
+      "import": "./dist/queries/campaigns.js",
+      "types": "./dist/queries/campaigns.d.ts"
+    },
+    "./queries/sales": {
+      "import": "./dist/queries/sales.js",
+      "types": "./dist/queries/sales.d.ts"
+    },
+    "./queries/impact": {
+      "import": "./dist/queries/impact.js",
+      "types": "./dist/queries/impact.d.ts"
+    },
+    "./queries/promotions": {
+      "import": "./dist/queries/promotions.js",
+      "types": "./dist/queries/promotions.d.ts"
+    },
+    "./queries/campaign-templates": {
+      "import": "./dist/queries/campaign-templates.js",
+      "types": "./dist/queries/campaign-templates.d.ts"
+    },
+    "./queries/performance-alerts": {
+      "import": "./dist/queries/performance-alerts.js",
+      "types": "./dist/queries/performance-alerts.d.ts"
+    },
+    "./types": {
+      "import": "./dist/types.js",
+      "types": "./dist/types.d.ts"
+    },
+    "./validators": {
+      "import": "./dist/validators.js",
+      "types": "./dist/validators.d.ts"
+    }
+  },
+  "scripts": {
+    "build": "tsup",
+    "dev": "tsup --watch",
+    "typecheck": "tsc --noEmit"
+  },
+  "peerDependencies": {
+    "drizzle-orm": ">=0.43.0",
+    "zod": ">=3.0.0"
+  },
+  "peerDependenciesMeta": {
+    "zod": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@mw/tsconfig": "file:../tsconfig",
+    "drizzle-orm": "^0.43.0",
+    "tsup": "^8.0.0",
+    "typescript": "^5.8.0",
+    "zod": "^4.3.6"
+  },
+  "files": ["dist"],
+  "license": "MIT"
+}

@@ -1,0 +1,74 @@
+{
+  "name": "@mw/affiliate-actions",
+  "version": "0.1.0",
+  "description": "Reusable affiliate partnership action factories for the Master Weaver ecosystem",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": "./dist/index.js",
+      "types": "./dist/index.d.ts"
+    },
+    "./partnership": {
+      "import": "./dist/partnership-actions.js",
+      "types": "./dist/partnership-actions.d.ts"
+    },
+    "./bulk": {
+      "import": "./dist/bulk-actions.js",
+      "types": "./dist/bulk-actions.d.ts"
+    },
+    "./site": {
+      "import": "./dist/site-actions.js",
+      "types": "./dist/site-actions.d.ts"
+    },
+    "./outreach": {
+      "import": "./dist/outreach-actions.js",
+      "types": "./dist/outreach-actions.d.ts"
+    },
+    "./product": {
+      "import": "./dist/product-actions.js",
+      "types": "./dist/product-actions.d.ts"
+    },
+    "./network": {
+      "import": "./dist/network-actions.js",
+      "types": "./dist/network-actions.d.ts"
+    },
+    "./public": {
+      "import": "./dist/public-actions.js",
+      "types": "./dist/public-actions.d.ts"
+    },
+    "./types": {
+      "import": "./dist/types.js",
+      "types": "./dist/types.d.ts"
+    }
+  },
+  "scripts": {
+    "build": "tsup",
+    "dev": "tsup --watch",
+    "typecheck": "tsc --noEmit"
+  },
+  "peerDependencies": {
+    "drizzle-orm": ">=0.43.0",
+    "zod": ">=3.0.0"
+  },
+  "peerDependenciesMeta": {
+    "drizzle-orm": {
+      "optional": false
+    },
+    "zod": {
+      "optional": false
+    }
+  },
+  "devDependencies": {
+    "@mw/tsconfig": "file:../tsconfig",
+    "drizzle-orm": "^0.43.0",
+    "tsup": "^8.5.1",
+    "typescript": "^5.8.0",
+    "zod": "^3.24.0"
+  },
+  "files": [
+    "dist"
+  ],
+  "license": "MIT"
+}

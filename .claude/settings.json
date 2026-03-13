@@ -12,7 +12,9 @@
       "Skill",
       "WebSearch",
       "WebFetch",
-      "mcp__sequential-thinking__sequentialthinking"
+      "CronCreate",
+      "CronList",
+      "CronDelete"
     ],
     "deny": [
       "Read(.env)",

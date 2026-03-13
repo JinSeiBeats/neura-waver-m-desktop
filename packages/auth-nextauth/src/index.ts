@@ -449,3 +449,11 @@ export function createAuth(config: MWAuthConfig) {
 
 // Re-export types for convenience
 export type { MWAuthConfig, SecurityEventInput } from "./types";
+
+// Re-export Logto provider factory
+export { createLogtoProvider } from "./logto-provider";
+export type { LogtoProviderOptions } from "./logto-provider";
+
+// Re-export admin-auth utilities
+export { createAdminAuth } from "./admin-auth";
+export type { AdminAuthConfig, AdminAuthSession } from "./admin-auth";

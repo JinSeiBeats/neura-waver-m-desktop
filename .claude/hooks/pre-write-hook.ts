@@ -25,6 +25,7 @@ interface HookInput {
 const BLOCKED_FILE_PATTERNS: Array<{ pattern: RegExp; reason: string }> = [
   { pattern: /pnpm-lock\.yaml$/, reason: "BLOCKED: pnpm-lock.yaml should not be manually edited. Run `pnpm install`." },
   { pattern: /\.env(?:\.local|\.production|\.development)?$/, reason: "BLOCKED: .env files may contain secrets." },
+  { pattern: /^repos\//, reason: "BLOCKED: Cannot write into repos/ submodules. Edit the source repo directly." },
 ];
 
 const WARNING_FILE_PATTERNS: Array<{ pattern: RegExp; message: string }> = [

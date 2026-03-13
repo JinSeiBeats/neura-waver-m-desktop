@@ -1,24 +1,57 @@
 {
   "name": "@mw/ui-tracking",
   "version": "0.1.0",
+  "description": "Consent-aware analytics tracking: client library, TrackingProvider, and Umami script loader",
   "publishConfig": {
     "registry": "https://npm.pkg.github.com"
   },
   "type": "module",
+  "main": "dist/index.js",
+  "module": "dist/index.js",
+  "types": "dist/index.d.ts",
   "exports": {
-    ".": "./src/index.ts",
-    "./umami-script": "./src/UmamiScript.tsx",
-    "./tracking-provider": "./src/TrackingProvider.tsx"
+    ".": {
+      "import": "./dist/index.js",
+      "default": "./dist/index.js",
+      "types": "./dist/index.d.ts"
+    },
+    "./tracking-provider": {
+      "import": "./dist/components/TrackingProvider.js",
+      "default": "./dist/components/TrackingProvider.js"
+    },
+    "./umami-script": {
+      "import": "./dist/components/UmamiScript.js",
+      "default": "./dist/components/UmamiScript.js"
+    },
+    "./tracking-client": {
+      "import": "./dist/tracking-client.js",
+      "default": "./dist/tracking-client.js"
+    },
+    "./types": {
+      "import": "./dist/types.js",
+      "default": "./dist/types.js"
+    }
   },
-  "dependencies": {
-    "@mw/shared-lib": "workspace:*"
+  "scripts": {
+    "build": "tsup",
+    "dev": "tsup --watch",
+    "typecheck": "tsc --noEmit"
   },
+  "dependencies": {},
   "peerDependencies": {
-    "react": ">=19.0.0",
-    "next": ">=15.0.0"
+    "react": ">=18.0.0",
+    "next": ">=15.0.0",
+    "@mw/ui-consent": ">=0.1.0"
+  },
+  "peerDependenciesMeta": {
+    "next": { "optional": true }
   },
   "devDependencies": {
     "@mw/tsconfig": "workspace:*",
+    "@mw/ui-consent": "workspace:*",
+    "@types/react": "^19.0.0",
+    "react": "^19.0.0",
+    "tsup": "^8.0.0",
     "typescript": "^5.8.2"
   }
 }

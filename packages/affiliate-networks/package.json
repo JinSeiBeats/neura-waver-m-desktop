@@ -1,0 +1,58 @@
+{
+  "name": "@mw/affiliate-networks",
+  "version": "0.1.0",
+  "description": "Pluggable adapter system for integrating with affiliate networks (Impact.com, AWIN, Amazon, UpPromote, Direct feeds)",
+  "type": "module",
+  "main": "dist/index.js",
+  "module": "dist/index.mjs",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.mjs",
+      "require": "./dist/index.js"
+    },
+    "./adapters/impact": {
+      "types": "./dist/adapters/impact.d.ts",
+      "import": "./dist/adapters/impact.mjs",
+      "require": "./dist/adapters/impact.js"
+    },
+    "./adapters/awin": {
+      "types": "./dist/adapters/awin.d.ts",
+      "import": "./dist/adapters/awin.mjs",
+      "require": "./dist/adapters/awin.js"
+    },
+    "./adapters/amazon": {
+      "types": "./dist/adapters/amazon.d.ts",
+      "import": "./dist/adapters/amazon.mjs",
+      "require": "./dist/adapters/amazon.js"
+    },
+    "./adapters/direct": {
+      "types": "./dist/adapters/direct.d.ts",
+      "import": "./dist/adapters/direct.mjs",
+      "require": "./dist/adapters/direct.js"
+    }
+  },
+  "files": ["dist", "src"],
+  "scripts": {
+    "build": "tsup",
+    "dev": "tsup --watch",
+    "typecheck": "tsc --noEmit"
+  },
+  "peerDependencies": {
+    "zod": ">=3.0.0"
+  },
+  "peerDependenciesMeta": {
+    "zod": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "tsup": "^8.5.1",
+    "typescript": "^5.9.3"
+  },
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com"
+  }
+}

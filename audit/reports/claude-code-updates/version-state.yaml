@@ -1,0 +1,10 @@
+lastScanned: '2026-03-12T21:39:18.087Z'
+installedVersion: 2.1.19
+latestKnownVersion: 2.1.74
+lastReportedVersion: 2.1.74
+testBranchVersion: null
+testBranchStatus: null
+history:
+  - version: 2.1.74
+    firstSeen: '2026-03-12'
+    status: adopted

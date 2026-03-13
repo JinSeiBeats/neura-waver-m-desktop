@@ -1,5 +1,10 @@
 {
   "extends": "@mw/tsconfig/base.json",
-  "compilerOptions": { "jsx": "react-jsx", "outDir": "dist", "rootDir": "src" },
+  "compilerOptions": {
+    "jsx": "react-jsx",
+    "outDir": "dist",
+    "rootDir": "src",
+    "incremental": false
+  },
   "include": ["src"]
 }

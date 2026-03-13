@@ -1,0 +1,83 @@
+# Master Weaver Hook Definitions
+# Declarative rules that trigger actions when cron results match conditions.
+# Evaluated by crons/shared/hook-evaluator.js (safe expression parser, no eval).
+#
+# Condition syntax:
+#   result.severity === 'critical'
+#   result.data.trend === 'degrading' && result.data.overall < 60
+#   Operators: ===, !==, <, >, <=, >=
+#   Logical: && (AND), || (OR)
+#   Special: .length on arrays/strings
+#
+# Template variables:
+#   {{result.data.X}} - resolved from cron result
+#   {{env.VAR}}       - environment variable
+#   {{cron.name}}     - cron identifier
+#   {{date}}          - current date (YYYY-MM-DD)
+
+hooks:
+  - name: critical-secret-found
+    cron: secret-scanner
+    condition: "result.severity === 'critical'"
+    actions:
+      - type: github-issue
+        labels: [security, automated, urgent]
+        title: "Security: secrets detected by {{cron.name}}"
+      - type: log
+
+  - name: entropy-degrading
+    cron: system-entropy
+    condition: "result.data.trend === 'degrading' && result.data.overall < 60"
+    actions:
+      - type: worker-spawn
+        phase: improvement_scan
+        prompt: "System entropy degrading (score: {{result.data.overall}}/100). Investigate lint health, dep freshness, and file drift across ecosystem."
+      - type: github-issue
+        labels: [tech-debt, automated]
+        title: "System entropy degrading: {{result.data.overall}}/100"
+      - type: log
+
+  - name: disk-critical
+    cron: resource-guardian
+    condition: "result.data.diskFreePercent < 10"
+    actions:
+      - type: webhook
+        url: "{{env.SLACK_WEBHOOK_URL}}"
+        message: "CRITICAL: Disk at {{result.data.diskFreePercent}}%"
+      - type: log
+
+  - name: outdated-deps-critical
+    cron: dep-freshness
+    condition: "result.severity === 'critical'"
+    actions:
+      - type: github-issue
+        labels: [dependencies, automated, security]
+        title: "Critical dependency vulnerabilities found"
+      - type: log
+
+  - name: code-health-critical
+    cron: code-health
+    condition: "result.severity === 'critical'"
+    actions:
+      - type: github-issue
+        labels: [code-quality, automated]
+        title: "Code health critical: {{result.summary}}"
+      - type: log
+
+  - name: license-violation
+    cron: license-compliance
+    condition: "result.severity === 'critical'"
+    actions:
+      - type: github-issue
+        labels: [legal, automated, urgent]
+        title: "License compliance violation detected"
+      - type: log
+
+  - name: lighthouse-regression
+    cron: lighthouse-audit
+    condition: "result.severity === 'warning'"
+    actions:
+      - type: worker-spawn
+        phase: improvement_scan
+        prompt: "Lighthouse performance regression detected. Investigate and propose fixes: {{result.summary}}"
+      - type: log

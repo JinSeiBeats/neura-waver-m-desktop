@@ -1,0 +1,15 @@
+{
+  "name": "@mw/db-tools",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "bin": {
+    "mw-db-tools": "./src/index.js"
+  },
+  "scripts": {
+    "status": "node src/index.js status",
+    "compare": "node src/index.js compare",
+    "backup": "node src/index.js backup",
+    "validate": "node src/index.js validate"
+  }
+}

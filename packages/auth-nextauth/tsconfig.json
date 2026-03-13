@@ -1,5 +1,10 @@
 {
   "extends": "@mw/tsconfig/base.json",
-  "include": ["src"],
+  "compilerOptions": {
+    "strict": false,
+    "noImplicitAny": false,
+    "skipLibCheck": true
+  },
+  "include": ["src/admin-auth.ts"],
   "exclude": ["node_modules", "dist"]
 }

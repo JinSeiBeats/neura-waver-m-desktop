@@ -1,0 +1,47 @@
+# ============================================
+# Express / Node Worker Service Template
+# ============================================
+# Template variables:
+#   {{WORKER_NAME}}    — Service name (e.g., worker, feedback-worker)
+#   {{PORT}}           — Port number (e.g., 3001)
+#   {{TURBO_FILTER}}   — Turbo filter name (e.g., dev-flow-worker, feedback-worker)
+#   {{NETWORK_NAME}}   — Docker network name (e.g., finder-dev)
+#
+# Optional variables (remove lines if unused):
+#   {{ENV_FILE_PATH}}       — Path to .env.local (e.g., apps/worker/.env.local)
+#   {{EXTRA_ENVIRONMENT}}   — Additional environment variables block
+#   {{DEPENDS_ON}}          — Service dependencies
+#   {{EXTRA_VOLUMES}}       — Additional anonymous volumes for workspace packages
+# ============================================
+
+# Requires x-dev-base anchor from docker-compose.base.yml
+# Include via:  docker compose -f docker-compose.base.yml -f <this-file> up
+
+services:
+  {{WORKER_NAME}}:
+    <<: *dev-base
+    container_name: {{WORKER_NAME}}-dev
+    environment:
+      - NODE_ENV=development
+      - PORT={{PORT}}
+      {{EXTRA_ENVIRONMENT}}
+    env_file:
+      - path: {{ENV_FILE_PATH}}
+        required: false
+    ports:
+      - "{{PORT}}:{{PORT}}"
+    # Override entrypoint to target the worker's turbo filter
+    entrypoint: /bin/sh -c "corepack enable pnpm && pnpm install && exec pnpm turbo dev --filter={{TURBO_FILTER}}"
+    volumes:
+      - .:/app
+      - /app/node_modules
+      - /app/apps/{{WORKER_NAME}}/node_modules
+      {{EXTRA_VOLUMES}}
+      # Persist worker data (repos, worktrees, logs, job artifacts)
+      - {{WORKER_NAME}}-data:/app/apps/{{WORKER_NAME}}/data
+    networks:
+      - {{NETWORK_NAME}}
+    {{DEPENDS_ON}}
+
+volumes:
+  {{WORKER_NAME}}-data:
