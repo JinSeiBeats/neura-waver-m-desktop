@@ -79,9 +79,9 @@ Each base skill has two versions:
 
 | Rule | In repos |
 |------|----------|
-| `database.md` | finder, ETD, crowds-finder, dashboard-starter |
-| `deployment.md` | finder, ETD, ODYN, crowds-finder, dashboard-starter |
-| `token-efficiency.md` | finder, ETD, crowds-finder, dashboard-starter |
+| `database.md` | finder, ETD, crowds-starter, dashboard-starter |
+| `deployment.md` | finder, ETD, ODYN, crowds-starter, dashboard-starter |
+| `token-efficiency.md` | finder, ETD, crowds-starter, dashboard-starter |
 | `openmailer.md` | finder, ETD (repos with OpenMailer) |
 
 ### Tier 2: Ecosystem-specific

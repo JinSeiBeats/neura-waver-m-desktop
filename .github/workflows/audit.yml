@@ -53,11 +53,11 @@ jobs:
           path: master-weaver-crowds
         continue-on-error: true
 
-      - name: Checkout master-weaver-crowds-finder
+      - name: Checkout master-weaver-crowds-starter
         uses: actions/checkout@v4
         with:
-          repository: ${{ github.repository_owner }}/master-weaver-crowds-finder
-          path: master-weaver-crowds-finder
+          repository: ${{ github.repository_owner }}/master-weaver-crowds-starter
+          path: master-weaver-crowds-starter
         continue-on-error: true
 
       - name: Setup pnpm

@@ -186,13 +186,13 @@ Close the Renovate PR and add a comment: `@renovatebot ignore this dependency`. 
 | master-weaver-dashboard | renovate.base.json | pnpm |
 | master-weaver-dashboard-starter | renovate.base.json | pnpm |
 | master-weaver-crowds | renovate.base.json | pnpm |
-| master-weaver-crowds-finder | renovate.finder.json | pnpm |
+| master-weaver-crowds-starter | renovate.finder.json | pnpm |
 | master-weaver-ersatzteildrucken | renovate.base.json | pnpm |
 | master-weaver-admin-starter | renovate.base.json | pnpm |
 | master-weaver-feedback-starter | renovate.base.json | pnpm |
 | master-weaver-devtools-manager | renovate.standalone.json | npm |
 
-Note: `crowds-finder` uses the finder config because it shares the OpenMailer + OpenAccounting stack with the finder ecosystem.
+Note: `crowds-starter` uses the finder config because it shares the OpenMailer + OpenAccounting stack with the finder ecosystem.
 
 ## Adding a New Ecosystem-Specific Config
 

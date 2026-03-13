@@ -2,6 +2,86 @@
   "$schema": "./ecosystem.schema.json",
   "version": 1,
   "basePath": "..",
+  "portRegistry": {
+    "validRange": { "min": 4000, "max": 4999 },
+    "ranges": {
+      "finder":           { "min": 4000, "max": 4049 },
+      "devtools":         { "min": 4050, "max": 4059 },
+      "system":           { "min": 4060, "max": 4069 },
+      "crowds":           { "min": 4070, "max": 4079 },
+      "etd":              { "min": 4080, "max": 4089 },
+      "admin":            { "min": 4090, "max": 4099 },
+      "affiliate-manager":{ "min": 4100, "max": 4109 },
+      "design":           { "min": 4110, "max": 4119 },
+      "odyn":             { "min": 4120, "max": 4129 },
+      "feedback":         { "min": 4130, "max": 4139 },
+      "dashboard":        { "min": 4140, "max": 4149 },
+      "roadmap":          { "min": 4200, "max": 4299 }
+    },
+    "reserved": [
+      { "name": "finder-finder", "port": 4001, "owner": "finder" },
+      { "name": "filament-finder", "port": 4002, "owner": "finder" },
+      { "name": "machine-finder", "port": 4003, "owner": "finder" },
+      { "name": "resin-finder", "port": 4004, "owner": "finder" },
+      { "name": "finder-auth", "port": 4005, "owner": "finder" },
+      { "name": "lighthouse-service", "port": 4006, "owner": "finder" },
+      { "name": "openmailer-api", "port": 4010, "owner": "finder" },
+      { "name": "openmailer-worker", "port": 4015, "owner": "finder" },
+
+      { "name": "control-plane", "port": 4050, "owner": "devtools" },
+      { "name": "devtools-dashboard", "port": 4051, "owner": "devtools" },
+      { "name": "devtools-agent", "port": 4052, "owner": "devtools" },
+
+      { "name": "cron-scheduler", "port": 4061, "owner": "system" },
+      { "name": "worker-core", "port": 4063, "owner": "system" },
+
+      { "name": "crowds-app", "port": 4070, "owner": "crowds" },
+      { "name": "crowds-teams", "port": 4071, "owner": "crowds" },
+      { "name": "crowds-api", "port": 4072, "owner": "crowds" },
+      { "name": "crowds-openmailer-api", "port": 4073, "owner": "crowds" },
+      { "name": "crowds-openmailer-worker", "port": 4074, "owner": "crowds" },
+      { "name": "crowds-lighthouse", "port": 4075, "owner": "crowds" },
+
+      { "name": "ersatzteildrucken", "port": 4080, "owner": "etd" },
+      { "name": "etd-openmailer-api", "port": 4081, "owner": "etd" },
+      { "name": "etd-openmailer-worker", "port": 4082, "owner": "etd" },
+      { "name": "etd-lighthouse", "port": 4083, "owner": "etd" },
+
+      { "name": "admin-app", "port": 4090, "owner": "admin" },
+
+      { "name": "affiliate-app", "port": 4100, "owner": "affiliate-manager" },
+      { "name": "crawler-worker", "port": 4101, "owner": "affiliate-manager" },
+
+      { "name": "design-hub", "port": 4110, "owner": "design" },
+      { "name": "playground", "port": 4111, "owner": "design" },
+      { "name": "theme-studio", "port": 4112, "owner": "design" },
+      { "name": "layout-builder", "port": 4113, "owner": "design" },
+      { "name": "ui-generator", "port": 4114, "owner": "design" },
+      { "name": "design-worker", "port": 4115, "owner": "design" },
+      { "name": "component-docs", "port": 4116, "owner": "design" },
+
+      { "name": "odyn-hub", "port": 4120, "owner": "odyn" },
+      { "name": "odyn-maker", "port": 4121, "owner": "odyn" },
+      { "name": "arena-worker", "port": 4122, "owner": "odyn" },
+
+      { "name": "feedback-app", "port": 4130, "owner": "feedback" },
+      { "name": "feedback-worker", "port": 4131, "owner": "feedback" },
+
+      { "name": "analytics-app", "port": 4140, "owner": "dashboard" },
+
+      { "name": "roadmap-vite", "port": 4200, "owner": "roadmap" },
+      { "name": "roadmap-api", "port": 4201, "owner": "roadmap" },
+      { "name": "finder-roadmap", "port": 4202, "owner": "roadmap" },
+      { "name": "odyn-roadmap", "port": 4203, "owner": "roadmap" },
+      { "name": "dashboard-roadmap", "port": 4204, "owner": "roadmap" },
+      { "name": "crowds-roadmap", "port": 4205, "owner": "roadmap" },
+      { "name": "etd-roadmap", "port": 4206, "owner": "roadmap" },
+      { "name": "admin-roadmap", "port": 4207, "owner": "roadmap" },
+      { "name": "feedback-roadmap", "port": 4208, "owner": "roadmap" },
+      { "name": "devtools-roadmap", "port": 4209, "owner": "roadmap" },
+      { "name": "roadmap-worker", "port": 4210, "owner": "roadmap" }
+    ]
+  },
   "ecosystems": {
     "finder": {
       "description": "Product comparison platform (filament, resin, machine, finder-finder)",
@@ -30,7 +110,16 @@
             "workers": ["dev-flow-worker", "openmailer-worker"],
             "crons": ["translation-sync", "drift-check", "lighthouse-audit", "scraper-monitor"],
             "agents": ["deploy-scout", "drift-detector", "product-key-reviewer", "test-runner"],
-            "services": ["finder-finder", "filament-finder", "machine-finder", "resin-finder", "finder-auth", "openmailer-api", "lighthouse-service"],
+            "services": [
+              { "name": "finder-finder", "port": 4001 },
+              { "name": "filament-finder", "port": 4002 },
+              { "name": "machine-finder", "port": 4003 },
+              { "name": "resin-finder", "port": 4004 },
+              { "name": "finder-auth", "port": 4005 },
+              { "name": "lighthouse-service", "port": 4006 },
+              { "name": "openmailer-api", "port": 4010 },
+              { "name": "openmailer-worker", "port": 4015 }
+            ],
             "deployment": "railway",
             "starterScore": 100
           }
@@ -63,7 +152,11 @@
             "workers": [],
             "crons": ["device-validation", "firmware-check"],
             "agents": ["firmware-validator", "device-test-runner"],
-            "services": ["odyn-hub", "odyn-maker"],
+            "services": [
+              { "name": "odyn-hub", "port": 4120 },
+              { "name": "odyn-maker", "port": 4121 },
+              { "name": "arena-worker", "port": 4122 }
+            ],
             "deployment": "railway",
             "starterScore": 78
           }
@@ -97,7 +190,9 @@
             "workers": [],
             "crons": ["template-drift", "theme-validation"],
             "agents": [],
-            "services": ["analytics-app"],
+            "services": [
+              { "name": "analytics-app", "port": 4140 }
+            ],
             "deployment": "railway",
             "starterScore": 82
           }
@@ -110,14 +205,14 @@
         "master-weaver-crowds": {
           "type": "archived",
           "accessTier": "protected",
-          "note": "Superseded by master-weaver-crowds-finder (complete rewrite)",
+          "note": "Superseded by master-weaver-crowds-starter (complete rewrite). Main/dev updated with crowds-starter content.",
           "stack": ["next16", "react19", "e2b"],
           "packageManager": "pnpm",
           "hasOpenmailer": false,
           "hasOpenaccounting": false,
           "hasClaude": true
         },
-        "master-weaver-crowds-finder": {
+        "master-weaver-crowds-starter": {
           "type": "monorepo",
           "accessTier": "protected",
           "stack": ["next16", "react19", "tailwind4", "nestjs11", "socketio", "drizzle", "logto", "postgresql"],
@@ -131,7 +226,14 @@
             "workers": ["openmailer-worker"],
             "crons": ["marketplace-health", "websocket-monitor", "sandbox-cleanup"],
             "agents": ["sandbox-health-checker", "realtime-tester"],
-            "services": ["crowds-app", "crowds-teams", "crowds-api"],
+            "services": [
+              { "name": "crowds-app", "port": 4070 },
+              { "name": "crowds-teams", "port": 4071 },
+              { "name": "crowds-api", "port": 4072 },
+              { "name": "openmailer-api", "port": 4073 },
+              { "name": "openmailer-worker", "port": 4074 },
+              { "name": "lighthouse-service", "port": 4075 }
+            ],
             "deployment": "railway",
             "starterScore": 0
           }
@@ -153,7 +255,12 @@
             "workers": ["openmailer-worker"],
             "crons": ["catalog-freshness", "supplier-health", "logistics-check"],
             "agents": ["order-flow-checker"],
-            "services": ["ersatzteildrucken", "openmailer-api"],
+            "services": [
+              { "name": "ersatzteildrucken", "port": 4080 },
+              { "name": "openmailer-api", "port": 4081 },
+              { "name": "openmailer-worker", "port": 4082 },
+              { "name": "lighthouse-service", "port": 4083 }
+            ],
             "deployment": "railway",
             "starterScore": 0
           }
@@ -176,7 +283,9 @@
             "workers": [],
             "crons": [],
             "agents": ["rbac-reviewer"],
-            "services": ["admin-app"],
+            "services": [
+              { "name": "admin-app", "port": 4090 }
+            ],
             "deployment": "railway",
             "starterScore": 45
           }
@@ -199,7 +308,10 @@
             "workers": ["dev-flow-worker"],
             "crons": ["improvement-scan"],
             "agents": ["checker-reviewer", "worker-health-checker"],
-            "services": ["feedback-app", "worker"],
+            "services": [
+              { "name": "feedback-app", "port": 4130 },
+              { "name": "feedback-worker", "port": 4131 }
+            ],
             "deployment": "railway",
             "starterScore": 54
           }
@@ -222,7 +334,11 @@
             "workers": [],
             "crons": ["pool-scaler", "container-cleanup", "task-metrics"],
             "agents": ["pool-monitor"],
-            "services": ["control-plane"],
+            "services": [
+              { "name": "control-plane", "port": 4050 },
+              { "name": "dashboard", "port": 4051 },
+              { "name": "agent", "port": 4052 }
+            ],
             "deployment": "docker",
             "starterScore": 0
           }
@@ -258,7 +374,10 @@
             "workers": ["crawler-worker", "sync-worker"],
             "crons": ["partner-sync", "campaign-metrics", "discovery-scan", "alert-evaluation"],
             "agents": ["discovery-agent", "sync-agent", "campaign-optimizer"],
-            "services": ["affiliate-app", "crawler-worker"],
+            "services": [
+              { "name": "affiliate-app", "port": 4100 },
+              { "name": "crawler-worker", "port": 4101 }
+            ],
             "deployment": "railway",
             "starterScore": 0
           }
@@ -293,7 +412,15 @@
             "workers": ["design-worker"],
             "crons": [],
             "agents": ["design-system-agent", "design-test-runner"],
-            "services": ["design-hub", "playground", "theme-studio", "layout-builder", "ui-generator", "worker"],
+            "services": [
+              { "name": "design-hub", "port": 4110 },
+              { "name": "playground", "port": 4111 },
+              { "name": "theme-studio", "port": 4112 },
+              { "name": "layout-builder", "port": 4113 },
+              { "name": "ui-generator", "port": 4114 },
+              { "name": "design-worker", "port": 4115 },
+              { "name": "component-docs", "port": 4116 }
+            ],
             "deployment": "local",
             "starterScore": 100
           }
@@ -317,7 +444,19 @@
             "workers": ["roadmap-worker"],
             "crons": ["health-watchdog", "code-health", "security-sentinel", "system-entropy", "backup-verification", "resource-guardian"],
             "agents": ["code-health", "security", "review", "ops", "orchestrator", "fork-drift-detector"],
-            "services": ["roadmap-vite", "roadmap-api", "finder-roadmap", "odyn-roadmap", "dashboard-roadmap", "crowds-roadmap", "etd-roadmap", "admin-roadmap", "feedback-roadmap", "devtools-roadmap"],
+            "services": [
+              { "name": "roadmap-vite", "port": 4200 },
+              { "name": "roadmap-api", "port": 4201 },
+              { "name": "roadmap-worker", "port": 4210 },
+              { "name": "finder-roadmap", "port": 4202 },
+              { "name": "odyn-roadmap", "port": 4203 },
+              { "name": "dashboard-roadmap", "port": 4204 },
+              { "name": "crowds-roadmap", "port": 4205 },
+              { "name": "etd-roadmap", "port": 4206 },
+              { "name": "admin-roadmap", "port": 4207 },
+              { "name": "feedback-roadmap", "port": 4208 },
+              { "name": "devtools-roadmap", "port": 4209 }
+            ],
             "deployment": "docker",
             "starterScore": null
           }

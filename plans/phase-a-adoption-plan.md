@@ -114,7 +114,7 @@ Each consuming repo adds `file:` references to its package.json(s).
 **Prerequisite:** Zod v4 migration (see zod-v4-migration-guide.md)
 **Estimated effort:** 2-3 hours (after Zod migration)
 
-### Wave 3: crowds-finder
+### Wave 3: crowds-starter
 
 | @mw/* Package | Status |
 |---------------|--------|
@@ -189,7 +189,7 @@ Once Phase A is stable across all ecosystems:
 | 0 | Build infrastructure (tsup for all packages) | None | 3-4 hours |
 | 1 | finder-starter | Wave 0 | 4-6 hours |
 | 2 | ETD | Wave 0 + Zod v4 | 2-3 hours |
-| 3 | crowds-finder | Wave 0 | 2-3 hours |
+| 3 | crowds-starter | Wave 0 | 2-3 hours |
 | 4 | ODYN-starter | Wave 0 | 1-2 hours |
 | 5 | dashboard-starter | Wave 0 | 1-2 hours |
 | 6 | feedback + affiliate + design | Wave 0 | 3 hours |

@@ -113,6 +113,13 @@ universal:
     tier: heuristic
     status: active
 
+  - name: port-conflict
+    schedule: "0 1 * * *"
+    description: "Detect duplicate port assignments and invalid ranges across ecosystem"
+    runner: node-cron
+    tier: heuristic
+    status: active
+
   - name: ecosystem-scorecard
     schedule: "0 8 * * 1"
     description: "Weekly AI-synthesized ecosystem health report"

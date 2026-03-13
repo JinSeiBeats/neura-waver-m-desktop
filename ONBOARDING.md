@@ -21,7 +21,7 @@ New to the ecosystem? Follow this guide to go from zero to running dev servers i
 | **admin** | `master-weaver-admin-starter` | Standalone admin panel |
 | **affiliate** | `master-weaver-affiliate-manager` | Affiliate partnership CRM |
 
-**Starters** are self-contained repos you can clone and run immediately. The non-starter repos (finder, ODYN, crowds-finder, etc.) contain production code and require additional access.
+**Starters** are self-contained repos you can clone and run immediately. The non-starter repos (finder, ODYN, crowds-starter, etc.) contain production code and require additional access.
 
 ## Step 2: Clone and Set Up
 

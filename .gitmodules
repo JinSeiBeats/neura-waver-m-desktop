@@ -19,9 +19,9 @@
 [submodule "repos/master-weaver-crowds"]
 	path = repos/master-weaver-crowds
 	url = https://github.com/Oconemy/master-weaver-crowds.git
-[submodule "repos/master-weaver-crowds-finder"]
-	path = repos/master-weaver-crowds-finder
-	url = https://github.com/Oconemy/master-weaver-crowds-finder.git
+[submodule "repos/master-weaver-crowds-starter"]
+	path = repos/master-weaver-crowds-starter
+	url = https://github.com/Oconemy/master-weaver-crowds-starter.git
 [submodule "repos/master-weaver-ersatzteildrucken"]
 	path = repos/master-weaver-ersatzteildrucken
 	url = https://github.com/Oconemy/master-weaver-ersatzteildrucken.git
