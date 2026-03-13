@@ -64,3 +64,9 @@
 [submodule "repos/master-weaver-affiliate"]
 	path = repos/master-weaver-affiliate
 	url = https://github.com/Threedreamz/master-weaver-affiliate.git
+[submodule "repos/master-weaver-finderauth"]
+	path = repos/master-weaver-finderauth
+	url = https://github.com/Threedreamz/master-weaver-finderauth.git
+[submodule "repos/master-weaver-opensoftware-starter"]
+	path = repos/master-weaver-opensoftware-starter
+	url = https://github.com/Threedreamz/master-weaver-opensoftware-starter.git

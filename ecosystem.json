@@ -17,7 +17,10 @@
       "feedback":         { "min": 4130, "max": 4139 },
       "dashboard":        { "min": 4140, "max": 4149 },
       "finance":          { "min": 4150, "max": 4159 },
-      "roadmap":          { "min": 4200, "max": 4299 }
+      "roadmap":          { "min": 4200, "max": 4299 },
+      "opensoftware":     { "min": 4160, "max": 4179 },
+      "finderauth":       { "min": 4180, "max": 4189 },
+      "admin-marketing":  { "min": 4190, "max": 4199 }
     },
     "reserved": [
       { "name": "finder-finder", "port": 4001, "owner": "finder" },
@@ -83,7 +86,16 @@
       { "name": "roadmap-worker", "port": 4210, "owner": "roadmap" },
 
       { "name": "finance-app", "port": 4150, "owner": "finance" },
-      { "name": "finance-api", "port": 4151, "owner": "finance" }
+      { "name": "finance-api", "port": 4151, "owner": "finance" },
+
+      { "name": "finderauth-admin", "port": 4180, "owner": "finderauth" },
+
+      { "name": "openmailer-app", "port": 4160, "owner": "opensoftware" },
+      { "name": "openaccounting-app", "port": 4162, "owner": "opensoftware" },
+      { "name": "openlawyer-app", "port": 4164, "owner": "opensoftware" },
+      { "name": "openseo-app", "port": 4166, "owner": "opensoftware" },
+
+      { "name": "admin-marketing-app", "port": 4190, "owner": "admin-marketing" }
     ]
   },
   "ecosystems": {
@@ -575,6 +587,87 @@
           }
         }
       }
+    },
+    "finderauth": {
+      "description": "Standalone auth infrastructure — adapter pattern, Logto/Keycloak/credentials, admin dashboard, multi-tenant white-labeling",
+      "repos": {
+        "master-weaver-finderauth": {
+          "type": "monorepo",
+          "accessTier": "open",
+          "stack": ["next16", "react19", "tailwind4", "drizzle", "logto", "turborepo"],
+          "packageManager": "pnpm",
+          "hasOpenmailer": false,
+          "hasOpenaccounting": false,
+          "hasClaude": true,
+          "apps": ["auth-admin"],
+          "packages": ["auth-core", "auth-nextauth", "auth-react", "auth-admin-sdk", "tsconfig"],
+          "infrastructure": {
+            "workers": [],
+            "crons": [],
+            "agents": [],
+            "services": [
+              { "name": "finderauth-admin", "port": 4180 }
+            ],
+            "deployment": "railway",
+            "starterScore": 0
+          }
+        }
+      }
+    },
+    "admin-marketing": {
+      "description": "Marketing admin suite — design system, banners, media library, campaigns, automation, paid ads",
+      "repos": {
+        "master-weaver-admin-marketing": {
+          "type": "starter",
+          "accessTier": "open",
+          "stack": ["next16", "react19", "tailwind4", "drizzle"],
+          "packageManager": "pnpm",
+          "hasOpenmailer": false,
+          "hasOpenaccounting": false,
+          "hasClaude": true,
+          "templateFor": "admin-marketing",
+          "infrastructure": {
+            "workers": [],
+            "crons": [],
+            "agents": [],
+            "services": [
+              { "name": "admin-marketing-app", "port": 4190 }
+            ],
+            "deployment": "railway",
+            "starterScore": 0
+          }
+        }
+      }
+    },
+    "opensoftware": {
+      "description": "Open-source admin tools monorepo — OpenMailer, OpenAccounting, OpenLawyer, OpenSEO",
+      "repos": {
+        "master-weaver-opensoftware-starter": {
+          "type": "starter",
+          "accessTier": "open",
+          "stack": ["next16", "react19", "tailwind4", "drizzle", "turborepo"],
+          "packageManager": "pnpm",
+          "hasOpenmailer": false,
+          "hasOpenaccounting": false,
+          "hasClaude": true,
+          "templateFor": "opensoftware",
+          "apps": ["openmailer", "openaccounting", "openlawyer", "openseo"],
+          "packages": ["@opensoftware/ui", "@opensoftware/db", "@opensoftware/config", "@opensoftware/tsconfig"],
+          "infrastructure": {
+            "workers": [],
+            "crons": [],
+            "agents": [],
+            "services": [
+              { "name": "openmailer-app", "port": 4160 },
+              { "name": "openaccounting-app", "port": 4162 },
+              { "name": "openlawyer-app", "port": 4164 },
+              { "name": "openseo-app", "port": 4166 }
+            ],
+            "deployment": "railway",
+            "starterScore": 0
+          }
+        }
+      }
     }
   },
   "references": {
@@ -630,6 +723,11 @@
     "@mw/affiliate-networks": { "consumers": ["affiliate-manager"], "tier": 2 },
     "@mw/affiliate-crawler": { "consumers": ["affiliate-manager"], "tier": 2 },
     "@mw/affiliate-ui": { "consumers": ["affiliate-manager", "finder"], "tier": 3 },
-    "@mw/affiliate-actions": { "consumers": ["affiliate-manager", "finder"], "tier": 3 }
+    "@mw/affiliate-actions": { "consumers": ["affiliate-manager", "finder"], "tier": 3 },
+
+    "@mw/auth-core": { "consumers": ["finderauth", "finder", "etd", "odyn", "crowds"], "tier": 1 },
+    "@mw/finderauth-nextauth": { "consumers": ["finderauth", "finder", "etd", "odyn", "crowds"], "tier": 2 },
+    "@mw/finderauth-react": { "consumers": ["finderauth", "finder", "etd", "odyn", "crowds"], "tier": 2 },
+    "@mw/finderauth-admin-sdk": { "consumers": ["finderauth"], "tier": 3 }
   }
 }
