@@ -35,7 +35,7 @@
     "typecheck": "tsc --noEmit"
   },
   "peerDependencies": {
-    "@mw/affiliate-networks": "^0.1.0"
+    "@mw/affiliate-networks": "workspace:*"
   },
   "peerDependenciesMeta": {
     "@mw/affiliate-networks": {

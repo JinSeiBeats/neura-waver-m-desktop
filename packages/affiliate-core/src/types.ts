@@ -32,7 +32,8 @@ import type {
 // Consumers pass their own `db` instance. We accept any SQLite-based
 // Drizzle database so it works with better-sqlite3, libsql, etc.
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
-export type DrizzleDB = BaseSQLiteDatabase<"sync" | "async", any, any>;
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+export type DrizzleDB = BaseSQLiteDatabase<"sync" | "async", any> & { query: Record<string, any> };
 
 // ─── Affiliate Partners ─────────────────────────────────────────
 

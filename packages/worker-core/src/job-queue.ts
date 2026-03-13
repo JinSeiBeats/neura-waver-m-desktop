@@ -100,7 +100,7 @@ export class JobQueue {
         this.completedTotal++;
       }
     } catch (err) {
-      if (job.status !== 'cancelled') {
+      if ((job.status as string) !== 'cancelled') {
         job.status = 'failed';
         job.completedAt = new Date();
         job.error = { message: err instanceof Error ? err.message : String(err), category: 'unknown' };

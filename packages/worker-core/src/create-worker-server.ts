@@ -5,7 +5,7 @@ import { WebhookReporter } from './webhook-reporter.js';
 import { WorkerLogger } from './logger.js';
 import type { WorkerConfig, Job } from './types.js';
 
-export function createWorkerServer(config: WorkerConfig, executeFn: (job: Job, signal: AbortSignal) => Promise<void>) {
+export function createWorkerServer(config: WorkerConfig, executeFn: (job: Job, signal: AbortSignal) => Promise<void>): { app: ReturnType<typeof express>; queue: JobQueue; logger: WorkerLogger; start: () => void } {
   const app = express();
   app.use(express.json());
 
@@ -51,14 +51,14 @@ export function createWorkerServer(config: WorkerConfig, executeFn: (job: Job, s
   });
 
   app.get('/status/:jobId', authMiddleware, (req, res) => {
-    const job = queue.getJob(req.params.jobId);
+    const job = queue.getJob(req.params.jobId as string);
     if (!job) { res.status(404).json({ error: 'Job not found' }); return; }
     const { abortController, ...safeJob } = job;
     res.json(safeJob);
   });
 
   app.delete('/cancel/:jobId', authMiddleware, (req, res) => {
-    const cancelled = queue.cancel(req.params.jobId);
+    const cancelled = queue.cancel(req.params.jobId as string);
     res.json({ cancelled });
   });
 

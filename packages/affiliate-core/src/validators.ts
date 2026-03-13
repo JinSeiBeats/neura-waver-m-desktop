@@ -91,7 +91,7 @@ export const createActivityLogSchema = z.object({
   partnerId: z.number().int().positive(),
   activityType: z.enum(activityTypes),
   description: nonEmptyString,
-  metadata: z.record(z.unknown()).optional(),
+  metadata: z.record(z.string(), z.unknown()).optional(),
   performedById: z.string().optional(),
 });
 

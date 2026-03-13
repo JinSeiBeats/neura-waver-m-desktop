@@ -75,20 +75,64 @@ importers:
         specifier: ^4.3.6
         version: 4.3.6
 
+  packages/affiliate-crawler:
+    dependencies:
+      '@mw/affiliate-networks':
+        specifier: workspace:*
+        version: link:../affiliate-networks
+    devDependencies:
+      '@types/node':
+        specifier: ^22.0.0
+        version: 22.19.15
+      tsup:
+        specifier: ^8.5.1
+        version: 8.5.1(@swc/core@1.15.18)(jiti@2.6.1)(postcss@8.5.8)(typescript@5.9.3)(yaml@2.8.2)
+      typescript:
+        specifier: ^5.9.3
+        version: 5.9.3
+
   packages/affiliate-networks:
     dependencies:
       zod:
         specifier: '>=3.0.0'
         version: 3.25.76
     devDependencies:
-      '@mw/tsconfig':
-        specifier: workspace:*
-        version: link:../tsconfig
+      '@types/node':
+        specifier: ^22.0.0
+        version: 22.19.15
       tsup:
         specifier: ^8.5.1
         version: 8.5.1(@swc/core@1.15.18)(jiti@2.6.1)(postcss@8.5.8)(typescript@5.9.3)(yaml@2.8.2)
       typescript:
         specifier: ^5.9.3
+        version: 5.9.3
+
+  packages/affiliate-ui:
+    dependencies:
+      clsx:
+        specifier: ^2.1.0
+        version: 2.1.1
+    devDependencies:
+      '@mw/tsconfig':
+        specifier: file:../tsconfig
+        version: link:../tsconfig
+      '@types/react':
+        specifier: ^19.0.0
+        version: 19.2.14
+      lucide-react:
+        specifier: ^0.460.0
+        version: 0.460.0(react@19.2.4)
+      react:
+        specifier: ^19.0.0
+        version: 19.2.4
+      react-dom:
+        specifier: ^19.0.0
+        version: 19.2.4(react@19.2.4)
+      tsup:
+        specifier: ^8.0.0
+        version: 8.5.1(@swc/core@1.15.18)(jiti@2.6.1)(postcss@8.5.8)(typescript@5.9.3)(yaml@2.8.2)
+      typescript:
+        specifier: ^5.5.0
         version: 5.9.3
 
   packages/auth-nextauth:
