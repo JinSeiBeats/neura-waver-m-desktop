@@ -13,6 +13,7 @@ import { starterScore } from './auditors/starter-score.js'
 import { infrastructure } from './auditors/infrastructure.js'
 import { claudeCodeUpdates } from './auditors/claude-code-updates.js'
 import { authConfig } from './auditors/auth-config.js'
+import { adminModules } from './auditors/admin-modules.js'
 
 const ALL_AUDITORS = [
   depFreshness,
@@ -29,6 +30,7 @@ const ALL_AUDITORS = [
   infrastructure,
   claudeCodeUpdates,
   authConfig,
+  adminModules,
 ]
 
 /**
