@@ -1,0 +1,31 @@
+services:
+  cron-scheduler:
+    image: node:22-alpine
+    container_name: mw-cron-scheduler
+    working_dir: /app
+    command: ["node", "crons/scheduler-server.js"]
+    ports:
+      - "3061:3061"
+    environment:
+      - NODE_ENV=production
+      - PORT=3061
+      - DEVTOOLS_URL=http://mw-devtools-manager:3050
+    volumes:
+      - ./..:/app:ro
+      - cron-reports:/app/audit/reports
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://localhost:3061/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+    restart: unless-stopped
+    networks:
+      - mw-network
+
+networks:
+  mw-network:
+    external: true
+    name: master-weaver-network
+
+volumes:
+  cron-reports:

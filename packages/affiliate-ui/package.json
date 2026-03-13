@@ -1,0 +1,89 @@
+{
+  "name": "@mw/affiliate-ui",
+  "version": "0.1.0",
+  "description": "Shared affiliate/partnership admin UI components: dashboard, partner list, detail, pipeline, outreach, directory, bulk actions",
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com"
+  },
+  "type": "module",
+  "main": "dist/index.js",
+  "module": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": "./dist/index.js",
+      "types": "./dist/index.d.ts"
+    },
+    "./partner-list": {
+      "import": "./dist/partner-list.js",
+      "types": "./dist/partner-list.d.ts"
+    },
+    "./partner-form": {
+      "import": "./dist/partner-form.js",
+      "types": "./dist/partner-form.d.ts"
+    },
+    "./partner-detail": {
+      "import": "./dist/partner-detail.js",
+      "types": "./dist/partner-detail.d.ts"
+    },
+    "./pipeline": {
+      "import": "./dist/pipeline.js",
+      "types": "./dist/pipeline.d.ts"
+    },
+    "./dashboard": {
+      "import": "./dist/dashboard.js",
+      "types": "./dist/dashboard.d.ts"
+    },
+    "./outreach": {
+      "import": "./dist/outreach.js",
+      "types": "./dist/outreach.d.ts"
+    },
+    "./directory": {
+      "import": "./dist/directory.js",
+      "types": "./dist/directory.d.ts"
+    },
+    "./bulk-actions": {
+      "import": "./dist/bulk-actions.js",
+      "types": "./dist/bulk-actions.d.ts"
+    }
+  },
+  "scripts": {
+    "build": "tsup",
+    "dev": "tsup --watch",
+    "typecheck": "tsc --noEmit"
+  },
+  "peerDependencies": {
+    "react": "^18.0.0 || ^19.0.0",
+    "react-dom": "^18.0.0 || ^19.0.0",
+    "lucide-react": ">=0.300.0"
+  },
+  "peerDependenciesMeta": {
+    "lucide-react": {
+      "optional": false
+    }
+  },
+  "dependencies": {
+    "clsx": "^2.1.0"
+  },
+  "devDependencies": {
+    "@mw/tsconfig": "file:../tsconfig",
+    "@types/react": "^19.0.0",
+    "lucide-react": "^0.460.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "tsup": "^8.0.0",
+    "typescript": "^5.5.0"
+  },
+  "keywords": [
+    "affiliate",
+    "partnerships",
+    "admin",
+    "ui",
+    "react",
+    "tailwindcss",
+    "dashboard",
+    "pipeline",
+    "outreach",
+    "directory"
+  ]
+}

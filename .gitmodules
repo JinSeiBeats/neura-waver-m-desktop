@@ -40,3 +40,12 @@
 [submodule "repos/master-weaver-devtools-manager"]
 	path = repos/master-weaver-devtools-manager
 	url = https://github.com/Oconemy/master-weaver-devtools-manager.git
+[submodule "repos/master-weaver-affiliate-manager"]
+	path = repos/master-weaver-affiliate-manager
+	url = https://github.com/Oconemy/master-weaver-affiliate-manager.git
+[submodule "repos/master-weaver-design"]
+	path = repos/master-weaver-design
+	url = https://github.com/Oconemy/master-weaver-design.git
+[submodule "repos/master-weaver-design-starter"]
+	path = repos/master-weaver-design-starter
+	url = https://github.com/Oconemy/master-weaver-design-starter.git

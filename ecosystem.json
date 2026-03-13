@@ -8,6 +8,7 @@
       "repos": {
         "master-weaver-finder": {
           "type": "monorepo",
+          "accessTier": "protected",
           "stack": ["next16", "react19", "tailwind4", "drizzle", "logto"],
           "packageManager": "pnpm",
           "hasOpenmailer": true,
@@ -18,12 +19,21 @@
         },
         "master-weaver-finder-starter": {
           "type": "starter",
+          "accessTier": "open",
           "stack": ["next16", "react19", "tailwind4", "drizzle", "logto"],
           "packageManager": "pnpm",
           "hasOpenmailer": true,
           "hasOpenaccounting": true,
           "hasClaude": true,
-          "templateFor": "finder"
+          "templateFor": "finder",
+          "infrastructure": {
+            "workers": ["dev-flow-worker", "openmailer-worker"],
+            "crons": ["translation-sync", "drift-check", "lighthouse-audit", "scraper-monitor"],
+            "agents": ["deploy-scout", "drift-detector", "product-key-reviewer", "test-runner"],
+            "services": ["finder-finder", "filament-finder", "machine-finder", "resin-finder", "finder-auth", "openmailer-api", "lighthouse-service"],
+            "deployment": "railway",
+            "starterScore": 100
+          }
         }
       }
     },
@@ -32,7 +42,8 @@
       "repos": {
         "master-weaver-ODYN": {
           "type": "monorepo",
-          "stack": ["next16", "react19", "tailwind4", "drizzle", "logto"],
+          "accessTier": "protected",
+          "stack": ["next15", "react19", "tailwind4", "drizzle", "logto"],
           "packageManager": "pnpm",
           "hasOpenmailer": false,
           "hasOpenaccounting": false,
@@ -41,12 +52,21 @@
         },
         "master-weaver-ODYN-starter": {
           "type": "starter",
-          "stack": ["next16", "react19", "tailwind4", "drizzle", "logto"],
+          "accessTier": "open",
+          "stack": ["next15", "react19", "tailwind4", "drizzle", "logto"],
           "packageManager": "pnpm",
           "hasOpenmailer": false,
           "hasOpenaccounting": false,
           "hasClaude": true,
-          "templateFor": "odyn"
+          "templateFor": "odyn",
+          "infrastructure": {
+            "workers": [],
+            "crons": ["device-validation", "firmware-check"],
+            "agents": ["firmware-validator", "device-test-runner"],
+            "services": ["odyn-hub", "odyn-maker"],
+            "deployment": "railway",
+            "starterScore": 78
+          }
         }
       }
     },
@@ -55,6 +75,7 @@
       "repos": {
         "master-weaver-dashboard": {
           "type": "template-registry",
+          "accessTier": "protected",
           "stack": ["next15", "react19", "tailwind4", "astro5", "vite", "express", "grafana"],
           "packageManager": "pnpm",
           "hasOpenmailer": false,
@@ -64,35 +85,56 @@
         },
         "master-weaver-dashboard-starter": {
           "type": "starter",
+          "accessTier": "open",
           "stack": ["next15", "react19", "tailwind4", "drizzle", "recharts", "zustand"],
           "packageManager": "pnpm",
           "hasOpenmailer": false,
           "hasOpenaccounting": false,
           "hasClaude": true,
           "templateFor": "dashboard",
-          "packages": ["config", "shared", "data-adapters", "theming", "tsconfig"]
+          "packages": ["config", "shared", "data-adapters", "theming", "tsconfig"],
+          "infrastructure": {
+            "workers": [],
+            "crons": ["template-drift", "theme-validation"],
+            "agents": [],
+            "services": ["analytics-app"],
+            "deployment": "railway",
+            "starterScore": 82
+          }
         }
       }
     },
     "crowds": {
-      "description": "Crowd-sourced data platform with E2B sandboxes",
+      "description": "Crowd-sourced data platform — NestJS backend, WebSocket, marketplace",
       "repos": {
         "master-weaver-crowds": {
-          "type": "monorepo",
+          "type": "archived",
+          "accessTier": "protected",
+          "note": "Superseded by master-weaver-crowds-finder (complete rewrite)",
           "stack": ["next16", "react19", "e2b"],
           "packageManager": "pnpm",
           "hasOpenmailer": false,
           "hasOpenaccounting": false,
-          "hasClaude": true,
-          "customFeatures": ["e2b-sandboxes"]
+          "hasClaude": true
         },
         "master-weaver-crowds-finder": {
           "type": "monorepo",
-          "stack": ["next16", "react19", "tailwind4", "drizzle", "logto"],
+          "accessTier": "protected",
+          "stack": ["next16", "react19", "tailwind4", "nestjs11", "socketio", "drizzle", "logto", "postgresql"],
           "packageManager": "pnpm",
           "hasOpenmailer": true,
           "hasOpenaccounting": true,
-          "hasClaude": true
+          "hasClaude": true,
+          "apps": ["crowds-app", "crowds-teams", "crowds-api", "openmailer-worker"],
+          "packages": ["config", "shared", "shared-ui", "db", "tsconfig"],
+          "infrastructure": {
+            "workers": ["openmailer-worker"],
+            "crons": ["marketplace-health", "websocket-monitor", "sandbox-cleanup"],
+            "agents": ["sandbox-health-checker", "realtime-tester"],
+            "services": ["crowds-app", "crowds-teams", "crowds-api"],
+            "deployment": "railway",
+            "starterScore": 0
+          }
         }
       }
     },
@@ -101,11 +143,20 @@
       "repos": {
         "master-weaver-ersatzteildrucken": {
           "type": "monorepo",
+          "accessTier": "protected",
           "stack": ["next16", "react19", "tailwind4", "drizzle", "logto"],
           "packageManager": "pnpm",
           "hasOpenmailer": true,
           "hasOpenaccounting": true,
-          "hasClaude": true
+          "hasClaude": true,
+          "infrastructure": {
+            "workers": ["openmailer-worker"],
+            "crons": ["catalog-freshness", "supplier-health", "logistics-check"],
+            "agents": ["order-flow-checker"],
+            "services": ["ersatzteildrucken", "openmailer-api"],
+            "deployment": "railway",
+            "starterScore": 0
+          }
         }
       }
     },
@@ -114,12 +165,21 @@
       "repos": {
         "master-weaver-admin-starter": {
           "type": "starter",
+          "accessTier": "open",
           "stack": ["next16", "react19", "tailwind4", "drizzle", "logto"],
           "packageManager": "pnpm",
           "hasOpenmailer": true,
           "hasOpenaccounting": true,
           "hasClaude": true,
-          "templateFor": "admin"
+          "templateFor": "admin",
+          "infrastructure": {
+            "workers": [],
+            "crons": [],
+            "agents": ["rbac-reviewer"],
+            "services": ["admin-app"],
+            "deployment": "railway",
+            "starterScore": 45
+          }
         }
       }
     },
@@ -128,12 +188,21 @@
       "repos": {
         "master-weaver-feedback-starter": {
           "type": "starter",
+          "accessTier": "open",
           "stack": ["next16", "react19", "tailwind4", "drizzle"],
           "packageManager": "pnpm",
           "hasOpenmailer": false,
           "hasOpenaccounting": false,
           "hasClaude": true,
-          "templateFor": "feedback"
+          "templateFor": "feedback",
+          "infrastructure": {
+            "workers": ["dev-flow-worker"],
+            "crons": ["improvement-scan"],
+            "agents": ["checker-reviewer", "worker-health-checker"],
+            "services": ["feedback-app", "worker"],
+            "deployment": "railway",
+            "starterScore": 54
+          }
         }
       }
     },
@@ -142,12 +211,116 @@
       "repos": {
         "master-weaver-devtools-manager": {
           "type": "standalone",
-          "stack": ["node22", "express5", "dockerode", "chrome-devtools-protocol"],
+          "accessTier": "protected",
+          "stack": ["node22", "express5", "dockerode", "puppeteer-core"],
           "packageManager": "npm",
           "hasOpenmailer": false,
           "hasOpenaccounting": false,
           "hasClaude": true,
-          "customFeatures": ["chrome-pool", "cdp-task-execution", "screenshot-capture", "dynamic-scaling"]
+          "customFeatures": ["chrome-pool", "cdp-task-execution", "screenshot-capture", "dynamic-scaling"],
+          "infrastructure": {
+            "workers": [],
+            "crons": ["pool-scaler", "container-cleanup", "task-metrics"],
+            "agents": ["pool-monitor"],
+            "services": ["control-plane"],
+            "deployment": "docker",
+            "starterScore": 0
+          }
+        }
+      }
+    },
+    "affiliate-manager": {
+      "description": "Affiliate partnership CRM — partner discovery, network integration, campaign management, and finder sync",
+      "repos": {
+        "master-weaver-affiliate-manager": {
+          "type": "starter",
+          "accessTier": "open",
+          "path": "master-weaver-affiliate-manager",
+          "stack": ["next15", "drizzle", "postgres", "turborepo", "express"],
+          "features": ["affiliate-crm", "network-integration", "crawler", "campaigns", "sync", "promotion-calendar", "campaign-templates", "performance-alerts"],
+          "sharedPackages": [
+            "@mw/affiliate-core",
+            "@mw/affiliate-ui",
+            "@mw/affiliate-actions",
+            "@mw/affiliate-networks",
+            "@mw/affiliate-crawler",
+            "@mw/ui-base",
+            "@mw/tsconfig",
+            "@mw/test-utils",
+            "@mw/devtools-manager"
+          ],
+          "packageManager": "pnpm",
+          "hasOpenmailer": false,
+          "hasOpenaccounting": false,
+          "hasClaude": true,
+          "templateFor": "affiliate-manager",
+          "infrastructure": {
+            "workers": ["crawler-worker", "sync-worker"],
+            "crons": ["partner-sync", "campaign-metrics", "discovery-scan", "alert-evaluation"],
+            "agents": ["discovery-agent", "sync-agent", "campaign-optimizer"],
+            "services": ["affiliate-app", "crawler-worker"],
+            "deployment": "railway",
+            "starterScore": 0
+          }
+        }
+      }
+    },
+    "design": {
+      "description": "Design system toolkit — layout builder, theme studio, component playground, and AI-powered UI generation",
+      "repos": {
+        "master-weaver-design": {
+          "type": "template-registry",
+          "accessTier": "protected",
+          "stack": ["next16", "react19", "tailwind3", "zustand5"],
+          "packageManager": "pnpm",
+          "hasOpenmailer": false,
+          "hasOpenaccounting": false,
+          "hasClaude": true,
+          "customFeatures": ["design-tokens", "sse-sync", "canvas-editor", "theme-presets", "ui-generation"]
+        },
+        "master-weaver-design-starter": {
+          "type": "starter",
+          "accessTier": "open",
+          "stack": ["next16", "react19", "tailwind3", "zustand5", "tsup", "express5"],
+          "packageManager": "pnpm",
+          "hasOpenmailer": false,
+          "hasOpenaccounting": false,
+          "hasClaude": true,
+          "templateFor": "design",
+          "apps": ["design-hub", "playground", "theme-studio", "layout-builder", "ui-generator", "worker"],
+          "packages": ["@design/context", "@design/config", "@design/shared", "@design/tsconfig"],
+          "infrastructure": {
+            "workers": ["design-worker"],
+            "crons": [],
+            "agents": ["design-system-agent", "design-test-runner"],
+            "services": ["design-hub", "playground", "theme-studio", "layout-builder", "ui-generator", "worker"],
+            "deployment": "local",
+            "starterScore": 100
+          }
+        }
+      }
+    },
+    "roadmap": {
+      "description": "Ecosystem-wide roadmap monorepo — per-ecosystem Next.js roadmap forks with shared Vite SPA and API",
+      "repos": {
+        "master-weaver-roadmap": {
+          "type": "monorepo",
+          "accessTier": "protected",
+          "stack": ["vite7", "react19", "next16", "tailwind4", "express5", "drizzle", "sqlite"],
+          "packageManager": "pnpm",
+          "hasOpenmailer": false,
+          "hasOpenaccounting": false,
+          "hasClaude": true,
+          "apps": ["roadmap-vite", "roadmap-api", "roadmap-worker", "finder-roadmap", "odyn-roadmap", "dashboard-roadmap", "crowds-roadmap", "etd-roadmap", "admin-roadmap", "feedback-roadmap", "devtools-roadmap"],
+          "packages": ["@roadmap/config", "@roadmap/shared", "@roadmap/shared-api", "@roadmap/tsconfig"],
+          "infrastructure": {
+            "workers": ["roadmap-worker"],
+            "crons": ["health-watchdog", "code-health", "security-sentinel", "system-entropy", "backup-verification", "resource-guardian"],
+            "agents": ["code-health", "security", "review", "ops", "orchestrator", "fork-drift-detector"],
+            "services": ["roadmap-vite", "roadmap-api", "finder-roadmap", "odyn-roadmap", "dashboard-roadmap", "crowds-roadmap", "etd-roadmap", "admin-roadmap", "feedback-roadmap", "devtools-roadmap"],
+            "deployment": "docker",
+            "starterScore": null
+          }
         }
       }
     }
@@ -156,11 +329,6 @@
     "master-weaver": {
       "description": "Original MW core orchestration (multi-agent CLI) - reference only",
       "type": "reference"
-    },
-    "master-weaver-roadmap": {
-      "description": "Interactive roadmap SPA (Vite + React) - reference/planning tool",
-      "type": "reference",
-      "stack": ["vite7", "react19", "tailwind4"]
     },
     "master-weaver-finance": {
       "description": "Financial tracking and reporting",
@@ -200,10 +368,16 @@
     "@mw/ui-dashboard": { "consumers": ["dashboard"], "tier": 3 },
     "@mw/ui-atoms": { "consumers": ["finder", "etd", "crowds"], "tier": 3 },
 
-    "@mw/feedback-core": { "consumers": ["feedback", "finder", "odyn", "crowds", "dashboard"], "tier": 2 },
+    "@mw/feedback-core": { "consumers": ["feedback", "finder", "odyn", "crowds", "dashboard"], "tier": 2, "status": "planned" },
     "@mw/worker-core": { "consumers": ["feedback", "finder", "odyn", "crowds"], "tier": 2 },
     "@mw/devtools-manager": { "consumers": ["devtools", "feedback", "odyn", "finder", "crowds", "dashboard"], "tier": 2 },
 
-    "@mw/test-utils": { "consumers": ["finder", "etd", "odyn", "dashboard", "crowds", "feedback"], "tier": 2 }
+    "@mw/test-utils": { "consumers": ["finder", "etd", "odyn", "dashboard", "crowds", "feedback"], "tier": 2 },
+
+    "@mw/affiliate-core": { "consumers": ["affiliate-manager", "finder"], "tier": 2 },
+    "@mw/affiliate-networks": { "consumers": ["affiliate-manager"], "tier": 2 },
+    "@mw/affiliate-crawler": { "consumers": ["affiliate-manager"], "tier": 2 },
+    "@mw/affiliate-ui": { "consumers": ["affiliate-manager", "finder"], "tier": 3 },
+    "@mw/affiliate-actions": { "consumers": ["affiliate-manager", "finder"], "tier": 3 }
   }
 }

@@ -22,10 +22,11 @@ node cli/src/index.js sync --dry-run
 
 | Pillar | Directory | Purpose |
 |--------|-----------|---------|
-| Shared Packages | `packages/` | 28 `@mw/*` npm packages consumed by ecosystem repos |
+| Shared Packages | `packages/` | 37 `@mw/*` npm packages consumed by ecosystem repos |
 | Templates | `templates/` | Canonical Claude Code configs (hooks, skills, rules, agents) |
-| Audit | `audit/` | 10 read-only auditors scanning for drift, security, and quality |
-| CLI | `cli/` | `mw` command for status, audit, sync, and setup |
+| Crons | `crons/` | Cron job implementations + registry for ecosystem-wide scheduled tasks |
+| Audit | `audit/` | 13 read-only auditors scanning for drift, security, and quality |
+| CLI | `cli/` | `mw` command with 12 commands (status, audit, sync, crons, infra, etc.) |
 
 ## Ecosystem Overview
 

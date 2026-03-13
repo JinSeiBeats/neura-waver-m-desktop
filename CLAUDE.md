@@ -22,16 +22,17 @@ This is NOT a monorepo containing all code. It links to and operates on sibling 
 
 ## Directory Structure
 ```
-packages/           @mw/* shared npm packages (29 packages across 3 tiers)
+packages/           @mw/* shared npm packages (37 packages across 3 tiers)
 templates/          Claude Code config templates (hooks, skills, rules, agents, seeds)
   claude-hooks/     Base + ecosystem-specific hooks (damage-control, safety, validators)
   claude-skills/    Base + ecosystem-specific skills (git-commit, review, deploy, etc.)
   claude-rules/     Base + ecosystem-specific rules (database, deployment, safety)
   claude-agents/    Agent definitions (finder: deploy-scout, drift-detector, etc.)
   claude-config/    Config templates + ecosystem seed files for junior onboarding
-audit/              Audit engine with 10 auditors + problem tracking (YAML)
-cli/                mw CLI tool (8 commands: status, audit, problems, sync, setup, upgrade, diff, publish)
-ecosystem.json      Registry of all ecosystem repos (6 ecosystems, 16 repos)
+crons/              Cron job implementations + registry (registry.yaml, shared framework)
+audit/              Audit engine with 14 auditors + problem tracking (YAML)
+cli/                mw CLI tool (13 commands)
+ecosystem.json      Registry of all ecosystem repos (10 ecosystems, 17 repos)
 ```
 
 ## Commands
@@ -45,6 +46,12 @@ npm run mw -- setup finder       # Set up local Claude configs (junior onboardin
 npm run mw -- upgrade --dry-run  # Bump @mw/* versions across consuming repos
 npm run mw -- diff               # Show shared code divergence (master vs repo)
 npm run mw -- publish --dry-run  # Publish changed @mw/* packages to registry
+npm run mw -- crons              # Show cron registry across ecosystems
+npm run mw -- infra              # Show infrastructure matrix across ecosystems
+npm run mw -- scanner            # Claude Code update scanner
+npm run mw -- tools              # Run operational tools (check-deps, db, railway, translation)
+npm run mw -- access check       # Show GitHub access compliance matrix
+npm run mw -- access setup       # Apply branch protection (dry-run by default)
 npm run mw -- help               # Show all commands
 ```
 

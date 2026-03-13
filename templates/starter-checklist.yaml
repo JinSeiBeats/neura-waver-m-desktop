@@ -1,0 +1,95 @@
+# Gold Standard Starter Checklist
+# Used by starter-score auditor to score ecosystem starters
+# Based on master-weaver-finder-starter as reference implementation
+
+version: 1
+
+# Scoring: each item is worth equal points (1 point)
+# Score = (items_present / total_items) * 100
+
+required_files:
+  - path: "README.md"
+    category: documentation
+  - path: "QUICKSTART.md"
+    category: documentation
+  - path: "FAQ.md"
+    category: documentation
+  - path: "CONTRIBUTING.md"
+    category: documentation
+  - path: "CLAUDE.md"
+    category: documentation
+  - path: "turbo.json"
+    category: infrastructure
+  - path: "pnpm-workspace.yaml"
+    category: infrastructure
+  - path: "docker-compose.dev.yml"
+    category: infrastructure
+  - path: ".claude-sync.json"
+    category: claude
+  - path: ".env.example"
+    category: onboarding
+  - path: "scripts/setup.sh"
+    category: onboarding
+
+required_directories:
+  - path: "apps/"
+    category: structure
+  - path: "packages/"
+    category: structure
+  - path: "tools/"
+    category: tooling
+  - path: "scripts/"
+    category: tooling
+  - path: "docs/"
+    category: documentation
+  - path: ".claude/"
+    category: claude
+  - path: ".claude/hooks/"
+    category: claude
+  - path: ".claude/rules/"
+    category: claude
+  - path: ".claude/commands/"
+    category: claude
+  - path: ".github/workflows/"
+    category: ci_cd
+
+minimum_counts:
+  - item: "hooks"
+    path: ".claude/hooks/"
+    pattern: "*.ts"
+    minimum: 10
+    category: claude
+  - item: "rules"
+    path: ".claude/rules/"
+    pattern: "*.md"
+    minimum: 5
+    category: claude
+  - item: "commands"
+    path: ".claude/commands/"
+    pattern: "**/SKILL.md"
+    minimum: 20
+    category: claude
+  - item: "agents"
+    path: ".claude/agents/"
+    pattern: "*.md"
+    minimum: 2
+    category: claude
+  - item: "scripts"
+    path: "scripts/"
+    pattern: "*.sh"
+    minimum: 5
+    category: tooling
+
+required_features:
+  - name: "worker_app"
+    check: "apps/worker/ exists OR apps/*worker*/ exists"
+    category: infrastructure
+  - name: "shared_package"
+    check: "packages/shared/ exists"
+    category: structure
+  - name: "config_package"
+    check: "packages/config/ exists"
+    category: structure
+  - name: "tsconfig_package"
+    check: "packages/tsconfig/ exists"
+    category: structure

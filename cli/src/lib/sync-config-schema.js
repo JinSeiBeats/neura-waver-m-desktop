@@ -43,6 +43,7 @@ export const KNOWN_ECOSYSTEMS = [
   'admin',
   'feedback',
   'devtools',
+  'design',
 ]
 
 /**
