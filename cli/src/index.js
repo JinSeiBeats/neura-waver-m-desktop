@@ -15,6 +15,7 @@ import { crons } from './commands/crons.js'
 import { infra } from './commands/infra.js'
 import { scanner } from './commands/scanner.js'
 import { access } from './commands/access.js'
+import { submodules } from './commands/submodules.js'
 
 const __dirname = dirname(fileURLToPath(import.meta.url))
 const ROOT = resolve(__dirname, '../..')
@@ -35,6 +36,7 @@ const commands = {
   infra,
   scanner,
   access,
+  submodules,
   help: () => printHelp(),
 }
 
@@ -58,6 +60,7 @@ function printHelp() {
     infra [options]     Show infrastructure matrix across ecosystems
     scanner [cmd]       Claude Code update scanner (run, status, history, adopt, skip)
     access [cmd]        GitHub access control (check, setup, sync)
+    submodules [cmd]    Sync submodule references to latest remote commits
     help                Show this help message
 
   Audit options:
@@ -121,6 +124,14 @@ function printHelp() {
     setup [--confirm]                  Apply branch protection (dry-run by default)
     sync [--fix]                       Check for and fix access tier drift
 
+  Submodules subcommands:
+    status                             Show sync state of all submodules
+    sync <name>                        Update one submodule to remote HEAD
+    sync-all                           Update all submodules to remote HEAD
+
+  Submodules options:
+    --dry-run                          Preview updates without applying
+
   Examples:
     mw status
     mw audit
@@ -159,6 +170,9 @@ function printHelp() {
     mw access setup
     mw access setup --confirm
     mw access sync
+    mw submodules
+    mw submodules sync finance
+    mw submodules sync-all --dry-run
 `)
 }
 
